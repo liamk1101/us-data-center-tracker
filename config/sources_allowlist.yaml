@@ -27,9 +27,34 @@ tier1:
       automated_access: allowed
       notes: "Reuse allowed if unmodified. robots.txt disallows /content/news and /meetings; /news/ and /files/ are allowed."
   # Local government sites outside .gov/.us are added one by one as they join config/watchlist.yaml.
-  extra_domains: []
+  # Entries here are matched before the suffixes above, so a .gov site can be marked barred.
+  extra_domains:
+    - domain: cityofwestfield.org
+      automated_access: allowed
+      notes: "City of Westfield, MA official site. robots.txt (checked 2026-12-14): AgendaCenter and DocumentCenter allowed, Crawl-delay 10; CivicAlerts disallowed for AI agents (not used)."
+    - domain: fcva.granicusideas.com
+      automated_access: allowed
+      notes: "Frederick County, VA agenda portal hosted by Granicus. robots.txt restricts only /profile/ and /admin/."
+    - domain: fcva.granicus.com
+      automated_access: barred
+      notes: "Frederick County, VA document server. robots.txt: User-agent * Disallow /."
+    - domain: fcva.us
+      automated_access: unknown
+      notes: "Frederick County, VA. Returns 403 Access Denied to automated requests (not bypassed)."
+    - domain: rockdalecountyga.gov
+      automated_access: barred
+      notes: "Rockdale County, GA. robots.txt disallows ClaudeBot, anthropic-ai and Claude-Web site-wide."
+    - domain: aurora.legistar.com
+      automated_access: unknown
+      notes: "City of Aurora, CO meetings system. Access Denied to automated requests (not bypassed)."
+    - domain: cms2.revize.com
+      automated_access: barred
+      notes: "Document host for several boroughs (e.g., Archbald, PA). robots.txt disallows all agents."
   # Company press-release and investor domains are Tier 1 for the company's own disclosures; added as found.
-  company_domains: []
+  company_domains:
+    - domain: purelansing.com
+      automated_access: allowed
+      notes: "Lansing Economic Area Partnership (LEAP), project partner and option holder for the Holt Economic Opportunity Park; its own press releases. robots.txt disallows only /wp-admin/."
 
 tier2:
   description: Open research datasets licensed for commercial use.
@@ -67,6 +92,59 @@ tier3:
     - domain: datacenterdynamics.com
       automated_access: unknown
       notes: "Terms bar copying for commercial use; no automation clause found. Treated as barred until confirmed."
+    # Checked 2026-12-14 during the Appendix A research. "allowed" here means: no bar on automated access
+    # found in the published terms or policies, and robots.txt allows. No formal terms page exists for
+    # bridgemi.com and wvia.org; that call is a judgment and can be reversed.
+    - domain: bridgemi.com
+      automated_access: allowed
+      notes: "Bridge Michigan. Policies (AI, privacy, republication) contain no robot or scraping bar; robots.txt allows all."
+    - domain: michiganpublic.org
+      automated_access: allowed
+      notes: "Michigan Public. Terms address crawlers only for AP content; robots.txt allows all."
+    - domain: wvia.org
+      automated_access: allowed
+      notes: "WVIA (public media, Scranton PA). Policies page has no automated-access bar; robots.txt blocks only /clip, /auth, /login."
+    - domain: denver7.com
+      automated_access: barred
+      notes: "Terms bar robots and spiders."
+    - domain: wilx.com
+      automated_access: barred
+      notes: "Gray Media terms bar automated systems, AI tools and crawlers."
+    - domain: wgbh.org
+      automated_access: barred
+      notes: "Terms bar robots, scrapers and AI systems."
+    - domain: newsweek.com
+      automated_access: barred
+      notes: "Terms bar robots, spiders and scripts."
+    - domain: bostonglobe.com
+      automated_access: barred
+      notes: "Terms bar robots and scripts; paywalled."
+    - domain: boston.com
+      automated_access: barred
+      notes: "Uses Boston Globe terms."
+    - domain: audacy.com
+      automated_access: barred
+      notes: "Terms bar spidering and scraping."
+    - domain: michiganadvance.com
+      automated_access: barred
+      notes: "robots.txt disallows ClaudeBot, anthropic-ai and Claude-Web."
+    - domain: wsbtv.com
+      automated_access: barred
+      notes: "Visitor agreement allows personal, non-commercial use only."
+    - {domain: wkar.org, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: rockdalecitizen.com, automated_access: unknown, notes: "Terms page served no readable text."}
+    - {domain: winchesterstar.com, automated_access: unknown, notes: "Terms page returned HTTP 429."}
+    - {domain: axios.com, automated_access: unknown, notes: "HTTP 403 to automated requests."}
+    - {domain: coloradopolitics.com, automated_access: unknown, notes: "Gazette terms page body not served."}
+    - {domain: alleghenyfront.org, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: wamc.org, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: thereminder.com, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: sentinelcolorado.com, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: coloradosun.com, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: kunc.org, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: virginiabusiness.com, automated_access: unknown, notes: "No terms of use found."}
+    - {domain: wwlp.com, automated_access: unknown, notes: "Not checked."}
+    - {domain: atlantanewsfirst.com, automated_access: unknown, notes: "Not checked."}
   # Further outlets (local papers, public radio, AP, Reuters, Bloomberg, etc.) are added one at a
   # time after their terms are checked, starting as automated_access: unknown.
   pending_review: []

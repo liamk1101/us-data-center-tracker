@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23364D6E'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='white'/%3E%3C/svg%3E" />
+    <title>US Data Center Tracker</title>
+    <!--tracker-data-->
+  </head>
+  <body>
+    <a class="skip-link" href="#map-region">Skip to map</a>
+    <header class="app-header">
+      <div class="title-block">
+        <h1>US Data Center Tracker</h1>
+        <div class="as-of" id="as-of" aria-live="polite">Loading data…</div>
+      </div>
+      <div class="header-actions">
+        <label class="search">
+          <span class="visually-hidden">Search projects</span>
+          <input id="search" type="search" placeholder="Search name, developer, town" autocomplete="off" />
+        </label>
+        <button type="button" class="btn" id="btn-changes" aria-haspopup="dialog">What changed</button>
+        <button type="button" class="btn" id="btn-signals" aria-haspopup="dialog">Latest signals</button>
+        <button type="button" class="btn btn-ghost" id="btn-filters" aria-expanded="true" aria-controls="filters">Filters</button>
+      </div>
+    </header>
+
+    <section class="filters" id="filters" aria-label="Filters"></section>
+
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+
+    <section class="stats" id="stats" aria-label="Headline statistics"></section>
+
+    <main class="layout">
+      <div class="map-wrap" id="map-region" tabindex="-1">
+        <div class="map" id="map" aria-label="Map of US data centers" role="application"></div>
+        <div class="legend" id="legend" aria-label="Legend"></div>
+        <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+        <div class="map-hint" id="map-hint">Click a state to zoom in. Click a dot for details.</div>
+      </div>
+      <aside class="side-panel" id="state-panel" aria-label="State panel" hidden></aside>
+    </main>
+
+    <aside class="drawer" id="detail" role="dialog" aria-modal="false" aria-labelledby="detail-title" hidden></aside>
+    <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden></div>
+
+    <footer class="app-footer" id="footer"></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "delaware": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 0,
+    "pbf_bytes": 22330481,
+    "retrieved_at": "2026-12-14T22:53:18+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/delaware-latest.osm.pbf"
+  },
+  "texas": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 261,
+    "last_modified": "Mon, 14 Dec 2026 01:12:17 GMT",
+    "pbf_bytes": 731123262,
+    "retrieved_at": "2026-12-14T23:34:34+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/texas-latest.osm.pbf"
+  },
+  "virginia": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 454,
+    "last_modified": "Mon, 14 Dec 2026 01:07:37 GMT",
+    "pbf_bytes": 430622138,
+    "retrieved_at": "2026-12-14T23:51:30+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/virginia-latest.osm.pbf"
+  }
+}

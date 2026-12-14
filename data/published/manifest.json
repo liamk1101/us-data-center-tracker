@@ -1,0 +1,41 @@
+{
+ "attribution": [
+  {
+   "text": "Contains information from OpenStreetMap and the PNNL IM3 Open Source Data Center Atlas, available under the ODbL.",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
+   "text": "Includes data from Epoch AI, AI data centers dataset (CC BY 4.0).",
+   "url": "https://epoch.ai/data/ai-data-centers"
+  },
+  {
+   "text": "News discovery by the GDELT Project.",
+   "url": "https://www.gdeltproject.org/"
+  },
+  {
+   "text": "Boundaries and geocoding: US Census Bureau (no endorsement implied).",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+  },
+  {
+   "text": "Published data is licensed under the ODbL.",
+   "url": "https://github.com/liamk1101/us-data-center-tracker/blob/main/DATA_LICENSE"
+  }
+ ],
+ "context": {
+  "census_c30": null
+ },
+ "data_as_of": "2026-12-14T23:56:38+00:00",
+ "files": {
+  "changes": "changes.json",
+  "geo_counties": "geo/counties.topo.json",
+  "geo_states": "geo/states.topo.json",
+  "policies": "policies.json",
+  "projects": "projects.json",
+  "signals": "signals.json",
+  "sources": "sources.json",
+  "states": "states.json"
+ },
+ "generated_at": "2026-12-14T23:56:38+00:00",
+ "last_checked": "2026-12-14T23:56:38+00:00",
+ "schema_version": 1
+}

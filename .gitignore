@@ -37,3 +37,6 @@ Thumbs.db
 .idea/
 .env
 .env.*
+
+# Research working files: may repeat internal seed notes. Verified facts live in data/master.
+review/seed/*.json

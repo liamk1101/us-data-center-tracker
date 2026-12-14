@@ -27,6 +27,7 @@ The machine-readable version of this list is [`config/sources_allowlist.yaml`](.
 | US Census Bureau, Value of Construction Put in Place (C30) | US government work, public domain | Yes | XLSX download (`privsatime.xlsx`, "Private SA" table), which has its own **"Data center"** column (seasonally adjusted annual rate, millions of dollars) | Monthly, 10:00 a.m. ET (e.g., November data on Jan 4, 2027) | The Census **API now requires a key for all queries**, so we use the spreadsheet download instead. Must not imply Census endorsement. National context chip only. |
 | US Census cartographic boundary files | Public domain | Yes | ZIP download: `cb_2025_us_state_20m`, `cb_2025_us_state_5m`, `cb_2025_us_county_20m`, `cb_2025_us_county_5m` | Annual vintage (2025 is the latest) | Converted to TopoJSON for the map. |
 | EIA (eia.gov), incl. the future Form EIA-872 | US government publications are public domain; acknowledgment with publication date requested | Yes (EIA-produced material) | Not yet available | n/a | **EIA-872 (Data Center Energy Consumption Survey) is still a proposal.** Its 60-day Federal Register notice is dated Nov 27, 2026; comments are due **Jan 26, 2027**. It would cover facilities with IT design capacity of 1 MW or more. On the watchlist. |
+| **US Census Geocoder and 2025 Gazetteer** (places and county subdivisions) | Public domain (US Government work) | Yes; Census asks for no implied endorsement | Geocoder at `geocoding.geo.census.gov` (no key, single-address requests, rate-limited); Gazetteer zips from `www2.census.gov` | Geocoder: current benchmark. Gazetteer: annual | Street addresses get precision `street`. Town fallbacks use the Gazetteer internal point and are marked approximate. Results are cached in `data/sources/census_geocoder/cache.json`. |
 
 ## Tier 2: open research datasets
 
@@ -56,6 +57,25 @@ Local newspapers, public radio, AP, Reuters, Bloomberg and trade press may be ci
 | Utility Dive (Informa TechTarget terms, revised 2026-10-20) | Footer "Terms of use" | Bars "data mining, robots or similar data gathering" methods. Has an RSS feed, but the terms make no exception for it. | No RSS polling and no automated fetch. Cite by link only. |
 | Data Center Frontier (Endeavor Business Media terms) | Endeavor legal center | Bars robots, scripts and automated collection; says the site is for non-commercial use. | No automated fetch. Cite by link only; prefer another source for the same fact where one exists. |
 | Data Center Dynamics | datacenterdynamics.com/en/terms-and-conditions | Bars copying or distributing site material for commercial use without written consent. No automated-access clause found. No RSS feed found. | Cite by link with paraphrase. No copying. |
+
+### Outlets and local sites checked during the Appendix A research (2026-12-14)
+
+Full list with evidence in `config/sources_allowlist.yaml`.
+
+- **Allowed (Tier 3):** Bridge Michigan, Michigan Public and WVIA. No bar on automated access was found in their published policies, and robots.txt allows. Bridge and WVIA publish no formal terms of service, so this is a judgment call that can be reversed.
+- **Allowed (Tier 1, local government and project parties):**
+  - City of Westfield, MA (cityofwestfield.org; AgendaCenter only, Crawl-delay 10)
+  - Frederick County, VA agenda portal (fcva.granicusideas.com)
+  - Lansing Economic Area Partnership press releases (purelansing.com), as a project party
+- **Barred:**
+  - publishers whose terms bar robots or AI tools: Denver7, WILX, GBH, Newsweek, Boston Globe and boston.com, Audacy
+  - Michigan Advance: robots.txt blocks Anthropic's crawlers
+  - WSB-TV: personal, non-commercial use only
+  - Rockdale County, GA (robots.txt blocks Anthropic's crawlers site-wide)
+  - fcva.granicus.com and cms2.revize.com (robots.txt disallows all)
+- **Unknown (treated as barred):** WKAR, Rockdale Citizen, Winchester Star, Axios, Colorado Politics, Allegheny Front, WAMC, The Reminder, Sentinel Colorado, Colorado Sun, KUNC, Virginia Business, WWLP, Atlanta News First, fcva.us and Aurora's Legistar (both refuse automated requests).
+
+**Robots rules for AI crawlers.** Because this pipeline is AI-assisted, its robots.txt check also honors rules a site sets for Anthropic's crawlers (ClaudeBot, anthropic-ai, Claude-Web), as well as Crawl-delay.
 
 For any publisher flagged `automated_access: barred`, the verification gate does not re-fetch the page. A fact from such a page is applied only after a person confirms it through `python -m tracker review`, or when a source the gate may fetch also supports it. (Decided 2026-12-14.) The same rule applies to any domain whose `automated_access` is still `unknown`.
 

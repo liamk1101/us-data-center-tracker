@@ -1,0 +1,228 @@
+{
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2026-11-02T23:48:50.192064+00:00",
+  "files": {
+    "enabled": true,
+    "order": []
+  },
+  "id": "qxpk8-yae09",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access_links": "https://data.msdlive.org/api/records/qxpk8-yae09/access/links",
+    "doi": "https://doi.org/10.57931/17054299",
+    "draft": "https://data.msdlive.org/api/records/qxpk8-yae09/draft",
+    "files": "https://data.msdlive.org/api/records/qxpk8-yae09/files",
+    "latest": "https://data.msdlive.org/api/records/qxpk8-yae09/versions/latest",
+    "latest_html": "https://data.msdlive.org/records/qxpk8-yae09/latest",
+    "reserve_doi": "https://data.msdlive.org/api/records/qxpk8-yae09/draft/pids/doi",
+    "self": "https://data.msdlive.org/api/records/qxpk8-yae09",
+    "self_doi": "https://data.msdlive.org/doi/10.57931/17054299",
+    "self_html": "https://data.msdlive.org/records/qxpk8-yae09",
+    "self_iiif_manifest": "https://data.msdlive.org/api/iiif/record:qxpk8-yae09/manifest",
+    "self_iiif_sequence": "https://data.msdlive.org/api/iiif/record:qxpk8-yae09/sequence/default",
+    "versions": "https://data.msdlive.org/api/records/qxpk8-yae09/versions"
+  },
+  "metadata": {
+    "creators": [
+      {
+        "affiliations": [
+          {
+            "id": "05h992307",
+            "name": "Pacific Northwest National Laboratory"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Mongird",
+          "given_name": "Kendall",
+          "identifiers": [
+            {
+              "identifier": "0000-0003-2807-7088",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Mongird, Kendall",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "05h992307",
+            "name": "Pacific Northwest National Laboratory"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Vernon",
+          "given_name": "Chris",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-3406-6214",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Vernon, Chris",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "05h992307",
+            "name": "Pacific Northwest National Laboratory"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Burleyson",
+          "given_name": "Casey",
+          "identifiers": [
+            {
+              "identifier": "0000-0001-6218-9361",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Burleyson, Casey",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "05h992307",
+            "name": "Pacific Northwest National Laboratory"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Akdemir",
+          "given_name": "Kerem Ziya",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-4532-3319",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Akdemir, Kerem Ziya",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "05h992307",
+            "name": "Pacific Northwest National Laboratory"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Rice",
+          "given_name": "Jennie",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-7833-9456",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Rice, Jennie",
+          "type": "personal"
+        }
+      }
+    ],
+    "description": "<h2><strong>IM3 Open Source Data Center Atlas&nbsp;</strong></h2><h3><strong>Description</strong></h3><p>This dataset contains locations of existing data center facilities in the United States. Data center locations were derived from OpenStreetMap (OSM), a crowd-sourced database. Data points from OSM are processed in various ways to determine additional variables provided in the data including: facility area (square feet), associated US county, and US state. This dataset can be used to identify areas of concentrated data center development and inform government and private sector planning strategies for future buildout of data centers and the infrastructure necessary to support it.</p><h3><strong>Usage Notes</strong></h3><ul><li>Validation of OSM-derived data center locations is an ongoing development under the IM3 project, and the database will be updated as new information becomes available.</li><li>In some instances, both the data center area (e.g., campus) and individual data center buildings are included as overlapping areas in the database. Both values are retained.</li><li>Data center points, buildings, and campus areas are provided as separate layers in the downloadable data package. Note that data items are not necessarily complete across layers. That is, a specific data center may only be present as a single point geometry in the \"point\" layer while other data centers are represented in both the campus and building layers.</li><li>In some cases, data center campuses and/or buildings straddle a county boundary line. Mappings to both counties are retained in the database as separate rows. These data rows will have the same data center id information, but each will have different county information.</li><li>Crowd-sourced data, by nature, relies on individuals and communities to provide information. As a result, some data may be missing where it has not yet been reported. As we collect information on additional data center locations and as OSM receives additional contributions, the database will be updated to capture additional data points not yet shown.</li><li>Records whose attributes appeared to contain personal information (for example, an individual's name in the operator field) were removed during quality control.</li><li>Data items will occasionally be removed from OSM if they are misidentified, if they no longer exist, if they are duplicates of another item, or similar. For that reason, updated versions of this database may not contain all data center locations included in previous versions.</li></ul><h3><strong>Technical Information</strong></h3><p>Data is available for download under the following formats:</p><ul><li>GeoPackage (GPKG)</li><li>CSV</li></ul><p>Geospatial data is provided in the WGS84 (EPSG:4326) coordinate reference system. The GeoPackage download contains the following layers. See usage notes for more information.</p><ul><li>\"point\"</li><li>\"building\"</li><li>\"campus\"</li></ul><p>The \"point\" layer includes all data from OSM that had POINT geometry type (i.e., individual coordinates). The \"building\" layer includes all OSM data that did not have POINT geometry and where the&nbsp;<a href=\"https://wiki.openstreetmap.org/wiki/Key:building\">building tag</a> in the OSM export was neither equal to \"no\" or null. Data that did not meet the \"point\" or \"building\" qualification was assumed to be a facility campus and included in the \"campus\" layer.</p><p>The dataset contains the following parameters. Variables provided by OSM are labeled with (OSM-provided).</p><ul><li><strong>id</strong>&nbsp;- unique identification number (OSM-provided with prefix of \"node/\", \"relation/\" and similar attributes removed)</li><li><strong>state</strong>&nbsp;- name of US state</li><li><strong>state_abb</strong>&nbsp;- two letter US state abbreviation</li><li><strong>state_id</strong>&nbsp;- state ID number</li><li><strong>county</strong>&nbsp;- name of US county</li><li><strong>county_id</strong>&nbsp;- county ID number</li><li><strong>ref</strong>&nbsp;- reference numbers or codes (OSM-provided)</li><li><strong>operator</strong>&nbsp;- the name of the company, corporation, or person in charge facility (OSM-provided)</li><li><strong>name</strong>&nbsp;- name of facility (OSM-provided)</li><li><strong>sqft</strong>&nbsp;- surface area of facility polygon, measured in square feet. Only available for \"building\" and \"campus\" layers</li><li><strong>lat</strong>&nbsp;- latitude of data centroid point</li><li><strong>lon</strong>&nbsp;- longitude of data centroid point</li><li><strong>type&nbsp;</strong>\u2013 represented spatial information. One of \"point\", \"building\", or \"campus\".</li><li><strong>geometry</strong>&nbsp;\u2013 POLYGON geometry of area footprint (in \"campus\" and \"building\" layers) or POINT geometry of locations (in \"point\" layer). This parameter is not included in the csv download.</li></ul><h3><strong>Attribution</strong></h3><p>Data center locations were derived from OpenStreetMap, which is made available at openstreetmap.org under the&nbsp;<a href=\"http://opendatacommons.org/licenses/odbl/1.0/\">Open Database License (ODbL)</a>.</p><p>US state and county boundary information was collected from the US Census Bureau for the year 2024, which is made publicly available at https://www.census.gov/geographies/mapping-files.html</p><h3><strong>Acknowledgment</strong></h3><p>IM3 is a multi-institutional effort led by Pacific Northwest National Laboratory and supported by the&nbsp;<a href=\"https://www.energy.gov/science/office-science\">U.S. Department of Energy's Office of Science</a>&nbsp;as part of research in&nbsp;<a href=\"https://climatemodeling.science.energy.gov/program/multisector-dynamics\">MultiSector Dynamics</a>, Earth and Environmental Systems Modeling Program.</p><h3><strong>License</strong></h3><p>The IM3 Open Source Data Center Atlas is made available under the Open Database License: http://opendatacommons.org/licenses/odbl/1.0/.&nbsp;</p><h3><strong>Disclaimer</strong></h3><p>This material was prepared as an account of work sponsored by an agency of the United States Government. Neither the United States Government nor the United States Department of Energy, nor the Contractor, nor any or their employees, nor any jurisdiction or organization that has cooperated in the development of these materials, makes any warranty, express or implied, or assumes any legal liability or responsibility for the accuracy, completeness, or usefulness or any information, apparatus, product, software, or process disclosed, or represents that its use would not infringe privately owned rights. Reference herein to any specific commercial product, process, or service by trade name, trademark, manufacturer, or otherwise does not necessarily constitute or imply its endorsement, recommendation, or favoring by the United States Government or any agency thereof, or Battelle Memorial Institute. The views and opinions of authors expressed herein do not necessarily state or reflect those of the United States Government or any agency thereof.</p><p>PACIFIC NORTHWEST NATIONAL LABORATORY<br>operated by<br>BATTELLE<br>for the<br>UNITED STATES DEPARTMENT OF ENERGY<br>under Contract DE-AC05-76RL01830</p>",
+    "msdlive_file_exploration": {
+      "enabled": false,
+      "enabled_for_index": "file_exploration_disabled"
+    },
+    "msdlive_file_location": {
+      "location_type": "local"
+    },
+    "msdlive_projects": [
+      {
+        "id": "d0739c08-2161-4ef5-86e5-2c89802ce8d5",
+        "name": "IM3"
+      }
+    ],
+    "msdlive_sectors": [
+      {
+        "sector": "Energy"
+      },
+      {
+        "sector": "Water"
+      },
+      {
+        "sector": "Artificial Intelligence"
+      },
+      {
+        "sector": "Machine Learning"
+      }
+    ],
+    "publication_date": "2026-11-02",
+    "publisher": "MSD-LIVE Data Repository",
+    "related_identifiers": [
+      {
+        "identifier": "10.57931/3017294",
+        "relation_type": {
+          "id": "isnewversionof",
+          "title": {
+            "en": "Is new version of"
+          }
+        },
+        "resource_type": {
+          "id": "dataset-derived",
+          "title": {
+            "en": "Derived"
+          }
+        },
+        "scheme": "doi"
+      }
+    ],
+    "resource_type": {
+      "id": "dataset-derived",
+      "title": {
+        "en": "Derived"
+      }
+    },
+    "rights": [
+      {
+        "description": {
+          "en": "You are free to copy, distribute, transmit and adapt the data, as long as appropriate credit is given. If you alter or build upon the data, you may distribute the result only under the same license. The full legal code at Open Data Commons explains your rights and responsibilities."
+        },
+        "link": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "title": {
+          "en": "Open Data Commons Open Database License (ODbL)"
+        }
+      }
+    ],
+    "title": "IM3 Open Source Data Center Atlas",
+    "version": "v2026.11.02"
+  },
+  "parent": {
+    "communities": {
+      "default": "d0739c08-2161-4ef5-86e5-2c89802ce8d5",
+      "ids": [
+        "d0739c08-2161-4ef5-86e5-2c89802ce8d5"
+      ]
+    },
+    "id": "s6zwz-mf691"
+  },
+  "pids": {
+    "doi": {
+      "client": "osti",
+      "identifier": "10.57931/17054299",
+      "provider": "osti"
+    }
+  },
+  "revision_id": 5,
+  "status": "published",
+  "updated": "2026-12-03T21:52:03.344151+00:00",
+  "versions": {
+    "index": 3,
+    "is_latest": true
+  }
+}

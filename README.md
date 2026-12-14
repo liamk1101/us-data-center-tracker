@@ -2,7 +2,7 @@
 
 A web dashboard that tracks US data centers, existing and in the pipeline. It updates once a day and flags pipeline projects at risk of being stopped, blocked or delayed. Every displayed fact links to a dated source document. No paid data and no API keys.
 
-**Status:** Phase 0 (setup and source audit). Nothing is built yet beyond the repo layout and the source audit.
+**Status:** Phase 1 (core datasets, seed projects and the front end). Pipeline coverage, risk scoring and daily automation come in later phases.
 
 ## Layout
 
@@ -10,7 +10,7 @@ A web dashboard that tracks US data centers, existing and in the pipeline. It up
 tracker/          Python package (the pipeline): ingest/, signals/, resolve/, verify/, risk/, publish/, cli.py
 config/           sources_allowlist.yaml, risk_config.yaml, watchlist.yaml, state_policy.json, contact.yaml
 data/             master store and published/ JSON for the site
-review/           rejected.json (proposals the verification gate turned down)
+review/           rejected.json (gate rejections), pending_human.json (facts awaiting a person), qa_report.md
 web/              Vite + TypeScript + D3 front end
 docs/             SOURCES.md, METHODOLOGY.md, DATA_DICTIONARY.md, RUNBOOK.md
 tests/            pytest (pipeline/) and Playwright (ui/)
@@ -18,7 +18,25 @@ AGENT_UPDATE.md   standing instructions for the daily verified research run
 DATA_LICENSE      ODbL notice for the published data
 ```
 
-Run the pipeline as `python -m tracker <command>`.
+## Running it
+
+Python 3.12 (`pip install -e .` in a virtual environment), Node 20+ for the site.
+
+```
+python -m tracker build             # datasets + verified research facts -> data/master and data/published
+python -m tracker propose FILE      # run proposed changes through the verification gate
+python -m tracker review            # human only: confirm or reject facts from publishers that bar automated access
+python -m tracker qa                # data QA report -> review/qa_report.md
+python -m tracker.ingest.osm_geofabrik [state ...]   # refresh OpenStreetMap extracts (one state at a time)
+python -m pytest tests              # pipeline and data QA tests
+
+cd web && npm install
+npm run dev                         # local site on the published data
+npm run build:snapshot              # single-file offline snapshot in snapshots/
+npm run test:ui                     # Playwright screenshots
+```
+
+How records, counts and the verification gate work: [docs/METHODOLOGY.md](docs/METHODOLOGY.md). Field definitions: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
 
 ## Data and licenses
 

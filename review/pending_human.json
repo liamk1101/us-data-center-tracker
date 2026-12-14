@@ -1,0 +1,17 @@
+[
+ {
+  "id": "chg-d2fd7599ddb9",
+  "target": "new:wildcat-ridge-pa",
+  "field": "status",
+  "value": "stopped",
+  "url": "https://www.wvia.org/news/local/2026-11-20/data-center-developer-appeals-archbald-borough-councils-decision-to-deny-zoning-for-the-wildcat-ridge-data-center",
+  "publisher": "WVIA News",
+  "title": "Data center developer appeals Archbald Borough Council's decision to deny zoning for the Wildcat Ridge Data Center",
+  "pub_date": "2026-11-20",
+  "evidence_excerpt": "The developer behind the Wildcat Ridge Data Center Campus in Archbald has appealed the borough's decision to deny the project zoning.",
+  "notes": "",
+  "tier": 3,
+  "reason": "needs a Tier 1 source or two independent Tier 2/3 sources: queued for a person",
+  "queued_at": "2026-12-14T23:38:23+00:00"
+ }
+]

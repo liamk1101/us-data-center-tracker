@@ -1,0 +1,184 @@
+"""Core records (brief section 3). The unit is a project/campus, not a building.
+
+Rules enforced here and in tests:
+- Every non-null field of a Project has at least one source id in `field_sources`.
+- Unknown values stay None (shown as "Not disclosed"); nothing is estimated or filled from memory.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+
+Date = date  # alias: some models have a field named `date`
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+Status = Literal["operating", "under_construction", "planned", "stopped"]
+Stage = Literal["announced", "application_filed", "approved", "permits_issued", "site_work", "vertical", "energized"]
+Precision = Literal["exact", "parcel", "street", "municipality", "county"]
+ZoningPath = Literal["by_right", "rezoning", "conditional_use", "annexation", "unknown"]
+SiteControl = Literal["owned", "under_contract", "unknown"]
+Tier = Literal[1, 2, 3]
+AppliedBy = Literal["pipeline", "research_run", "human"]
+
+# Fields that are bookkeeping, not facts: they need no source.
+NON_FACT_FIELDS = {
+    "id", "field_sources", "sources", "source_locators", "conflicts", "change_log", "signals",
+    "risk_score", "risk_tier", "risk_components", "data_completeness", "last_verified",
+    "possible_stop", "location_approximate", "dataset_keys", "review_flags",
+}
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Source(Strict):
+    id: str
+    url: str
+    publisher: str
+    title: str
+    pub_date: date | None = None          # None only when the publisher states no date
+    retrieved_at: datetime
+    tier: Tier
+    license: str | None = None
+    evidence_excerpt: str | None = None    # verbatim, under 30 words
+    kind: Literal["dataset", "document", "geocoder"] = "document"
+
+
+class Permit(Strict):
+    type: str
+    agency: str
+    status: str
+    date: Date | None = None
+    source_id: str
+
+
+class Litigation(Strict):
+    description: str
+    status: str
+    date: Date | None = None
+    source_id: str
+
+
+class RiskComponent(Strict):
+    factor: str
+    group: str
+    points: float
+    evidence_source_ids: list[str]
+    note: str | None = None
+
+
+class ConflictValue(Strict):
+    value: str | float | int | None
+    source_id: str
+
+
+class Conflict(Strict):
+    field: str
+    values: list[ConflictValue]
+    displayed_source_id: str
+    note: str = "sources differ"
+
+
+class ChangeLogEntry(Strict):
+    date: datetime
+    project_id: str
+    field: str
+    old: object = None
+    new: object = None
+    source_id: str | None = None
+    applied_by: AppliedBy
+
+
+class Project(Strict):
+    # Identity
+    id: str
+    name: str | None = None
+    aliases: list[str] = Field(default_factory=list)
+    developer: str | None = None
+    operator: str | None = None
+    owner: str | None = None
+    end_user: str | None = None
+    end_user_disclosed: bool | None = None
+    # Location
+    lat: float
+    lon: float
+    location_precision: Precision
+    location_approximate: bool = False
+    address: str | None = None
+    municipality: str | None = None
+    county: str | None = None
+    state: str                       # USPS code
+    county_fips: str | None = None
+    # Status
+    status: Status
+    status_detail: str | None = None
+    stage: Stage | None = None
+    status_as_of: date | None = None
+    # Size
+    cost_disclosed_usd: float | None = None
+    cost_basis: str | None = None
+    cost_announced_date: date | None = None
+    cost_estimate_usd: float | None = None
+    cost_estimate_by: str | None = None
+    mw_it: float | None = None
+    mw_facility: float | None = None
+    mw_basis: str | None = None
+    sq_ft: float | None = None
+    acres: float | None = None
+    buildings: int | None = None
+    # Dates (each with an expected flag)
+    announced_date: date | None = None
+    announced_date_is_expected: bool | None = None
+    application_date: date | None = None
+    application_date_is_expected: bool | None = None
+    approval_date: date | None = None
+    approval_date_is_expected: bool | None = None
+    construction_start_date: date | None = None
+    construction_start_date_is_expected: bool | None = None
+    construction_end_date: date | None = None
+    construction_end_date_is_expected: bool | None = None
+    decision_date: date | None = None              # denial / withdrawal / cancellation date for stopped
+    # Approvals and power
+    zoning_path: ZoningPath | None = None
+    permits: list[Permit] = Field(default_factory=list)
+    utility: str | None = None
+    iso_rto: str | None = None
+    interconnection_status: str | None = None
+    energization_status: str | None = None
+    site_control: SiteControl | None = None
+    # Opposition and policy
+    local_moratorium_ids: list[str] = Field(default_factory=list)
+    opposition_groups: list[str] = Field(default_factory=list)
+    litigation: list[Litigation] = Field(default_factory=list)
+    officials_opposed: bool | None = None
+    # Risk (Phase 3)
+    risk_score: float | None = None
+    risk_tier: Literal["low", "elevated", "high", "critical"] | None = None
+    risk_components: list[RiskComponent] = Field(default_factory=list)
+    data_completeness: float | None = None
+    # Signals (Phase 4)
+    signals: list[str] = Field(default_factory=list)
+    possible_stop: bool = False
+    # Provenance
+    field_sources: dict[str, list[str]] = Field(default_factory=dict)
+    sources: list[str] = Field(default_factory=list)
+    source_locators: dict[str, str] = Field(default_factory=dict)   # source_id -> element-level URL
+    conflicts: list[Conflict] = Field(default_factory=list)
+    dataset_keys: list[str] = Field(default_factory=list)           # e.g. "osm:way/123", "epoch:Colossus 2"
+    review_flags: list[str] = Field(default_factory=list)           # e.g. "possible_duplicate:dc-xxxx"
+    last_verified: date | None = None
+
+
+def fact_fields(p: Project) -> dict[str, object]:
+    """Non-null fact fields of a project (the ones that need a source)."""
+    out = {}
+    for k, v in p.model_dump().items():
+        if k in NON_FACT_FIELDS or k.endswith("_is_expected") or k == "end_user_disclosed":
+            continue
+        if v is None or v == [] or v == {}:
+            continue
+        out[k] = v
+    return out

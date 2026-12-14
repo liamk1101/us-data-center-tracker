@@ -1,0 +1,68 @@
+[
+ {
+  "key": "epoch:AWS New Albany",
+  "reason": "address could not be geocoded: 13360 Miller Rd NW"
+ },
+ {
+  "key": "epoch:Amazon Madison Mega Site",
+  "reason": "address could not be geocoded: Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County"
+ },
+ {
+  "key": "epoch:Anthropic Barber Lake",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "epoch:Google Kansas City East",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "epoch:Google Papillion",
+  "reason": "address could not be geocoded: 14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA"
+ },
+ {
+  "key": "epoch:Google Pryor (North)",
+  "reason": "address could not be geocoded: 4581 Webb St, Pryor, OK 74361"
+ },
+ {
+  "key": "epoch:Google Storey County",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "epoch:Meta Huntsville",
+  "reason": "address could not be geocoded: 5400 Prosperity Dr NW, Toney, AL"
+ },
+ {
+  "key": "epoch:Meta Hyperion",
+  "reason": "address could not be geocoded: Holly Ridge, LA 71269"
+ },
+ {
+  "key": "epoch:OpenAI Stargate Michigan",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "epoch:OpenAI Stargate Milam",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "epoch:OpenAI Stargate New Mexico",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "epoch:OpenAI Stargate Wisconsin",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
+  "key": "new:wildcat-ridge-pa",
+  "reason": "incomplete research record: missing ['status']"
+ },
+ {
+  "key": "pnnl:building/365941471",
+  "name": "",
+  "reason": "outside the 50 states and DC (state PR); not mapped"
+ },
+ {
+  "key": "pnnl:point/10014176940",
+  "name": "Microsoft",
+  "reason": "outside the 50 states and DC (state PR); not mapped"
+ }
+]
