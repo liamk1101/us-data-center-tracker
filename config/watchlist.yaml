@@ -1,0 +1,37 @@
+# Government and source pages hashed daily for changes (brief section 6.1, step 2).
+# A change raises a signal; it never edits a record by itself.
+# Add a page only after checking its robots.txt and terms. Local agenda pages are added in Phase 2,
+# governors' and legislature pages in Phase 3.
+
+pages:
+  - id: ercot-news-releases
+    url: https://www.ercot.com/news/releases
+    jurisdiction: TX
+    kind: iso_news
+    keyword_class: policy
+
+  - id: ercot-large-load-integration
+    url: https://www.ercot.com/services/rq/large-load-integration
+    jurisdiction: TX
+    kind: iso_documents
+    keyword_class: policy
+
+  - id: eia-surveys
+    url: https://www.eia.gov/survey/
+    jurisdiction: US
+    kind: federal_data
+    notes: "Watch for Form EIA-872 (Data Center Energy Consumption Survey). 60-day comment period ends 2027-01-26."
+    keyword_class: other
+
+  - id: census-c30-release
+    url: https://www.census.gov/construction/c30/release.html
+    jurisdiction: US
+    kind: federal_data
+    keyword_class: other
+
+# Structured version checks (not page hashes)
+version_checks:
+  - id: pnnl-im3-atlas
+    url: https://data.msdlive.org/api/records/qxpk8-yae09/versions?allversions=true&sort=version
+    current_version: v2026.11.02
+    action_on_change: "Flag in the daily digest; download the new package by hand."

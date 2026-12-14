@@ -1,0 +1,119 @@
+# Tiered source allowlist. Read by the verification gate (tracker/verify) and the tests.
+# Human-readable explanation: docs/SOURCES.md. Audited 2026-12-14.
+#
+# Matching: a URL's host matches an entry if it equals `domain` or ends with "." + domain.
+# Hosts ending in one of `domain_suffixes` match that tier.
+# Any host that matches no list is rejected by the gate.
+#
+# automated_access:
+#   allowed  - the daily job and the verification gate may fetch pages (rate-limited, robots.txt honored)
+#   barred   - terms bar robots, scraping or automated collection; never fetched automatically.
+#              Facts need human confirmation (`python -m tracker review`) or a fetchable corroborating source.
+#   unknown  - not yet checked; treated as barred until checked
+
+audit_date: 2026-12-14
+
+tier1:
+  description: Primary or official documents.
+  domain_suffixes:
+    - .gov       # federal, state and many local governments
+    - .mil
+    - .us        # many county and municipal sites (e.g., co.<county>.<state>.us); robots.txt checked per site
+  domains:
+    - domain: sec.gov
+      automated_access: allowed
+      notes: "Automated jobs use data.sec.gov APIs only; max 10 req/s; User-Agent must include a contact email. Full-text search is not used automatically."
+    - domain: ercot.com
+      automated_access: allowed
+      notes: "Reuse allowed if unmodified. robots.txt disallows /content/news and /meetings; /news/ and /files/ are allowed."
+  # Local government sites outside .gov/.us are added one by one as they join config/watchlist.yaml.
+  extra_domains: []
+  # Company press-release and investor domains are Tier 1 for the company's own disclosures; added as found.
+  company_domains: []
+
+tier2:
+  description: Open research datasets licensed for commercial use.
+  domains:
+    - domain: data.msdlive.org
+      dataset: PNNL IM3 Open Source Data Center Atlas
+      license: ODbL-1.0
+      automated_access: allowed   # public records API for version checks; package download is manual
+    - domain: osti.gov
+      dataset: PNNL IM3 Atlas record
+      license: ODbL-1.0
+      automated_access: allowed
+    - domain: download.geofabrik.de
+      dataset: OpenStreetMap extracts
+      license: ODbL-1.0
+      automated_access: allowed
+    - domain: openstreetmap.org
+      dataset: OpenStreetMap
+      license: ODbL-1.0
+      automated_access: allowed   # "View site" links only; no API use
+    - domain: epoch.ai
+      dataset: Epoch AI, AI data centers
+      license: CC-BY-4.0
+      automated_access: allowed
+
+tier3:
+  description: Reputable journalism. Cite by link with paraphrase.
+  domains:
+    - domain: utilitydive.com
+      automated_access: barred
+      notes: "Informa TechTarget terms (rev. 2026-10-20) bar data mining and robots."
+    - domain: datacenterfrontier.com
+      automated_access: barred
+      notes: "Endeavor Business Media terms bar automated collection; non-commercial-use clause."
+    - domain: datacenterdynamics.com
+      automated_access: unknown
+      notes: "Terms bar copying for commercial use; no automation clause found. Treated as barred until confirmed."
+  # Further outlets (local papers, public radio, AP, Reuters, Bloomberg, etc.) are added one at a
+  # time after their terms are checked, starting as automated_access: unknown.
+  pending_review: []
+
+discovery_only:
+  description: Finds documents; never cited for a fact.
+  domains:
+    - domain: api.gdeltproject.org
+      license: "GDELT terms: unrestricted use including commercial; citation and link required"
+      automated_access: allowed
+
+lead_only:
+  description: Read by hand to find stories. Never cited (Ballotpedia exception in docs/SOURCES.md). No automated pulls.
+  domains:
+    - domain: datacenterfights.com
+      license: CC-BY-4.0
+    - domain: datacenterwatch.org
+      license: none published
+    - domain: ballotpedia.org
+      license: GFDL (text)
+      citable_exception: "A ballot result with no Tier 1 record online may be cited by link."
+
+excluded:
+  description: Never used, including as a lead list. Any URL on these domains is rejected.
+  domains:
+    - domain: programs.com
+      reason: "Terms allow personal, non-commercial use only and bar bots and scrapers."
+    - domain: fractracker.org
+      reason: "Non-commercial-only data license; site terms bar commercial exploitation."
+    - domain: cleanview.co
+      reason: "Paid; not purchased."
+    - domain: datacentermap.com
+      reason: "Commercial database; reuse restricted."
+    - domain: baxtel.com
+      reason: "Commercial database; reuse restricted."
+    - domain: industrialinfo.com
+      reason: "Paid database."
+    - domain: overpass-api.de
+      reason: "Usage policy excludes commercial apps (OSM data comes from Geofabrik instead)."
+
+banned:
+  description: Banned source types. Rejected as citations.
+  domains:
+    - wikipedia.org     # never the only source for a fact
+    - facebook.com
+    - x.com
+    - twitter.com
+    - reddit.com
+    - tiktok.com
+    - nextdoor.com

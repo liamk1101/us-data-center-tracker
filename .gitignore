@@ -1,0 +1,39 @@
+# --- Internal material: never commit ---
+docs/reference/
+Data_Center_Tracker_Claude_Code_Prompt.md
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Pipeline working files ---
+# Raw downloads (OSM extracts, Atlas packages, fetched pages) are re-fetchable caches.
+data/raw/
+data/cache/
+*.osm.pbf
+*.duckdb.wal
+*.tmp
+
+# --- Node / web ---
+node_modules/
+web/dist/
+web/.vite/
+web/test-results/
+web/playwright-report/
+snapshots/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*

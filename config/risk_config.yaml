@@ -1,0 +1,57 @@
+# Risk indicator weights (brief section 4.3). Starting values; tune only after the Phase 3 backtest,
+# with a written rationale in docs/METHODOLOGY.md. The score is rule-based, 0-100. It is NOT a probability.
+# Applies only to planned and under_construction projects. Every point needs a cited source.
+
+version: 0
+applies_to_status: [planned, under_construction]
+
+groups:
+  state_policy:
+    cap: 25
+    factors:
+      statewide_pause_in_effect: 25            # covers this project's approvals
+      pause_pledged_by_governor: 15            # sitting governor or governor-elect; no order yet
+      conditional_moratorium: 12               # pledged or in effect (cost coverage, union labor, environment)
+      existing_state_pause_applies: 20
+      state_tax_incentive_pause: 5
+      utility_or_permitting_tightening: 3
+    mitigant_state_permits_and_power_secured: 0.5   # multiply state points when both are held
+
+  local:
+    cap: 30
+    factors:
+      local_ban_covers_site: 30
+      local_moratorium_active: 20
+      local_moratorium_grandfathered_or_exempt: 8
+      discretionary_approval_not_granted: 10   # rezoning, conditional use, annexation
+      prior_denial_or_withdrawal: 8            # same site, or same developer in same jurisdiction
+      local_ballot_measure_restricting: 10     # passed or pending
+
+  opposition_legal:
+    cap: 20
+    factors:
+      organized_opposition_group: 8
+      opposing_resolution_or_officials: 10
+      litigation_pending: 8
+
+  fundamentals:
+    cap: 25
+    factors:
+      no_disclosed_end_user: 8
+      no_site_control: 6
+      power_not_secured: 8                     # not secured, in queue, or energization paused
+      no_permit_application: 3
+      no_milestone_18_months: 6
+
+mitigants:
+  under_construction_energization_confirmed: -10
+  by_right_zoning_confirmed: -5
+
+tiers:   # inclusive lower bounds
+  low: 0
+  elevated: 25
+  high: 50
+  critical: 75
+
+# Below this data_completeness the UI labels the tier "(limited data)".
+limited_data_threshold: 0.5

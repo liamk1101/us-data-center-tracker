@@ -1,0 +1,25 @@
+Data license for the published data files (data/published/ and the data inlined in snapshot builds)
+
+The published data files form a database derived in part from OpenStreetMap and from the
+PNNL IM3 Open Source Data Center Atlas, both made available under the Open Database License (ODbL) v1.0.
+These data files are therefore made available under the same license:
+
+  Open Database License (ODbL) v1.0
+  Full text: https://opendatacommons.org/licenses/odbl/1-0/
+
+Any rights in individual contents of the database are licensed under the Database Contents License:
+  https://opendatacommons.org/licenses/dbcl/1-0/
+
+Attribution:
+  - Contains information from OpenStreetMap (https://www.openstreetmap.org/copyright)
+    and the PNNL IM3 Open Source Data Center Atlas (doi:10.57931/17054299),
+    available under the ODbL.
+  - Includes data from Epoch AI, "AI data centers" dataset (https://epoch.ai/data/ai-data-centers),
+    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  - News discovery by the GDELT Project (https://www.gdeltproject.org/).
+
+Source documents cited in the data (news articles, government records, company releases) remain
+the property of their publishers. The data files hold only links, metadata and short evidence
+excerpts; see docs/SOURCES.md.
+
+The code in this repository is not covered by this file.

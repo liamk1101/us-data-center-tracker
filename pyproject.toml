@@ -1,0 +1,30 @@
+[project]
+name = "us-data-center-tracker"
+version = "0.0.1"
+description = "Tracks US data centers (existing and pipeline) from sourced, licensed data, with a rule-based risk indicator."
+requires-python = ">=3.11"
+# Versions are pinned in Phase 1, when the first ingest modules land.
+dependencies = [
+    "pydantic>=2.7",
+    "duckdb>=1.1",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "rapidfuzz>=3.9",
+    "shapely>=2.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+osm = ["osmium>=3.7"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tracker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/pipeline"]

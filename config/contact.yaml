@@ -1,0 +1,5 @@
+# Contact details sent in the User-Agent of every automated request (SEC EDGAR requires a company
+# name and an admin contact email). This repo is public, so anything here is public.
+organization: Gemspring Capital
+contact_email: lkeesser@gemspring.com
+user_agent_product: us-data-center-tracker
