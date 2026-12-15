@@ -1,0 +1,114 @@
+# The daily update (docs/RUNBOOK.md, "The daily run").
+#
+# Refreshes the sources, finds news and government-page signals, rebuilds, runs every check, and only then
+# commits the data, publishes the site, replaces the offline snapshot and posts the digest. If anything
+# fails, nothing is committed or published and an issue labeled `pipeline-failure` is opened or updated.
+# No API keys or paid services: the only credential is GitHub's own token for this run.
+name: Daily update
+
+on:
+  schedule:
+    - cron: "17 11 * * *"      # 11:17 UTC: 6:17 AM Eastern in winter, 7:17 AM in summer
+  workflow_dispatch:
+    inputs:
+      osm_max:
+        description: "OpenStreetMap states to refresh at most (51 loads every state)"
+        default: "8"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      committed: ${{ steps.commit.outputs.done }}
+    permissions:
+      contents: write          # commit the data, replace the snapshot file
+      issues: write            # digest and failure issues
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: main
+      - uses: ./.github/actions/setup
+      - name: Update the data
+        env:
+          OSM_MAX: ${{ inputs.osm_max || '8' }}
+        run: python -m tracker daily --osm-max "$OSM_MAX"
+      - uses: ./.github/actions/verify
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9   # v5.0.0
+        with:
+          path: web/dist
+      - name: Commit the data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/master data/published data/sources review/qa_report.md
+          git commit -m "Daily update $(date -u +%F)"
+          git push origin HEAD:main
+          echo "done=true" >> "$GITHUB_OUTPUT"
+      - name: Replace the offline snapshot
+        run: bash .github/scripts/snapshot.sh
+      - name: Post the digest
+        run: bash .github/scripts/digest.sh
+      - name: Report a failure
+        if: failure()
+        env:
+          STAGE: ${{ steps.commit.outputs.done == 'true' && 'after-commit' || 'checks' }}
+        run: bash .github/scripts/failure.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: daily-report
+          path: data/raw/daily
+          if-no-files-found: ignore
+          retention-days: 30
+
+  deploy:
+    needs: update
+    # The data passed every check once it is committed, so a failed digest does not hold back the site.
+    if: ${{ !cancelled() && needs.update.outputs.committed == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346   # v5.0.1
+
+  deploy-failed:
+    needs: deploy
+    if: ${{ failure() && needs.deploy.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      STAGE: deploy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash .github/scripts/failure.sh

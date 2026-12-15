@@ -122,6 +122,7 @@ def write(projects: list[Project], sources: dict[str, Source], changes: list[Cha
         cited.update(s for a in st["actions"] for s in a["source_ids"])
     for lp in local_policies or []:
         cited.update(lp.source_ids)
+    cited.update(c["source_id"] for c in (context or {}).values() if c and c.get("source_id"))
     local_policies = [compact(lp) for lp in local_policies or []]
     risk_cfg = yaml.safe_load((CONFIG / "risk_config.yaml").read_text(encoding="utf-8"))
     state_policy = {"states": layer, "status_values": json.loads(
@@ -148,14 +149,22 @@ def write(projects: list[Project], sources: dict[str, Source], changes: list[Cha
         "signals.json": {"signals": signals or []},
         "policies.json": {"state_policy": state_policy, "local": local_policies},
     }
+    # `data_as_of` moves only when the published data changes; `last_checked` moves on every run.
+    old = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8")) if (PUBLISHED / "manifest.json").exists() else {}
+    changed = old.get("context") != (context or {"census_c30": None})
     for name, obj in payloads.items():
-        (PUBLISHED / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+        text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        path = PUBLISHED / name
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8", newline="\n")
+            changed = True
+    as_of = now if changed or not old.get("data_as_of") else old["data_as_of"]
     manifest = {
-        "schema_version": SCHEMA_VERSION, "generated_at": now, "data_as_of": now, "last_checked": now,
+        "schema_version": SCHEMA_VERSION, "generated_at": as_of, "data_as_of": as_of, "last_checked": now,
         "files": files, "context": context or {"census_c30": None}, "attribution": ATTRIBUTION,
         "risk": {"version": risk_cfg["version"], "limited_data_threshold": risk_cfg["limited_data_threshold"],
                  "caps": {g: v["cap"] for g, v in risk_cfg["groups"].items()}, "tiers": risk_cfg["tiers"]},
     }
-    (PUBLISHED / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True), encoding="utf-8")
+    (PUBLISHED / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
     missing = [n for n in cited if n not in sources]
-    return {"states": states, "missing_sources": missing}
+    return {"states": states, "missing_sources": missing, "changed": changed}

@@ -1,0 +1,12 @@
+{
+ "domain": "insideclimatenews.org",
+ "publisher": "Inside Climate News",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": null,
+ "evidence": "Terms page returns HTTP 403 to automated requests; terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

@@ -29,6 +29,27 @@ test('national view', async ({ page }) => {
   await page.screenshot({ path: path.join(OUT, 'national.png'), fullPage: true });
 });
 
+test('latest signals and national context', async ({ page }) => {
+  await ready(page);
+  const m = await page.evaluate(() => fetch('data/manifest.json').then((r) => r.json()));
+  const signals = (await page.evaluate(() => fetch('data/signals.json').then((r) => r.json()))).signals;
+  if (m.context?.census_c30) await expect(page.locator('#stats')).toContainText('Census');
+  await page.click('#btn-signals');
+  const modal = page.locator('#modal');
+  await expect(modal).toContainText('unverified');
+  await expect(modal.locator('ul.plain > li')).toHaveCount(Math.min(300, signals.length));
+  await page.screenshot({ path: path.join(OUT, 'signals.png') });
+  const tracked = signals.filter((s: { matched_project_ids: string[] }) => s.matched_project_ids.length > 0);
+  await modal.locator('button[data-only="tracked"]').click();
+  await expect(modal.locator('ul.plain > li')).toHaveCount(Math.min(300, tracked.length));
+  if (tracked.length) {
+    await modal.locator('button[data-open]').first().click();
+    await expect(page.locator('#detail')).toContainText('Unverified signals');
+    await page.locator('#detail section.signals').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(OUT, 'detail-signals.png') });
+  }
+});
+
 test('state view', async ({ page }) => {
   await ready(page);
   const usps = await busiestState(page);

@@ -91,6 +91,7 @@ tier1:
     - {domain: lordstown.com, automated_access: barred, notes: "Village of Lordstown, Ohio. authorizes you to view and make a single copy of portions of its content for offline, personal, non-commercial use robots.txt allows. Checked 2026-12-14."}
     - {domain: cityofcovington.org, automated_access: unknown, notes: "City of Covington, Georgia. No terms, privacy, disclaimer or legal page found at common paths (all 404). robots.txt allows. Checked 2026-12-14."}
     - {domain: auroragov.org, automated_access: allowed, notes: "City of Aurora, Colorado. No clause on automated access found in the Privacy Policy / Link Policy; no separate terms of use page. robots.txt restricts only service and archived paths. robots.txt allows. Checked 2026-12-14."}
+    - {domain: nesquehoning.org, automated_access: unknown, notes: "Nesquehoning Borough, Pennsylvania. No terms, privacy or disclaimer page found (those paths return the homepage); footer has only a copyright line. Terms could not be read. robots.txt allows. Checked 2026-12-15."}
   # Company press-release and investor domains are Tier 1 for the company's own disclosures; added as found.
   company_domains:
     - domain: purelansing.com
@@ -259,14 +260,35 @@ tier3:
     - {domain: kold.com, automated_access: barred, notes: "KOLD News 13 (Gray Media). robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. Checked 2026-12-14. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
     - {domain: spotlightpa.org, automated_access: unknown, notes: "Spotlight PA. No terms of use or privacy page found (terms-of-use, terms, terms-of-service, privacy-policy, privacy paths all HTTP 404). robots.txt allows. Checked 2026-12-14."}
     - {domain: triblive.com, automated_access: unknown, notes: "TribLive (Trib Total Media). Terms page serves only a state privacy-consent interstitial to automated requests; terms text not readable, not bypassed. robots.txt allows. Checked 2026-12-14."}
-    - {domain: whyy.org, automated_access: barred, notes: "WHYY. robots.txt disallows our User-Agent for the terms pages (fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
     - {domain: vindy.com, automated_access: barred, notes: "The Vindicator (Ogden Newspapers). 'You may use the Content online only, and solely for your personal, non-commercial use.' robots.txt allows. Checked 2026-12-14."}
     - {domain: tribtoday.com, automated_access: barred, notes: "Tribune Chronicle (Ogden Newspapers). 'You may use the Content online only, and solely for your personal, non-commercial use.' robots.txt allows. Checked 2026-12-14."}
     - {domain: wfmj.com, automated_access: barred, notes: "WFMJ 21 News. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
     - {domain: covnews.com, automated_access: barred, notes: "The Covington News. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
     - {domain: fortworthreport.org, automated_access: barred, notes: "Fort Worth Report. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
-    - {domain: ideastream.org, automated_access: barred, notes: "Ideastream Public Media. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
     - {domain: recordherald.com, automated_access: unknown, notes: "Record-Herald (Washington Court House, Ohio). No terms of use found (terms paths 404); privacy policy has no clause on automated access or commercial use. robots.txt allows. Checked 2026-12-14."}
+    - {domain: ideastream.org, automated_access: barred, notes: "Ideastream Public Media. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: whyy.org, automated_access: barred, notes: "WHYY. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: canarymedia.com, automated_access: unknown, notes: "Canary Media. No terms page found at common paths (404); no clause on automated access found. robots.txt allows. Checked 2026-12-15."}
+    - {domain: capitol-beat.org, automated_access: unknown, notes: "Capitol Beat (Georgia). No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: carolinapublicpress.org, automated_access: unknown, notes: "Carolina Public Press. No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: cronkitenews.azpbs.org, automated_access: unknown, notes: "Cronkite News (Arizona PBS). No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: grist.org, automated_access: barred, notes: "Grist. Content for personal, informational, noncommercial purposes only; RSS feeds for private, non-commercial use only. robots.txt allows. Checked 2026-12-15."}
+    - {domain: insideclimatenews.org, automated_access: unknown, notes: "Inside Climate News. Terms page returns HTTP 403 to automated requests; terms could not be read. robots.txt allows. Checked 2026-12-15."}
+    - {domain: kosu.org, automated_access: barred, notes: "KOSU. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: penncapital-star.com, automated_access: barred, notes: "Pennsylvania Capital-Star. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: planetdetroit.org, automated_access: unknown, notes: "Planet Detroit. No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: publicsource.org, automated_access: unknown, notes: "PublicSource. No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: texasobserver.org, automated_access: unknown, notes: "Texas Observer. Terms page returns HTTP 403 to automated requests; terms could not be read. robots.txt allows. Checked 2026-12-15."}
+    - {domain: texasstandard.org, automated_access: barred, notes: "Texas Standard. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: wamu.org, automated_access: barred, notes: "WAMU. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: wdet.org, automated_access: barred, notes: "WDET (Detroit public radio). The Services can only be used for personal, non-commercial purposes. robots.txt allows. Checked 2026-12-15."}
+    - {domain: wesa.fm, automated_access: barred, notes: "WESA (Pittsburgh public radio). robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: wfae.org, automated_access: barred, notes: "WFAE (Charlotte public radio). Site is for personal, non-commercial and lawful use only; bars use of any automatic device, program or algorithm. robots.txt allows. Checked 2026-12-15."}
+    - {domain: wfyi.org, automated_access: unknown, notes: "WFYI (Indianapolis public media). No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: witf.org, automated_access: barred, notes: "WITF. Non-commercial, Personal Use Only: personal non-commercial purposes only. robots.txt allows. Checked 2026-12-15."}
+    - {domain: wunc.org, automated_access: barred, notes: "WUNC. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-15."}
+    - {domain: wvtf.org, automated_access: unknown, notes: "WVTF/Radio IQ. No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
+    - {domain: wyso.org, automated_access: unknown, notes: "WYSO (Dayton public radio). No terms page found at common paths (404). robots.txt allows. Checked 2026-12-15."}
   # Further outlets (local papers, public radio, AP, Reuters, Bloomberg, etc.) are added one at a
   # time after their terms are checked, starting as automated_access: unknown.
   pending_review: []
@@ -274,7 +296,10 @@ tier3:
 discovery_only:
   description: Finds documents; never cited for a fact.
   domains:
-    - domain: api.gdeltproject.org
+    - domain: data.gdeltproject.org      # raw 15-minute files, used since 2026-12-15
+      license: "GDELT terms: unrestricted use including commercial; citation and link required"
+      automated_access: allowed
+    - domain: api.gdeltproject.org       # search API; not used (it refuses most requests)
       license: "GDELT terms: unrestricted use including commercial; citation and link required"
       automated_access: allowed
 

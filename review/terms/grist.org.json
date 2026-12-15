@@ -1,0 +1,12 @@
+{
+ "domain": "grist.org",
+ "publisher": "Grist",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://grist.org/terms/",
+ "evidence": "Content for personal, informational, noncommercial purposes only; RSS feeds for private, non-commercial use only.",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

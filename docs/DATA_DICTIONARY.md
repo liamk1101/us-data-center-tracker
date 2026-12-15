@@ -12,11 +12,11 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 | Key | Type | Meaning |
 |---|---|---|
 | `schema_version` | int | Bumped on breaking changes to these files. |
-| `generated_at` | ISO datetime | When the pipeline wrote these files. |
-| `data_as_of` | ISO datetime | Last successful daily run (shown in the header). |
-| `last_checked` | ISO datetime | Last run that checked sources, even if nothing changed. |
+| `generated_at` | ISO datetime | Same as `data_as_of`. |
+| `data_as_of` | ISO datetime | Last time any published data changed (shown in the header). |
+| `last_checked` | ISO datetime | Last run, even if nothing changed (shown in the header). |
 | `files` | object | Relative paths: `projects`, `sources`, `states`, `changes`, `signals`, `policies`, `geo_states`, `geo_counties`. |
-| `context` | object | National context chips, e.g. `census_c30` `{value_musd_saar, month, source_id}` or `null`. |
+| `context` | object | National context chips, e.g. `census_c30` `{value_musd_saar, month, preliminary, source_id}` or `null`. |
 | `attribution` | list of `{text, url}` | Footer attributions (ODbL, CC BY, GDELT). |
 
 ## `projects.json`
@@ -55,7 +55,7 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 | `power_status` | enum | `energized` · `secured` · `in_queue` · `not_secured` · `paused` |
 | `energization_date` | date | With `_is_expected` and `_precision`, like the other dates. |
 | `prior_denial` | text | An earlier denial or withdrawal at this site, or of this developer in this jurisdiction. |
-| `signals[]`, `possible_stop` | | Phase 4. Signal ids in `signals.json`; `possible_stop` shows the "Possible stop: unverified" flag. |
+| `signals[]`, `possible_stop` | | `signals`: ids in `signals.json` of open signals matched at 0.60 or more; they put the news badge on the map. `possible_stop`: shows the "Possible stop: unverified" flag. Rules: METHODOLOGY. |
 | `field_sources` | object | `{field_name: [source_id, ...]}` for every non-null fact. Drives the superscript links. |
 | `sources[]` | list | All source ids this record cites. |
 | `source_locators` | object | `{source_id: url}` element-level link that overrides the source's URL for this record (e.g. the OSM way page for a dataset source). |
@@ -75,7 +75,7 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 ## `changes.json`, `signals.json`, `policies.json`
 
 - `changes.json`: `{"changes": [ChangeLogEntry]}` with `{date, project_id, field, old, new, source_id, applied_by}`; `applied_by` is `pipeline`, `research_run` or `human`.
-- `signals.json`: `{"signals": [Signal]}` (Phase 4): `{id, url, outlet, date, headline, keyword_class, matched_project_ids, match_confidence, kind}`. Always shown as **unverified**.
+- `signals.json`: `{"signals": [Signal]}`: `{id, url, outlet, date, headline, keyword_class, kind, state, place, matched_project_ids, match_confidence, status}`. `keyword_class`: `stop` · `approval` · `construction` · `policy` · `other`. `kind`: `news` · `government_page`. `status`: `open` · `resolved`. Last 60 days, reviewed outlets and government pages only. Always shown as **unverified**.
 - `policies.json`: `{"state_policy": {"states": {USPS: StatePolicy}, "status_values": [...]}, "local": [PolicyAction]}`.
   - `StatePolicy` = `{status, scope, effective_date, end_date, as_of, source_ids, actions: [PolicyAction]}`. `status` is the strongest active action; `none_known` means searched, nothing found; a state that is missing has not been reviewed.
   - `PolicyAction` = `{id, level, state, policy_type, jurisdiction, fips, county_fips, scope, start_date, end_date, duration, exemption[], min_mw, active, active_note, source_ids}`. `active` is worked out from the stated dates on the build date; `active_note` says why when it is false.
@@ -84,3 +84,9 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 ## `geo/`
 
 `states.topo.json` (Census `cb_2025_us_state_20m`, object `states`, feature id = state FIPS) and `counties.topo.json` (Census `cb_2025_us_county_5m`, object `counties`, feature id = 5-digit county FIPS). Public domain.
+
+## Working files in `data/master/` (not published on the site)
+
+- `signals.jsonl`: every signal, including unreviewed outlets, with `found_by` (`gdelt` · `rss` · `watchlist`), `match_rule`, `first_seen`, `resolution` (`applied` · `no_change` · `not_relevant` · `duplicate`) and the research run's note. Unmatched leads are dropped after 90 days (30 for unreviewed outlets) and stay in git history.
+- `flags.json`: open "Possible stop" flags, the date each was raised and the signals behind it.
+- `watch_state.json`: hashes of the links and data center passages last seen on each watched page, and the GDELT files already read.

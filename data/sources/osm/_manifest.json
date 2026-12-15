@@ -62,6 +62,15 @@
     "retrieved_at": "2026-12-15T00:51:14+00:00",
     "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf"
   },
+  "south-carolina": {
+    "checked_at": "2026-12-15T17:39:48+00:00",
+    "extract_timestamp": "2026-12-14T21:21:21Z",
+    "features": 20,
+    "last_modified": "Tue, 15 Dec 2026 00:50:33 GMT",
+    "pbf_bytes": 167575510,
+    "retrieved_at": "2026-12-15T17:39:48+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/south-carolina-latest.osm.pbf"
+  },
   "texas": {
     "extract_timestamp": "2026-12-13T21:20:59Z",
     "features": 261,

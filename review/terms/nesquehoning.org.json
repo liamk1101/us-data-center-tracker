@@ -1,0 +1,12 @@
+{
+ "domain": "nesquehoning.org",
+ "publisher": "Nesquehoning Borough, Pennsylvania",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://nesquehoning.org/privacy",
+ "evidence": "No terms, privacy or disclaimer page found (those paths return the homepage); footer has only a copyright line. Terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

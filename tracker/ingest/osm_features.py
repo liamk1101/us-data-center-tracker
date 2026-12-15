@@ -25,18 +25,15 @@ def status_of(matched: list[str]) -> str:
     return "operating"
 
 
-def source_for(manifest: dict) -> Source:
-    """One source per run; pub_date = newest extract timestamp."""
-    stamps = [v.get("extract_timestamp") for v in manifest.values() if v.get("extract_timestamp")]
-    retrieved = [v.get("retrieved_at") for v in manifest.values() if v.get("retrieved_at")]
-    newest = max(stamps) if stamps else None
-    pub = date.fromisoformat(newest[:10]) if newest else None
-    ret = datetime.fromisoformat(max(retrieved)) if retrieved else datetime.now(timezone.utc)
+def source_for(slug: str, meta: dict) -> Source:
+    """One source per state extract, dated by that extract: states are refreshed on different days."""
+    stamp, ret = meta.get("extract_timestamp"), datetime.fromisoformat(meta["retrieved_at"])
+    pub = date.fromisoformat(stamp[:10]) if stamp else None
     return Source(
-        id=f"src-osm-geofabrik-{(pub or ret.date()).isoformat()}",
-        url="https://download.geofabrik.de/north-america/us.html",
-        publisher="OpenStreetMap contributors (extracts by Geofabrik)",
-        title="OpenStreetMap US state extracts, data-center features",
+        id=f"src-osm-{slug}-{(pub or ret.date()).isoformat()}",
+        url=f"https://download.geofabrik.de/north-america/us/{slug}.html",
+        publisher="OpenStreetMap contributors (extract by Geofabrik)",
+        title=f"OpenStreetMap extract, {slug.replace('-', ' ').title()}: data-center features",
         pub_date=pub, retrieved_at=ret, tier=2, license="ODbL-1.0", kind="dataset",
     )
 
@@ -55,13 +52,14 @@ def load() -> tuple[list[Feature], list[Source]]:
     if not mpath.exists():
         return [], []
     manifest = json.loads(mpath.read_text(encoding="utf-8"))
-    src = source_for(manifest)
-    feats = []
+    feats, srcs = [], []
     for slug, meta in sorted(manifest.items()):
         path = DIR / f"{slug}.jsonl"
         if "error" in meta or not path.exists():
             continue
         usps = _usps(slug)
+        src = source_for(slug, meta)
+        srcs.append(src)
         with open(path, encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
@@ -95,4 +93,4 @@ def load() -> tuple[list[Feature], list[Source]]:
                 if src.pub_date:
                     feat.set("status_as_of", src.pub_date, s)
                 feats.append(feat)
-    return feats, [src]
+    return feats, srcs

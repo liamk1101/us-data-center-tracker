@@ -307,8 +307,8 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
   // Unverified signals
   const sigs = data.signals.filter((s) => (p.signals ?? []).includes(s.id) || s.matched_project_ids?.includes(p.id));
   const signals = sigs.length
-    ? `<section class="detail-section signals"><h3>Unverified signals</h3><p class="hint">News and government-page hits matched to this project. Not verified; they change no fields and add no risk points.</p><ul class="plain">${sigs
-        .map((s) => signalItem(s))
+    ? `<section class="detail-section signals"><h3>Unverified signals</h3><p class="hint">News and government-page hits matched to this project by name, company or place. Not verified; they change no fields and add no risk points.</p><ul class="plain">${sigs
+        .map((s) => signalItem(s, p.id))
         .join('')}</ul></section>`
     : '';
 
@@ -358,7 +358,25 @@ function timelineItem(x: ChangeEntry, c: Cite): string {
   return `<li><span class="tl-date">${fmtDate(x.date)}</span> ${what}${x.source_id ? c.sup([x.source_id]) : ''} <span class="muted">(${esc(humanize(x.applied_by))})</span></li>`;
 }
 
-export function signalItem(s: Signal): string {
+const SIGNAL_CLASS: Record<string, string> = {
+  stop: 'reports a stop',
+  approval: 'reports an approval',
+  construction: 'reports construction',
+  policy: 'policy news',
+  other: 'other news',
+};
+
+/** One signal. `inProject`: shown inside that project's panel. `projectName`: names the matched projects elsewhere. */
+export function signalItem(s: Signal, inProject?: string, projectName?: (id: string) => string | null): string {
+  const weak = s.matched_project_ids.length && (s.match_confidence ?? 0) < 0.7 ? ' · matched by place or company only' : '';
+  const links = inProject
+    ? ''
+    : s.matched_project_ids
+        .map((id) => [id, projectName?.(id)] as const)
+        .filter((x): x is readonly [string, string] => !!x[1])
+        .map(([id, n]) => ` · <button type="button" class="link" data-open="${esc(id)}">${esc(n)}</button>`)
+        .join('');
+  const where = !inProject && !links ? (s.place ?? s.state) : null;
   return `<li><span class="tag tag-unverified">unverified</span> <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.headline)}</a>
-    <div class="src-meta">${esc(s.outlet)} · ${fmtDate(s.date)} · ${esc(humanize(s.keyword_class))}</div></li>`;
+    <div class="src-meta">${s.kind === 'government_page' ? 'Government page · ' : ''}${esc(s.outlet)} · ${fmtDate(s.date)} · ${esc(SIGNAL_CLASS[s.keyword_class] ?? humanize(s.keyword_class))}${where ? ` · ${esc(where)}` : ''}${links}${weak}${s.status === 'resolved' ? ' · checked by a research run' : ''}</div></li>`;
 }

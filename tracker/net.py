@@ -19,6 +19,7 @@ HOST_DELAY = {
     "data.sec.gov": 0.25,
     "efts.sec.gov": 0.25,
     "api.gdeltproject.org": 5.0,
+    "data.gdeltproject.org": 0.5,       # static files, no limit stated
     "download.geofabrik.de": 1.0,
 }
 DEFAULT_DELAY = 2.0

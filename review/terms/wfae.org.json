@@ -1,0 +1,12 @@
+{
+ "domain": "wfae.org",
+ "publisher": "WFAE (Charlotte public radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.wfae.org/terms-of-use/",
+ "evidence": "Site is for personal, non-commercial and lawful use only; bars use of any automatic device, program or algorithm.",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

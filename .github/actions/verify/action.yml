@@ -1,0 +1,27 @@
+name: Run every check
+description: Tests, data QA, site build, browser tests and the offline snapshot. Any failure stops the job.
+runs:
+  using: composite
+  steps:
+    - name: Pipeline and data tests
+      shell: bash
+      run: python -m pytest -q
+    - name: Data QA report
+      shell: bash
+      run: |
+        python -m tracker qa
+        grep -q 'Fields without a source: \*\*0\*\*' review/qa_report.md || { echo "QA: fields without a source"; exit 1; }
+    - name: Build the site and the offline snapshot
+      shell: bash
+      working-directory: web
+      run: |
+        npm run build
+        npm run build:snapshot
+    - name: Browser tests
+      shell: bash
+      working-directory: web
+      env:
+        PW_CHANNEL: chrome      # already installed on GitHub's servers; nothing is downloaded
+      run: |
+        npm run test:ui
+        npm run check:snapshot

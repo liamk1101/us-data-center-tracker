@@ -189,7 +189,10 @@ export interface Signal {
   keyword_class: string;
   matched_project_ids: string[];
   match_confidence?: number;
-  kind?: string;
+  kind?: 'news' | 'government_page';
+  state?: string;
+  place?: string;
+  status?: 'open' | 'resolved';
 }
 
 export interface Manifest {
@@ -198,7 +201,7 @@ export interface Manifest {
   data_as_of?: string;
   last_checked?: string;
   files: Record<string, string>;
-  context?: Record<string, { value_musd_saar?: number; month?: string; source_id?: string } | null>;
+  context?: Record<string, { value_musd_saar?: number; month?: string; preliminary?: boolean; source_id?: string } | null>;
   attribution?: { text: string; url?: string }[];
   risk?: { version?: number; limited_data_threshold?: number; caps?: Record<string, number>; tiers?: Record<string, number> };
 }

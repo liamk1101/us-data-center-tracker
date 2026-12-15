@@ -40,11 +40,11 @@ def terms_finding(host: str) -> dict | None:
     return None
 
 
-def _rules(url: str, terms: bool) -> tuple[bool, str]:
+def _rules(url: str, terms: bool, findings: bool = True) -> tuple[bool, str]:
     from tracker.verify import gate
     cat, tier, access = gate.classify(url)
     host = gate.host_of(url)
-    if cat in ("unlisted", "tier") and access == "unknown":
+    if findings and cat in ("unlisted", "tier") and access == "unknown":
         tf = terms_finding(host)
         if tf:
             cat, tier, access = "terms-checked", tf.get("tier"), tf["automated_access"]
@@ -63,26 +63,28 @@ def _rules(url: str, terms: bool) -> tuple[bool, str]:
                    f"for human review.")
 
 
-def fetch(url: str, terms: bool = False, max_age_s: int = 86400) -> tuple[bool, str, str]:
-    """-> (ok, header, text). ok False means nothing was shown (refused or failed)."""
+def fetch(url: str, terms: bool = False, max_age_s: int = 86400, findings: bool = True) -> tuple[bool, str, str]:
+    """-> (ok, header, text). ok False means nothing was shown (refused or failed).
+    findings=False (the daily job) ignores unreviewed terms findings: only the allowlist counts."""
     import httpx
 
     from tracker import net
     from tracker.verify import gate
-    ok, head = _rules(url, terms)
+    ok, head = _rules(url, terms, findings)
     if not ok:
         return False, head, ""
     FETCH_CACHE.mkdir(parents=True, exist_ok=True)
     key = FETCH_CACHE / (hashlib.sha1(url.encode()).hexdigest() + ".json")
     if key.exists() and time.time() - key.stat().st_mtime < max_age_s:
         hit = json.loads(key.read_text(encoding="utf-8"))
-        return True, hit["header"] + " (cached)", hit["text"]
+        if "links" in hit:               # entries saved before links were recorded are read again
+            return True, hit["header"] + " (cached)", hit["text"]
     try:
         with net.client() as c:
             r = net.get(url, c)
             final = str(r.url)
             if gate.host_of(final) != gate.host_of(url):
-                ok2, head2 = _rules(final, terms)
+                ok2, head2 = _rules(final, terms, findings)
                 if not ok2:
                     return False, f"{head}\nRedirected to {final}\n{head2}", ""
                 head += f"\nRedirected to {final}: cite the final URL. {head2}"

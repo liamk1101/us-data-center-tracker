@@ -1,37 +1,646 @@
-# Government and source pages hashed daily for changes (brief section 6.1, step 2).
-# A change raises a signal; it never edits a record by itself.
-# Add a page only after checking its robots.txt and terms. Local agenda pages are added in Phase 2,
-# governors' and legislature pages in Phase 3.
+# What the daily job watches (brief section 6.1, step 2; docs/RUNBOOK.md, "Add a watchlist page").
+#
+# pages: government pages. Each run compares a page's links and its passages about data centers with the
+#   last run. New documents are opened and searched for data centers and tracked project names. A match
+#   raises a signal; nothing here edits a record.
+# feeds: RSS or Atom feeds of publishers whose terms allow automated reading.
+# version_checks: datasets that have to be downloaded by hand; the digest says when a new version exists.
+#
+# Only pages on Tier 1 sites marked `allowed` in sources_allowlist.yaml are read, and robots.txt is checked
+# on every run. Places whose sites refuse automated reading, or load their agendas with JavaScript, are
+# listed in docs/SOURCES.md; the research run covers them.
 
 pages:
-  - id: ercot-news-releases
-    url: https://www.ercot.com/news/releases
-    jurisdiction: TX
-    kind: iso_news
-    keyword_class: policy
+  - id: az-acc-news
+    url: https://www.azcc.gov/news
+    state: "AZ"
+    jurisdiction: "Arizona"
+    publisher: "Arizona Corporation Commission"
+    title: "News"
+    kind: utility_commission
 
-  - id: ercot-large-load-integration
+  - id: az-governor-home-news
+    url: https://azgovernor.gov/
+    state: "AZ"
+    jurisdiction: "Arizona"
+    publisher: "Office of the Governor of Arizona"
+    title: "Home page (latest news)"
+    kind: governor_news
+
+  - id: az-governor-executive-orders
+    url: https://azgovernor.gov/executive-orders
+    state: "AZ"
+    jurisdiction: "Arizona"
+    publisher: "Office of the Governor of Arizona"
+    title: "Executive orders"
+    kind: executive_orders
+
+  - id: az-marana-luckett-road
+    url: https://www.maranaaz.gov/Government/Data-Centers/Luckett-Road-North-and-South-Data-Centers
+    state: "AZ"
+    jurisdiction: "Marana, AZ"
+    municipality: "Marana"
+    county: "Pima County"
+    publisher: "Town of Marana, Arizona"
+    title: "Luckett Road North and South data centers"
+    kind: local_project_page
+
+  - id: az-maricopa-county-agendas
+    url: https://www.maricopa.gov/AgendaCenter
+    state: "AZ"
+    jurisdiction: "Maricopa County, AZ"
+    county: "Maricopa County"
+    publisher: "Maricopa County, Arizona"
+    title: "Agenda Center (incl. Board of Supervisors Planning and Zoning items)"
+    kind: local_agendas
+
+  - id: az-pima-county-agendas
+    url: https://www.pima.gov/agendas-and-minutes
+    state: "AZ"
+    jurisdiction: "Pima County, AZ"
+    county: "Pima County"
+    publisher: "Pima County, Arizona"
+    title: "Agendas and Minutes (Conditional Use hearings, etc.)"
+    kind: local_agendas
+
+  - id: co-brighton-agendas
+    url: https://www.brightonco.gov/AgendaCenter
+    state: "CO"
+    jurisdiction: "Brighton, CO"
+    municipality: "Brighton"
+    county: "Adams County"
+    publisher: "City of Brighton, Colorado"
+    title: "Agenda Center (council, planning commission)"
+    kind: local_agendas
+
+  - id: de-news
+    url: https://news.delaware.gov/
+    state: "DE"
+    jurisdiction: "Delaware"
+    publisher: "State of Delaware (news.delaware.gov)"
+    title: "State news incl. Governor's Office"
+    kind: governor_news
+
+  - id: fl-sb484-2026
+    url: https://www.flsenate.gov/Session/Bill/2026/484
+    state: "FL"
+    jurisdiction: "Florida"
+    publisher: "Florida Senate"
+    title: "SB 484 (2026) bill page with dated history (last action 5/8/2026, Chapter 2026-65)"
+    kind: legislature_bill
+
+  - id: ga-psc-home
+    url: https://psc.ga.gov/
+    state: "GA"
+    jurisdiction: "Georgia"
+    publisher: "Georgia Public Service Commission"
+    title: "Home page (latest news and filings)"
+    kind: utility_commission
+
+  - id: ga-governor-executive-orders
+    url: https://gov.georgia.gov/executive-action/executive-orders/2026
+    state: "GA"
+    jurisdiction: "Georgia"
+    publisher: "Office of the Governor of Georgia"
+    title: "Executive orders 2026"
+    kind: executive_orders
+
+  - id: ga-douglas-county-bocagendas
+    url: https://douglascountyga.gov/550/Board-Meetings
+    state: "GA"
+    jurisdiction: "Douglas County, GA"
+    county: "Douglas County"
+    publisher: "Douglas County, Georgia"
+    title: "Board of Commissioners meeting minutes/agendas"
+    kind: local_agendas
+
+  - id: ga-douglas-county-planning-zoning
+    url: https://douglascountyga.gov/292/Planning-Zoning-Board
+    state: "GA"
+    jurisdiction: "Douglas County, GA"
+    county: "Douglas County"
+    publisher: "Douglas County, Georgia"
+    title: "Planning and Zoning Board agendas"
+    kind: local_agendas
+
+  - id: ga-effingham-county-agendas
+    url: https://www.effinghamcounty.org/AgendaCenter
+    state: "GA"
+    jurisdiction: "Effingham County, GA"
+    county: "Effingham County"
+    publisher: "Effingham County, Georgia"
+    title: "Agenda Center (Board of Commissioners, Planning Commission)"
+    kind: local_agendas
+
+  - id: ga-gordon-county-agendas
+    url: https://gordoncountyga.gov/AgendaCenter
+    state: "GA"
+    jurisdiction: "Gordon County, GA"
+    county: "Gordon County"
+    publisher: "Gordon County, Georgia"
+    title: "Agenda Center (Board of Commissioners, Planning Commission)"
+    kind: local_agendas
+
+  - id: ga-lagrange-agendas
+    url: https://www.lagrangega.gov/government/minutes_and_agendas/index.php
+    state: "GA"
+    jurisdiction: "LaGrange, GA"
+    municipality: "LaGrange"
+    county: "Troup County"
+    publisher: "City of LaGrange, Georgia"
+    title: "City Council minutes and agendas"
+    kind: local_agendas
+
+  - id: ga-savannah-agendas
+    url: https://www.savannahga.gov/AgendaCenter
+    state: "GA"
+    jurisdiction: "Savannah, GA"
+    municipality: "Savannah"
+    county: "Chatham County"
+    publisher: "City of Savannah, Georgia"
+    title: "Agenda Center (City Council)"
+    kind: local_agendas
+
+  - id: ia-governor-home-press
+    url: https://governor.iowa.gov/
+    state: "IA"
+    jurisdiction: "Iowa"
+    publisher: "Office of the Governor of Iowa"
+    title: "Home page (latest press releases)"
+    kind: governor_news
+
+  - id: in-lake-county-commissioners-minutes
+    url: https://lakecountyin.gov/departments/commissioners/minutes-c/2026
+    state: "IN"
+    jurisdiction: "Lake County, IN"
+    county: "Lake County"
+    publisher: "Lake County, Indiana"
+    title: "Commissioners meeting minutes 2026"
+    kind: local_agendas
+
+  - id: in-lake-county-plan-commission-agendas
+    url: https://lakecountyin.gov/departments/planning-commission/agendas-c/2026
+    state: "IN"
+    jurisdiction: "Lake County, IN"
+    county: "Lake County"
+    publisher: "Lake County, Indiana"
+    title: "Plan Commission / BZA agendas 2026"
+    kind: local_agendas
+
+  - id: ma-governor-office
+    url: https://www.mass.gov/orgs/office-of-the-governor
+    state: "MA"
+    jurisdiction: "Massachusetts"
+    publisher: "Office of the Governor of Massachusetts"
+    title: "Office page (latest news, 4 items)"
+    kind: governor_news
+
+  - id: ma-westfield-agendas
+    url: https://www.cityofwestfield.org/AgendaCenter
+    state: "MA"
+    jurisdiction: "Westfield, MA"
+    municipality: "Westfield"
+    county: "Hampden County"
+    publisher: "City of Westfield, Massachusetts"
+    title: "Agenda Center (City Council, Planning Board)"
+    kind: local_agendas
+
+  - id: md-governor-news
+    url: https://governor.maryland.gov/news/press-releases
+    state: "MD"
+    jurisdiction: "Maryland"
+    publisher: "Office of Governor Wes Moore"
+    title: "Press releases"
+    kind: governor_news
+
+  - id: md-governor-executive-orders
+    url: https://governor.maryland.gov/official-actions/executive-orders
+    state: "MD"
+    jurisdiction: "Maryland"
+    publisher: "Office of Governor Wes Moore"
+    title: "Executive orders (PDF list)"
+    kind: executive_orders
+
+  - id: me-hp0452-132
+    url: https://legislature.maine.gov/legis/bills/display_ps.asp?paper=HP0452&snum=132
+    state: "ME"
+    jurisdiction: "Maine"
+    publisher: "Maine Legislature"
+    title: "HP 452 / LD 713 (132nd) text and status"
+    kind: legislature_bill
+
+  - id: mi-delhi-charter-township-agendas
+    url: https://www.delhitownshipmi.gov/AgendaCenter
+    state: "MI"
+    jurisdiction: "Delhi Charter Township, MI"
+    municipality: "Delhi Charter Township"
+    county: "Ingham County"
+    publisher: "Delhi Charter Township, Michigan"
+    title: "Agenda Center (Board, Planning Commission)"
+    kind: local_agendas
+
+  - id: nc-governor-news
+    url: https://governor.nc.gov/news/press-releases
+    state: "NC"
+    jurisdiction: "North Carolina"
+    publisher: "Office of the Governor of North Carolina"
+    title: "Press releases"
+    kind: governor_news
+
+  - id: nc-governor-executive-orders
+    url: https://governor.nc.gov/news/executive-orders
+    state: "NC"
+    jurisdiction: "North Carolina"
+    publisher: "Office of the Governor of North Carolina"
+    title: "Executive orders"
+    kind: executive_orders
+
+  - id: nm-governor-newsroom
+    url: https://www.governor.nm.gov/newsroom/
+    state: "NM"
+    jurisdiction: "New Mexico"
+    publisher: "Office of the Governor of New Mexico"
+    title: "Newsroom"
+    kind: governor_news
+
+  - id: nm-state-news
+    url: https://www.nm.gov/news/
+    state: "NM"
+    jurisdiction: "New Mexico"
+    publisher: "State of New Mexico (nm.gov)"
+    title: "Latest news across agencies"
+    kind: governor_news
+
+  - id: nv-governor-news
+    url: https://gov.nv.gov/Newsroom/PRs/News-Releases/
+    state: "NV"
+    jurisdiction: "Nevada"
+    publisher: "Office of the Governor of Nevada"
+    title: "News releases"
+    kind: governor_news
+
+  - id: ny-governor-news
+    url: https://www.governor.ny.gov/news
+    state: "NY"
+    jurisdiction: "New York"
+    publisher: "Office of the Governor of New York"
+    title: "Pressroom"
+    kind: governor_news
+
+  - id: ny-governor-executive-orders
+    url: https://www.governor.ny.gov/executive-orders
+    state: "NY"
+    jurisdiction: "New York"
+    publisher: "Office of the Governor of New York"
+    title: "Executive orders"
+    kind: executive_orders
+
+  - id: oh-adams-county-amazon
+    url: https://amazon.adamscountyoh.gov/
+    state: "OH"
+    jurisdiction: "Adams County, OH"
+    county: "Adams County"
+    publisher: "Adams County, Ohio"
+    title: "Amazon data center page"
+    kind: local_project_page
+
+  - id: oh-bowling-green-agendas
+    url: https://www.bgohio.gov/AgendaCenter
+    state: "OH"
+    jurisdiction: "Bowling Green, OH"
+    municipality: "Bowling Green"
+    county: "Wood County"
+    publisher: "City of Bowling Green, Ohio"
+    title: "Agenda Center"
+    kind: local_agendas
+
+  - id: oh-jackson-township-franklin-board-meetings
+    url: https://jacksontwpfranklinoh.gov/government/board-meetings/
+    state: "OH"
+    jurisdiction: "Jackson Township (Franklin County), OH"
+    municipality: "Jackson Township"
+    county: "Franklin County"
+    publisher: "Jackson Township, Franklin County, Ohio"
+    title: "Board of Trustees meetings, agendas and minutes"
+    kind: local_agendas
+
+  - id: oh-sidney-data-center
+    url: https://www.sidneyoh.com/526/Proposed-Data-Center-FAQ
+    state: "OH"
+    jurisdiction: "Sidney, OH"
+    municipality: "Sidney"
+    county: "Shelby County"
+    publisher: "City of Sidney, Ohio"
+    title: "Proposed data center FAQ"
+    kind: local_project_page
+
+  - id: oh-union-agendas
+    url: https://www.unionoh.org/AgendaCenter
+    state: "OH"
+    jurisdiction: "Union, OH"
+    municipality: "Union"
+    publisher: "City of Union, Ohio"
+    title: "Agenda Center (BZA, Planning, Council)"
+    kind: local_agendas
+
+  - id: oh-union-panattoni
+    url: https://www.unionoh.org/1320/Panattoni-Data-Center-Project
+    state: "OH"
+    jurisdiction: "Union, OH"
+    municipality: "Union"
+    publisher: "City of Union, Ohio"
+    title: "Panattoni data center project"
+    kind: local_project_page
+
+  - id: oh-vermilion-council-past-agendas
+    url: https://www.cityofvermilionohio.gov/2025-Main-Menu-Folder/2025-City-Council/Council-Meetings/Past-Agendas
+    state: "OH"
+    jurisdiction: "Vermilion, OH"
+    municipality: "Vermilion"
+    publisher: "City of Vermilion, Ohio"
+    title: "City Council past agendas"
+    kind: local_agendas
+
+  - id: oh-washington-township-franklin-meetings
+    url: https://wtwpdublinoh.gov/government/meetings-minutes/
+    state: "OH"
+    jurisdiction: "Washington Township (Franklin County), OH"
+    municipality: "Washington Township"
+    county: "Franklin County"
+    publisher: "Washington Township, Franklin County, Ohio"
+    title: "Trustee meetings and minutes"
+    kind: local_agendas
+
+  - id: oh-washington-township-franklin-zoning
+    url: https://wtwpdublinoh.gov/zoning/zoning-commission-minutes/
+    state: "OH"
+    jurisdiction: "Washington Township (Franklin County), OH"
+    municipality: "Washington Township"
+    county: "Franklin County"
+    publisher: "Washington Township, Franklin County, Ohio"
+    title: "Zoning Commission minutes and BZA hearings"
+    kind: local_agendas
+
+  - id: or-governor-newsroom
+    url: https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts
+    state: "OR"
+    jurisdiction: "Oregon"
+    publisher: "Office of the Governor of Oregon"
+    title: "Oregon Newsroom, Governor's Office posts"
+    kind: governor_news
+
+  - id: pa-governor-data-centers
+    url: https://www.pa.gov/governor/topics/data-centers
+    state: "PA"
+    jurisdiction: "Pennsylvania"
+    publisher: "Office of Governor Shapiro"
+    title: "Data centers topic page"
+    kind: governor_news
+
+  - id: pa-governor-news-2026
+    url: https://www.pa.gov/governor/newsroom/2026-press-releases
+    state: "PA"
+    jurisdiction: "Pennsylvania"
+    publisher: "Office of Governor Shapiro"
+    title: "2026 press releases"
+    kind: governor_news
+
+  - id: pa-archbald-borough-agendas
+    url: https://www.archbaldpa.gov/government/agendas_minutes.php
+    state: "PA"
+    jurisdiction: "Archbald Borough, PA"
+    municipality: "Archbald Borough"
+    county: "Lackawanna County"
+    publisher: "Archbald Borough, Pennsylvania"
+    title: "Agendas and minutes (Council, Planning Commission)"
+    kind: local_agendas
+
+  - id: sc-governor-news
+    url: https://governor.sc.gov/news
+    state: "SC"
+    jurisdiction: "South Carolina"
+    publisher: "Office of the Governor of South Carolina"
+    title: "News"
+    kind: governor_news
+
+  - id: tx-ercot-large-load
     url: https://www.ercot.com/services/rq/large-load-integration
-    jurisdiction: TX
-    kind: iso_documents
-    keyword_class: policy
+    state: "TX"
+    jurisdiction: "Texas"
+    publisher: "ERCOT"
+    title: "Large Load Integration (dated document links)"
+    kind: iso_news
 
-  - id: eia-surveys
+  - id: tx-ercot-news-releases
+    url: https://www.ercot.com/news/releases
+    state: "TX"
+    jurisdiction: "Texas"
+    publisher: "ERCOT"
+    title: "News releases"
+    kind: iso_news
+
+  - id: tx-puct-news
+    url: https://www.puc.texas.gov/agency/resources/pubs/news/default.aspx
+    state: "TX"
+    jurisdiction: "Texas"
+    publisher: "Public Utility Commission of Texas"
+    title: "News releases"
+    kind: utility_commission
+
+  - id: tx-bastrop-county-agendas
+    url: https://www.bastropcounty.gov/page/co.county_clerk_Courtagendas
+    state: "TX"
+    jurisdiction: "Bastrop County, TX"
+    county: "Bastrop County"
+    publisher: "Bastrop County, Texas"
+    title: "County Clerk - Commissioners Court agendas"
+    kind: local_agendas
+
+  - id: tx-caldwell-county-minutes
+    url: https://caldwellcounty.texas.gov/documents/public-documents/agendas/2025-2026/docs/minutes
+    state: "TX"
+    jurisdiction: "Caldwell County, TX"
+    county: "Caldwell County"
+    publisher: "Caldwell County, Texas"
+    title: "Commissioners Court minutes 2025-2026"
+    kind: local_agendas
+
+  - id: tx-castroville-agendas
+    url: https://www.castrovilletx.gov/AgendaCenter
+    state: "TX"
+    jurisdiction: "Castroville, TX"
+    municipality: "Castroville"
+    county: "Medina County"
+    publisher: "City of Castroville, Texas"
+    title: "Agenda Center"
+    kind: local_agendas
+
+  - id: tx-el-paso-city-clerk
+    url: https://www.elpasotexas.gov/city-clerk
+    state: "TX"
+    jurisdiction: "El Paso, TX"
+    municipality: "El Paso"
+    county: "El Paso County"
+    publisher: "City of El Paso, Texas"
+    title: "City Clerk - council agendas and packets"
+    kind: local_agendas
+
+  - id: tx-gray-county-agendas
+    url: https://newtools.cira.state.tx.us/page/gray.county.agenda
+    state: "TX"
+    jurisdiction: "Gray County, TX"
+    county: "Gray County"
+    publisher: "Gray County, Texas"
+    title: "Commissioners Court agendas"
+    kind: local_agendas
+
+  - id: tx-haskell-county-agendas
+    url: https://www.haskellcountytx.gov/AgendaCenter
+    state: "TX"
+    jurisdiction: "Haskell County, TX"
+    county: "Haskell County"
+    publisher: "Haskell County, Texas"
+    title: "Agenda Center (Commissioners Court)"
+    kind: local_agendas
+
+  - id: tx-midlothian-agendas
+    url: https://www.midlothian.tx.us/Archive.aspx?AMID=31
+    state: "TX"
+    jurisdiction: "Midlothian, TX"
+    municipality: "Midlothian"
+    county: "Ellis County"
+    publisher: "City of Midlothian, Texas"
+    title: "Archived agendas"
+    kind: local_agendas
+
+  - id: tx-san-marcos-agendas
+    url: https://www.sanmarcostx.gov/AgendaCenter
+    state: "TX"
+    jurisdiction: "San Marcos, TX"
+    municipality: "San Marcos"
+    county: "Hays County"
+    publisher: "City of San Marcos, Texas"
+    title: "Agenda Center"
+    kind: local_agendas
+
+  - id: tx-temple-city-agendas
+    url: https://www.templetx.gov/departments/administration/city_secretary/recent_agendas___minutes/index.php
+    state: "TX"
+    jurisdiction: "Temple, TX"
+    municipality: "Temple"
+    county: "Bell County"
+    publisher: "City of Temple, Texas"
+    title: "City Secretary - recent agendas & minutes"
+    kind: local_agendas
+
+  - id: tx-vernon-agendas
+    url: https://www.vernontx.gov/AgendaCenter
+    state: "TX"
+    jurisdiction: "Vernon, TX"
+    municipality: "Vernon"
+    county: "Wilbarger County"
+    publisher: "City of Vernon, Texas"
+    title: "Agenda Center (City Commission)"
+    kind: local_agendas
+
+  - id: va-governor-executive-actions
+    url: https://www.governor.virginia.gov/executive-actions/
+    state: "VA"
+    jurisdiction: "Virginia"
+    publisher: "Office of the Governor of Virginia"
+    title: "Executive actions (EO PDFs)"
+    kind: executive_orders
+
+  - id: va-botetourt-county-agendas
+    url: https://www.botetourtva.gov/AgendaCenter
+    state: "VA"
+    jurisdiction: "Botetourt County, VA"
+    county: "Botetourt County"
+    publisher: "Botetourt County, Virginia"
+    title: "Agenda Center (Board of Supervisors, Planning Commission)"
+    kind: local_agendas
+
+  - id: va-fairfax-county-pc-minutes
+    url: https://www.fairfaxcounty.gov/planningcommission/meeting-minutes-2026
+    state: "VA"
+    jurisdiction: "Fairfax County, VA"
+    county: "Fairfax County"
+    publisher: "Fairfax County, Virginia"
+    title: "Planning Commission minutes 2026"
+    kind: local_agendas
+
+  - id: va-front-royal-agendas
+    url: https://www.frontroyalva.com/AgendaCenter
+    state: "VA"
+    jurisdiction: "Front Royal, VA"
+    municipality: "Front Royal"
+    publisher: "Town of Front Royal, Virginia"
+    title: "Agenda Center (Town Council, Planning Commission)"
+    kind: local_agendas
+
+  - id: va-loudoun-county-agendas
+    url: https://pub-loudoun.escribemeetings.com/
+    state: "VA"
+    jurisdiction: "Loudoun County, VA"
+    county: "Loudoun County"
+    publisher: "Loudoun County, Virginia"
+    title: "Board of Supervisors meetings (eSCRIBE)"
+    kind: local_agendas
+
+  - id: va-powhatan-county-agendas
+    url: https://www.powhatanva.gov/agendacenter
+    state: "VA"
+    jurisdiction: "Powhatan County, VA"
+    county: "Powhatan County"
+    publisher: "Powhatan County, Virginia"
+    title: "Agenda Center"
+    kind: local_agendas
+
+  - id: wv-governor-news
+    url: https://governor.wv.gov/news
+    state: "WV"
+    jurisdiction: "West Virginia"
+    publisher: "Office of the Governor of West Virginia"
+    title: "News"
+    kind: governor_news
+
+  - id: us-eia-surveys
     url: https://www.eia.gov/survey/
-    jurisdiction: US
+    state: "US"
+    jurisdiction: "United States"
+    publisher: "US Energy Information Administration"
+    title: "Surveys"
     kind: federal_data
-    notes: "Watch for Form EIA-872 (Data Center Energy Consumption Survey). 60-day comment period ends 2027-01-26."
-    keyword_class: other
+    # Watch for Form EIA-872 (Data Center Energy Consumption Survey). Its 60-day comment period ends 2027-01-26.
 
-  - id: census-c30-release
-    url: https://www.census.gov/construction/c30/release.html
-    jurisdiction: US
-    kind: federal_data
-    keyword_class: other
+feeds:
+  - id: ga-governor-news-rss
+    url: https://gov.georgia.gov/rss.xml
+    publisher: "Office of the Governor of Georgia"
+    states: ["GA"]
 
-# Structured version checks (not page hashes)
+  - id: bridgemi-rss
+    url: https://www.bridgemi.com/rss.xml
+    publisher: "Bridge Michigan"
+    states: ["MI"]
+
+  - id: michiganpublic-news
+    url: https://www.michiganpublic.org/news.rss
+    publisher: "Michigan Public"
+    states: ["MI"]
+
+  - id: michiganpublic-politics
+    url: https://www.michiganpublic.org/politics-government.rss
+    publisher: "Michigan Public (Politics & Government)"
+    states: ["MI"]
+
+  - id: wvia-news
+    url: https://www.wvia.org/news.rss
+    publisher: "WVIA"
+    states: ["PA"]
+
 version_checks:
   - id: pnnl-im3-atlas
     url: https://data.msdlive.org/api/records/qxpk8-yae09/versions?allversions=true&sort=version
     current_version: v2026.11.02
-    action_on_change: "Flag in the daily digest; download the new package by hand."
+    action_on_change: "Download the new package by hand (docs/RUNBOOK.md)."

@@ -19,7 +19,7 @@ The machine-readable version of this list is [`config/sources_allowlist.yaml`](.
 |---|---|---|---|---|---|
 | County and municipal agendas, minutes, staff reports, zoning decisions, ordinances | Public records; terms vary by site | Yes (public records) | Watchlisted pages, hashed for changes; documents fetched individually | Daily change check | Check each site's robots.txt when it is added to `config/watchlist.yaml`. |
 | State environmental permits (e.g., Virginia DEQ, Texas TCEQ) | Public records | Yes | Agency search pages and permit documents | Per watchlist | Added state by state in Phase 2. |
-| ERCOT news releases and large-load documents (ercot.com) | Site terms (last updated 2023-07-20): public content may be reproduced and redistributed if not modified; raw data may be used in compilations and analyses | Not addressed; reuse permitted as above | HTML and PDF. No RSS feed, so the news page is watched for changes. robots.txt allows `/news/` and `/files/`, disallows `/content/news` and `/meetings` | Daily change check | ERCOT name and logo need written permission; we use neither. The Dec 10, 2026 release and both reports (Data Center State and Community Impact Report; Batch Zero eligibility report) are confirmed at ercot.com. |
+| ERCOT news releases and large-load documents (ercot.com) | Site terms (last updated 2023-07-20): public content may be reproduced and redistributed if not modified; raw data may be used in compilations and analyses | Not addressed; reuse permitted as above | HTML and PDF. No RSS feed, so the news-release and large-load pages are watched for changes. robots.txt allows `/news/` and `/files/`, disallows `/content/news` and `/meetings` | Daily change check | ERCOT name and logo need written permission; we use neither. The Dec 10, 2026 release and both reports (Data Center State and Community Impact Report; Batch Zero eligibility report) are confirmed at ercot.com. |
 | State utility commission filings; other ISO/RTO reports | Public records | Yes | Watchlisted pages | Daily change check | Added per state in Phases 2 and 3. PJM (pjm.com): its legal notice has no clause on automated access, and robots.txt blocks only admin paths (checked 2026-12-14). |
 | Governors' executive orders and press releases; legislature bill pages | Public records | Yes | Watchlisted pages | Daily change check | Feeds the state policy layer (Phase 3). |
 | Company press releases and investor materials | Publisher copyright | Cite by link with paraphrase | Fetched individually | As found | Disclosed costs come from here. |
@@ -42,9 +42,9 @@ The machine-readable version of this list is [`config/sources_allowlist.yaml`](.
 
 | Source | License / terms | Commercial use | Access method | Notes |
 |---|---|---|---|---|
-| **GDELT DOC 2.0 API** | Unlimited and unrestricted use, including commercial, without fee | Yes | `api.gdeltproject.org/api/v2/doc/doc`, no key; `timespan` (minimum 15 minutes), `maxrecords` up to 250, JSON output | **Any use must cite the GDELT Project with a link to gdeltproject.org** (footer and this page). No rate limit is documented; we keep to one request every few seconds. This is our main news-discovery channel. |
-| Publisher RSS feeds | Per publisher | Per publisher | Only for publishers whose terms allow automated access | None of the three trade outlets checked qualifies (below), so RSS is limited to outlets cleared one by one. |
-| Government page-change detection | Public records | Yes | Hash the content of watchlisted pages | See `config/watchlist.yaml`. |
+| **GDELT 2.1 article index** (Global Knowledge Graph files) | Unlimited and unrestricted use, including commercial, without fee | Yes | Static files at `data.gdeltproject.org/gdeltv2/<timestamp>.gkg.csv.zip`, one every 15 minutes, no key. The last 48 hours (192 files, about 4 MB each) are read daily for headlines about data centers. | **Any use must cite the GDELT Project with a link to gdeltproject.org** (footer and this page). This is our main news-discovery channel. It replaces the DOC 2.0 search API named in the original plan: in tests on 2026-12-15 that API refused most requests even at 15-second spacing ("limit requests to one every 5 seconds") and returned only a sample. |
+| Publisher RSS feeds | Per publisher | Per publisher | Only for publishers whose terms allow automated access | Five feeds: Bridge Michigan, Michigan Public (two), WVIA, and the Governor of Georgia. Most outlets bar it (below). |
+| Government page-change detection | Public records | Yes | Compare the links and data center passages on watchlisted pages with the last run | 68 pages in `config/watchlist.yaml`. |
 
 ## Tier 3: reputable journalism
 
@@ -93,6 +93,25 @@ State policies and local restrictions come almost entirely from government sites
 - **Barred by robots.txt:** WFMJ (wfmj.com); Covington News (covnews.com); Fort Worth Report (fortworthreport.org); Ideastream (ideastream.org).
 - **Barred by terms (personal, non-commercial use only):** Village of Lordstown, Ohio (lordstown.com); The Vindicator (vindy.com); Tribune Chronicle (tribtoday.com).
 
+### Publishers checked for Phase 4 (2026-12-15)
+
+Checked for news feeds. None allows automated reading, so their articles are never opened; their headlines can appear as signals through GDELT.
+
+- **Barred by robots.txt:** WESA, WHYY, WAMU, Texas Standard, Ideastream, Pennsylvania Capital-Star, KOSU, WUNC.
+- **Barred by terms (personal, non-commercial use only):** WITF, WDET, WFAE, Grist.
+- **Unknown, treated as barred (no terms found, or unreadable):** Inside Climate News, Canary Media, WFYI, PublicSource, Planet Detroit, Cronkite News, WYSO, Carolina Public Press, Capitol Beat, Texas Observer, WVTF; and Nesquehoning Borough, PA (Tier 1).
+
+**Headlines are not citations.** `config/news_outlets.yaml` lists news organizations whose headlines may be shown as unverified signals. Being on it does not let the tracker cite the outlet or read its articles.
+
+### Government pages that cannot be watched (checked 2026-12-15)
+
+The research run covers these by hand.
+
+- **robots.txt refuses:** the governors of Texas, Michigan, Washington and Maine; the Michigan Public Service Commission; the Virginia State Corporation Commission; NYSERDA; Abilene, Hutto, San Antonio and Round Rock, TX; Prince William County and Frederick County, VA; Rockdale and Newton counties and Douglasville, GA; Warren County, OH; South Whitehall, PA.
+- **Terms refuse:** Lordstown, OH.
+- **Terms not found or not readable:** many town sites on `.com` and `.org` addresses, listed as `unknown` in the allowlist or not listed at all.
+- **No list that can be read (JavaScript, vendor portals or errors):** the governors of Virginia (executive actions are watched), Ohio, California, Florida, Illinois, Kentucky, Louisiana, Minnesota and New Jersey; the Ohio and Pennsylvania utility commissions; Fort Worth, Houston, Oklahoma City, Tarrant County, Cook County, Phoenix; Chesterfield, Louisa, Stafford and Goochland counties, VA; Fulton, Columbia and Troup counties and Augusta, GA; and most small towns.
+
 **`.us` addresses.** Until Phase 3 any `.us` address counted as government, although anyone can register one. Now only the reserved forms do (`state.oh.us`, `co.<county>.tx.us`, `<locality>.va.us`), plus county sites listed by name. No published fact relied on a private `.us` site.
 
 **Robots rules for AI crawlers.** Because this pipeline is AI-assisted, its robots.txt check also honors rules a site sets for Anthropic's crawlers (ClaudeBot, anthropic-ai, Claude-Web), as well as Crawl-delay.
@@ -130,6 +149,5 @@ Auto-generated or AI-written summary sites and content farms; anonymous social m
 
 ## Open items
 
-- `contact.yaml` needs the User-Agent contact email (Phase 0 question). In a public repo that address is public.
-- Local-outlet RSS feeds: clear each publisher's terms before adding it.
+- More feeds: clear each publisher's terms before adding one.
 - Data Center Watch: ask 10a Labs (info@datacenterwatch.org) for terms if we ever want more than manual reading.

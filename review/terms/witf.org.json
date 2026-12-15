@@ -1,0 +1,12 @@
+{
+ "domain": "witf.org",
+ "publisher": "WITF",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": null,
+ "evidence": "Non-commercial, Personal Use Only: personal non-commercial purposes only.",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

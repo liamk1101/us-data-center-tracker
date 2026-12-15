@@ -11,11 +11,12 @@ from datetime import date, datetime, timezone
 
 from tracker import geo, policies
 from tracker.config import MASTER
-from tracker.ingest import epoch, osm_features, pnnl_atlas
+from tracker.ingest import census_c30, epoch, osm_features, pnnl_atlas
 from tracker.models import ChangeLogEntry, Policy, Project, Source, fact_fields
 from tracker.publish import site
 from tracker.resolve import campus
 from tracker.risk import engine
+from tracker.signals import store as signal_store
 from tracker.store import (CHANGE_LOG, PROJECTS, RESEARCH_FACTS, SourceRegistry, load_registry, read_jsonl, save_registry,
                            write_jsonl)
 
@@ -134,6 +135,19 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
     layer = policies.state_layer(pols)
     engine.apply(projects, pols, reg.by_id, today, set(layer))
 
+    # Signals are attached after scoring, so an unverified report can never add risk points.
+    signals = signal_store.load()
+    stops = signal_store.possible_stops(signals, [p.model_dump(mode="json", include={"id", "status"}) for p in projects])
+    shown = signal_store.published(signals, today)
+    for p in projects:
+        # The map's news badge follows these, so a match by a weak rule is listed in the panel but not badged.
+        p.signals = [s["id"] for s in shown if p.id in s.get("matched_project_ids", []) and s["status"] == "open"
+                     and (s.get("match_confidence") or 0) >= signal_store.FLAG_CONFIDENCE]
+        p.possible_stop = p.id in stops
+    c30, c30_source = census_c30.context()
+    if c30_source:
+        reg.add(c30_source)
+
     gaps = {p.id: provenance_gaps(p) for p in projects}
     gaps = {k: v for k, v in gaps.items() if v}
     if gaps:
@@ -157,8 +171,15 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
     osm_now = osm_features.loaded_states()
     seen = set(json.loads(OSM_SEEN.read_text(encoding="utf-8"))) if OSM_SEEN.exists() else set(osm_now)
     first_load = osm_now - seen
+    bulk = {}
     if first_load:
         state_of = {p.id: p.state for p in projects}
+        for c in new_changes:
+            st = state_of.get(c.project_id)
+            if c.applied_by == "pipeline" and st in first_load:
+                b = bulk.setdefault(st, {"new": set(), "updated": set()})
+                b["new" if c.field == "(record)" else "updated"].add(c.project_id)
+        bulk = {st: {k: sorted(v) for k, v in bulk.get(st, {"new": [], "updated": []}).items()} for st in sorted(first_load)}
         new_changes = [c for c in new_changes if c.applied_by != "pipeline" or state_of.get(c.project_id) not in first_load]
     OSM_SEEN.write_text(json.dumps(sorted(osm_now | seen)), encoding="utf-8")
     pol_changes = diff_policies({r["id"]: r for r in read_jsonl(policies.POLICIES)}, pols, now)
@@ -175,7 +196,8 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
     save_registry(registry)
     (MASTER / "held_back.json").write_text(json.dumps(sorted(held, key=lambda h: h["key"]), indent=1), encoding="utf-8")
 
-    res = site.write(projects, reg.by_id, changes, today, state_layer=layer,
+    res = site.write(projects, reg.by_id, changes, today, state_layer=layer, signals=shown, context={"census_c30": c30},
                      local_policies=[p for p in pols if p.level == "local"])
     return {"features": len(feats), "projects": len(projects), "held_back": len(held), "notes": notes,
-            "missing_sources": res["missing_sources"], "us": res["states"]["US"]}
+            "missing_sources": res["missing_sources"], "us": res["states"]["US"], "changes": new_changes, "bulk": bulk,
+            "published_changed": res["changed"], "possible_stops": {k: [s.id for s in v] for k, v in stops.items()}}

@@ -1,0 +1,12 @@
+{
+ "domain": "wdet.org",
+ "publisher": "WDET (Detroit public radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://wdet.org/terms-of-use/",
+ "evidence": "The Services can only be used for personal, non-commercial purposes.",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

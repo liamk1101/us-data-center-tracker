@@ -1,0 +1,12 @@
+{
+ "domain": "wyso.org",
+ "publisher": "WYSO (Dayton public radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": null,
+ "evidence": "No terms page found at common paths (404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-15",
+ "status": "added to allowlist"
+}

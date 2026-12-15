@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-15 05:22 UTC. 1280 records, 274 cited sources.
+Generated 2026-12-15 17:54 UTC. 1282 records, 284 cited sources.
 
 ## Provenance
 
@@ -10,6 +10,8 @@ Generated 2026-12-15 05:22 UTC. 1280 records, 274 cited sources.
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
 - Records held back (no usable location or incomplete): **18**
+- Records showing "Possible stop: unverified": **0**
+- Open signals: **65** (4 on tracked projects, 7 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -18,7 +20,7 @@ Generated 2026-12-15 05:22 UTC. 1280 records, 274 cited sources.
 | operating | 1096 |
 | planned | 129 |
 | stopped | 7 |
-| under_construction | 48 |
+| under_construction | 50 |
 
 ## Records by origin
 
@@ -28,16 +30,16 @@ Generated 2026-12-15 05:22 UTC. 1280 records, 274 cited sources.
 | epoch + osm + pnnl | 9 |
 | epoch + pnnl | 9 |
 | new | 140 |
-| osm | 38 |
-| osm + pnnl | 511 |
-| pnnl | 525 |
+| osm | 40 |
+| osm + pnnl | 519 |
+| pnnl | 517 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
 | county | 54 |
-| exact | 982 |
+| exact | 984 |
 | municipality | 84 |
 | street | 160 |
 
@@ -45,7 +47,7 @@ Approximate locations (hollow dots): 140
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 177
+- Pipeline records (planned + under construction): 179
 - With a disclosed cost: 56
 - With a third-party cost estimate: 0
 - With MW: 12
@@ -63,6 +65,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | OH | 13 | 10 (77%) | 5 (38%) | 2 (15%) | 5 (38%) | 0 (0%) | 0 |
 | AZ | 7 | 7 (100%) | 1 (14%) | 1 (14%) | 4 (57%) | 1 (14%) | 0 |
 | IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
+| SC | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | IL | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | IN | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | LA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
@@ -76,19 +79,19 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1280 | 100% |
-| lon | 1280 | 100% |
-| state | 1280 | 100% |
-| status | 1280 | 100% |
-| county | 1240 | 97% |
-| county_fips | 1236 | 97% |
-| status_as_of | 1140 | 89% |
-| name | 1073 | 84% |
-| buildings | 908 | 71% |
+| lat | 1282 | 100% |
+| lon | 1282 | 100% |
+| state | 1282 | 100% |
+| status | 1282 | 100% |
+| county | 1242 | 97% |
+| county_fips | 1238 | 97% |
+| status_as_of | 1142 | 89% |
+| name | 1075 | 84% |
+| buildings | 909 | 71% |
 | operator | 671 | 52% |
-| status_detail | 658 | 51% |
-| address | 449 | 35% |
-| municipality | 439 | 34% |
+| status_detail | 650 | 51% |
+| address | 454 | 35% |
+| municipality | 444 | 35% |
 | aliases | 230 | 18% |
 | owner | 115 | 9% |
 | stage | 88 | 7% |
@@ -153,9 +156,9 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | MD | 13 |
 | MI | 13 |
 | WY | 12 |
+| SC | 11 |
 | AL | 10 |
 | OK | 10 |
-| SC | 9 |
 | KS | 7 |
 | KY | 6 |
 | CT | 5 |
@@ -172,6 +175,15 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | WV | 2 |
 | DC | 1 |
 | VT | 1 |
+
+## Open signals on tracked projects (unverified)
+
+| Date | Class | Headline | Outlet | Project | Match | Signal |
+|---|---|---|---|---|---|---|
+| 2026-12-15 | other | Dow Jones Top Company Headlines at 9 PM ET: Oracle Reports Surging Cloud Growth, Completes Texas Data Center | morningstar.com | OpenAI Stargate Shackelford | 0.5 | sig-769b99928d7c |
+| 2026-12-15 | approval | Cumberland County PAX-1 data center advances amid neighbor concerns | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-680128144620 |
+| 2026-12-15 | other | Oracle Says Abilene Data Center Done: Server Load Is 832 MW, Under One Gigawatt | techtimes.com | OpenAI Stargate Shackelford | 0.5 | sig-0ea1a1349f17 |
+| 2026-12-14 | construction | Falls Township data center under construction to join energy initiative | trentonian.com | Amazon Falls Township Data Center | 0.7 | sig-0d951bf8c5a8 |
 
 ## Possible duplicates (research records near another record of the same company)
 

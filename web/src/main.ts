@@ -241,6 +241,22 @@ class App {
   }
 
   // ---------- stats bar ----------
+  /** Census C30: one national figure for context. Hidden in a state view, and never added to project totals. */
+  private contextChip(chip: (id: string, label: string, value: string, tip: string) => string): string {
+    const c = this.data.manifest.context?.census_c30;
+    if (this.state || !c?.value_musd_saar || !c.month) return '';
+    const month = new Date(`${c.month}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const src = c.source_id ? this.data.sources[c.source_id] : undefined;
+    return chip(
+      'c30',
+      `US data center construction spending, yearly rate <span class="muted">(Census, ${month}${c.preliminary ? ', preliminary' : ''})</span>${
+        src ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener" class="small">source</a>` : ''
+      }`,
+      fmtUSD(c.value_musd_saar * 1e6),
+      'National context only, from the US Census Bureau (Value of Construction Put in Place, private, seasonally adjusted annual rate). It covers all private data center construction, is not a sum of the projects here, and is never added to them. Filters do not change it.'
+    );
+  }
+
   private renderStats(s: ReturnType<typeof computeStats>) {
     const where = this.state ? this.map.stateName(this.state) ?? this.state : 'the US';
     const est = this.filters.includeEstimates;
@@ -314,6 +330,7 @@ class App {
           fmtInt(s.highOrCritical),
           `Planned and under-construction projects with a High (50–74) or Critical (75–100) rule-based risk score. ${fmtInt(s.scoredPipeline)} of ${fmtInt(s.pipeline)} pipeline projects are scored. Not a probability.`
         )}
+        ${this.contextChip(chip)}
         <label class="chip toggle"><input type="checkbox" id="est-toggle" ${est ? 'checked' : ''} /> Add third-party cost estimates</label>
       </div>`;
     $<HTMLInputElement>('est-toggle').addEventListener('change', (e) => {
@@ -660,13 +677,34 @@ class App {
     this.bindOpenLinks(m);
   }
 
-  private openSignals() {
-    const list = [...this.data.signals].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 300);
+  private openSignals(only: 'all' | 'tracked' = 'all') {
+    const here = this.data.signals.filter((s) => !this.state || s.state === this.state);
+    const list = here
+      .filter((s) => only === 'all' || s.matched_project_ids.length > 0)
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .slice(0, 300);
+    const where = this.state ? ` in ${esc(this.map.stateName(this.state) ?? this.state)}` : '';
+    const nameOf = (id: string) => {
+      const p = this.data.projects.find((x) => x.id === id);
+      return p ? displayName(p) : null;
+    };
+    const seg = (k: 'all' | 'tracked', label: string) =>
+      `<button type="button" class="btn btn-small ${only === k ? 'active' : ''}" data-only="${k}" aria-pressed="${only === k}">${label}</button>`;
     this.openModal(`
       <div class="modal-head"><h2 id="modal-title" tabindex="-1">Latest signals <span class="tag tag-unverified">unverified</span></h2>
         <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button></div>
-      <p class="hint">News and government-page hits found by the daily scan. They are leads, not facts: they change no fields and add no risk points until a research run verifies them against the source documents.</p>
-      ${list.length ? `<ul class="plain">${list.map((s) => signalItem(s)).join('')}</ul>` : '<p class="muted">No signals yet. They appear here once the daily news and government-page scan runs.</p>'}`);
+      <div class="seg" role="group" aria-label="Which signals">${seg('all', 'All')}${seg('tracked', 'On tracked projects')}</div>
+      <p class="hint">${fmtInt(list.length)} headlines and government-page hits${where} from the daily scan, newest first. They are leads, not facts: they change no fields and add no risk points until a research run verifies them against the source documents. News discovery: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>.</p>
+      ${
+        list.length
+          ? `<ul class="plain">${list.map((s) => signalItem(s, undefined, nameOf)).join('')}</ul>`
+          : `<p class="muted">${this.data.signals.length ? `None${where} right now.` : 'No signals yet. They appear here once the daily news and government-page scan runs.'}</p>`
+      }`);
+    const m = $('modal');
+    m.querySelectorAll<HTMLButtonElement>('button[data-only]').forEach((b) =>
+      b.addEventListener('click', () => this.openSignals(b.dataset.only as 'all' | 'tracked'))
+    );
+    this.bindOpenLinks(m);
   }
 
   private bindOpenLinks(root: HTMLElement) {

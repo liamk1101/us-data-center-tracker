@@ -2,13 +2,16 @@
 
 A web dashboard that tracks US data centers, existing and in the pipeline. It updates once a day and flags pipeline projects at risk of being stopped, blocked or delayed. Every displayed fact links to a dated source document. No paid data and no API keys.
 
-**Status:** Phase 3. The core datasets, the front end, pipeline coverage for six states (TX, VA, GA, OH, AZ, PA), the policy layer and the risk indicator are in place. Daily automation and hosting come in Phase 4.
+**Site:** https://liamk1101.github.io/us-data-center-tracker/ · **Offline copy:** the `snapshot` release · **Daily log:** the "Daily digest" issue
+
+**How it updates:** a GitHub Action refreshes the datasets every morning and collects unverified news and government-page signals. A separate research run reads the documents behind them and submits sourced changes through a verification gate. Researched pipeline coverage so far: TX, VA, GA, OH, AZ, PA.
 
 ## Layout
 
 ```
 tracker/          Python package (the pipeline): ingest/, signals/, resolve/, verify/, risk/, publish/, cli.py
-config/           sources_allowlist.yaml, risk_config.yaml, watchlist.yaml, state_policy.json, contact.yaml
+config/           sources_allowlist.yaml, news_outlets.yaml, watchlist.yaml, risk_config.yaml, state_policy.json, contact.yaml
+.github/          daily.yml (the daily update), pages.yml (checks, then deploys), ci.yml (checks on branches)
 data/             master store and published/ JSON for the site
 review/           rejected.json (gate rejections), pending_human.json (facts awaiting a person), qa_report.md
 web/              Vite + TypeScript + D3 front end
@@ -20,11 +23,13 @@ DATA_LICENSE      ODbL notice for the published data
 
 ## Running it
 
-Python 3.12 (`pip install -e .` in a virtual environment), Node 20+ for the site.
+Python 3.12 (`pip install -r requirements.txt` in a virtual environment), Node 22 for the site.
 
 ```
 python -m tracker build             # datasets + verified research facts -> data/master and data/published
 python -m tracker propose FILE      # run proposed changes through the verification gate
+python -m tracker daily             # the daily update: refresh sources, find signals, rebuild, write the digest
+python -m tracker worklist          # what the research run should look at
 python -m tracker review            # human only: confirm or reject facts from publishers that bar automated access
 python -m tracker backtest          # score known stopped projects as of the day before each decision
 python -m tracker qa                # data QA report -> review/qa_report.md

@@ -128,49 +128,81 @@ def header_timestamp(pbf: Path) -> str | None:
     return h.get("osmosis_replication_timestamp") or None
 
 
-def run(states: list[str], keep_pbf: bool = False, force: bool = False) -> None:
+def _read_manifest() -> dict:
+    path = OUT_DIR / "_manifest.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _write_manifest(manifest: dict) -> None:
+    (OUT_DIR / "_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8", newline="\n")
+
+
+def due(manifest: dict, now: datetime, limit: int, min_age_days: float = 6) -> list[str]:
+    """States to refresh today: those never loaded first, then the longest unrefreshed. Spreading the
+    states over the week refreshes each one weekly without a large download on one day."""
+    def age(st: str) -> float:
+        seen = manifest.get(st, {}).get("checked_at") or manifest.get(st, {}).get("retrieved_at")
+        return (now - datetime.fromisoformat(seen)).total_seconds() / 86400 if seen else float("inf")
+    ready = [st for st in ORDERED_STATES if age(st) >= min_age_days]
+    ready.sort(key=lambda st: -age(st))          # stable: ties keep the priority order
+    return ready[:limit]
+
+
+def process(st: str, c, manifest: dict, keep_pbf: bool = False, force: bool = False) -> str:
+    """Refresh one state. Raises on failure; the state's last good file and manifest entry are kept."""
+    url = f"{BASE}/{st}-latest.osm.pbf"
+    pbf = PBF_DIR / f"{st}-latest.osm.pbf"
+    prev = manifest.get(st, {})
+    t0 = time.time()
+    try:
+        head = c.head(url)
+        head.raise_for_status()
+        last_mod = head.headers.get("last-modified")
+        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if not force and last_mod and prev.get("last_modified") == last_mod and "error" not in prev:
+            manifest[st] = {**prev, "checked_at": stamp}
+            return f"unchanged since {last_mod}"
+        net.download(url, pbf, c)
+        size = pbf.stat().st_size
+        feats = extract(pbf)
+        before = prev.get("features", 0)
+        if before >= 5 and len(feats) < before / 2 and not force:
+            raise ValueError(f"{len(feats)} features, down from {before}; not applied, check by hand (--force applies it)")
+        ts = header_timestamp(pbf)
+        for f in feats:
+            f["state_slug"] = st
+        with open(OUT_DIR / f"{st}.jsonl", "w", encoding="utf-8", newline="\n") as fh:
+            for f in sorted(feats, key=lambda r: (r["osm_type"], r["osm_id"])):
+                fh.write(json.dumps(f, sort_keys=True) + "\n")
+        manifest[st] = {"url": url, "last_modified": last_mod, "extract_timestamp": ts, "retrieved_at": stamp,
+                        "checked_at": stamp, "pbf_bytes": size, "features": len(feats)}
+        return f"{len(feats)} features, {size / 1e6:.0f} MB, {time.time() - t0:.0f}s"
+    finally:
+        if pbf.exists() and not keep_pbf:
+            pbf.unlink()
+
+
+def run(states: list[str], keep_pbf: bool = False, force: bool = False, budget_s: float | None = None) -> dict[str, str]:
+    """-> {state: result}. One failing state never blocks the others. After budget_s seconds no further
+    state is started; the rest stay due and are picked up by the next run."""
+    start = time.monotonic()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PBF_DIR.mkdir(parents=True, exist_ok=True)
-    manifest_path = OUT_DIR / "_manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    manifest = _read_manifest()
+    out = {}
     with net.client(timeout=600) as c:
         for st in states:
-            url = f"{BASE}/{st}-latest.osm.pbf"
-            pbf = PBF_DIR / f"{st}-latest.osm.pbf"
-            t0 = time.time()
+            if budget_s is not None and time.monotonic() - start > budget_s:
+                break
             try:
-                # Skip unchanged extracts (idempotent re-runs): compare Last-Modified with the last run.
-                head = c.head(url)
-                last_mod = head.headers.get("last-modified")
-                prev = manifest.get(st, {})
-                if not force and last_mod and prev.get("last_modified") == last_mod and "error" not in prev:
-                    print(f"{st}: unchanged since {last_mod}, skipped", flush=True)
-                    continue
-                net.download(url, pbf, c)
-                size = pbf.stat().st_size
-                feats = extract(pbf)
-                ts = header_timestamp(pbf)
-                for f in feats:
-                    f["state_slug"] = st
-                with open(OUT_DIR / f"{st}.jsonl", "w", encoding="utf-8") as fh:
-                    for f in sorted(feats, key=lambda r: (r["osm_type"], r["osm_id"])):
-                        fh.write(json.dumps(f, sort_keys=True) + "\n")
-                manifest[st] = {
-                    "url": url,
-                    "last_modified": last_mod,
-                    "extract_timestamp": ts,
-                    "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    "pbf_bytes": size,
-                    "features": len(feats),
-                }
-                print(f"{st}: {len(feats)} features, {size/1e6:.0f} MB, {time.time()-t0:.0f}s", flush=True)
-            except Exception as e:  # one failing state never blocks the others
-                manifest[st] = {"url": url, "error": repr(e)}
-                print(f"{st}: FAILED {e!r}", file=sys.stderr, flush=True)
-            finally:
-                if pbf.exists() and not keep_pbf:
-                    pbf.unlink()
-            manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True))
+                out[st] = process(st, c, manifest, keep_pbf, force)
+            except Exception as e:  # noqa: BLE001
+                out[st] = f"FAILED {e!r}"
+                if "features" not in manifest.get(st, {}):      # never loaded: record why
+                    manifest[st] = {"url": f"{BASE}/{st}-latest.osm.pbf", "error": repr(e)}
+            print(f"{st}: {out[st]}", file=sys.stderr if out[st].startswith("FAILED") else sys.stdout, flush=True)
+            _write_manifest(manifest)
+    return out
 
 
 def main(argv=None) -> int:

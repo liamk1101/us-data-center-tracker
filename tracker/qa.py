@@ -7,7 +7,9 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from tracker.config import MASTER, PUBLISHED, REVIEW
+from tracker.daily import safe as cell          # outside text, made safe for a table cell
 from tracker.models import Project, fact_fields
+from tracker.signals import store
 
 OUT = REVIEW / "qa_report.md"
 
@@ -47,6 +49,10 @@ def run() -> str:
     conflicts = [(p.id, p.name, c.field) for p in projects for c in p.conflicts]
     gaps = [(p.id, k) for p in projects for k in fact_fields(p) if not p.field_sources.get(k)]
     pipe = [p for p in projects if p.status in ("planned", "under_construction")]
+    names = {p.id: p.name or "(unnamed)" for p in projects}
+    sigs = [s for s in store.load() if s.status == "open"]
+    on_tracked = sorted((s for s in sigs if s.matched_project_ids), key=lambda s: (s.date, s.id), reverse=True)
+    flags = _json(MASTER / "flags.json", {})
 
     lines = [
         f"# Data QA report", "", f"Generated {now}. {len(projects)} records, {len(sources)} cited sources.", "",
@@ -56,7 +62,10 @@ def run() -> str:
         f"- Fields where sources differ: **{len(conflicts)}**",
         f"- Facts waiting for human confirmation (`python -m tracker review`): **{len(pending)}**",
         f"- Proposed changes rejected by the gate (`review/rejected.json`): **{len(rejected)}**",
-        f"- Records held back (no usable location or incomplete): **{len(held)}**", "",
+        f"- Records held back (no usable location or incomplete): **{len(held)}**",
+        f"- Records showing \"Possible stop: unverified\": **{len(flags)}**",
+        f"- Open signals: **{len(sigs)}** ({len(on_tracked)} on tracked projects, "
+        f"{sum(1 for s in sigs if s.tier is None)} from outlets not yet reviewed and kept off the site)", "",
         "## Records by status", "", table(sorted(by_status.items()), ["Status", "Records"]), "",
         "## Records by origin", "", table(sorted(by_ds.items()), ["Datasets", "Records"]), "",
         "## Location precision", "", table(sorted(by_prec.items(), key=lambda kv: str(kv[0])), ["Precision", "Records"]), "",
@@ -77,6 +86,13 @@ def run() -> str:
               ["Field", "Records", "Share"]), "",
         "## Records by state", "", table(sorted(by_state.items(), key=lambda kv: (-kv[1], str(kv[0]))), ["State", "Records"]), "",
     ]
+    if flags:
+        lines += ["## Possible stops (unverified)", "", table([(i, cell(names.get(i, ""))) for i in sorted(flags)], ["Id", "Name"]), ""]
+    if on_tracked:
+        lines += ["## Open signals on tracked projects (unverified)", "",
+                  table([(s.date, s.keyword_class, cell(s.headline)[:110], s.domain,
+                          "; ".join(cell(names.get(i, i)) for i in s.matched_project_ids), s.match_confidence, s.id) for s in on_tracked],
+                        ["Date", "Class", "Headline", "Outlet", "Project", "Match", "Signal"]), ""]
     dups = possible_duplicates(projects)
     if dups:
         lines += ["## Possible duplicates (research records near another record of the same company)", "",

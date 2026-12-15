@@ -12,6 +12,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import io
+import json
 import re
 from collections import defaultdict
 from datetime import date, datetime, timezone
@@ -30,14 +33,52 @@ LICENSE = "CC-BY-4.0"
 STARTED = re.compile(r"\b(land clearing begins|construction begins|foundation work begins)\b", re.I)
 
 
-def fetch() -> None:
-    """Refresh the committed snapshot from epoch.ai (no key)."""
+META = SRC_DIR / "_meta.json"      # retrieval time and hashes; a fresh checkout resets file timestamps
+COLUMNS = {
+    "data_centers.csv": {"Name", "Country", "Address", "Owner", "Users", "Current power (MW)",
+                         "Current total capital cost (2025 USD billions)"},
+    "data_center_timelines.csv": {"Data center", "Date", "Construction status", "Buildings operational", "Power (MW)"},
+}
+
+
+def _hash(content: bytes) -> str:
+    return hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def check_snapshot(name: str, content: bytes, previous: bytes | None) -> None:
+    """Refuse a download that is not the expected table or has lost a fifth of its rows: a bad file must
+    never replace a good one."""
+    reader = csv.DictReader(io.StringIO(content.decode("utf-8")))
+    missing = COLUMNS[name] - set(reader.fieldnames or [])
+    if missing:
+        raise ValueError(f"{name}: expected columns missing: {sorted(missing)}")
+    rows = sum(1 for _ in reader)
+    before = sum(1 for _ in csv.DictReader(io.StringIO(previous.decode("utf-8")))) if previous else 0
+    if rows < max(1, 0.8 * before):
+        raise ValueError(f"{name}: {rows} rows, down from {before}; not applied, check by hand")
+
+
+def refresh(client) -> str:
+    """Update the committed snapshot if epoch.ai has a new one (no key). Both files change together."""
+    meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {"sha256": {}}
+    new = {}
+    for url in (MAIN_URL, TIMELINES_URL):
+        name = url.rsplit("/", 1)[1]
+        r = net.get(url, client)
+        r.raise_for_status()
+        path = SRC_DIR / name
+        check_snapshot(name, r.content, path.read_bytes() if path.exists() else None)
+        new[name] = r.content
+    hashes = {n: _hash(b) for n, b in new.items()}
+    if hashes == meta["sha256"]:
+        return "unchanged"
     SRC_DIR.mkdir(parents=True, exist_ok=True)
-    with net.client() as c:
-        for url in (MAIN_URL, TIMELINES_URL):
-            r = net.get(url, c)
-            r.raise_for_status()
-            (SRC_DIR / url.rsplit("/", 1)[1]).write_bytes(r.content)
+    for n, b in new.items():
+        (SRC_DIR / n).write_bytes(b)
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    META.write_text(json.dumps({"retrieved_at": now.isoformat(), "snapshot_date": now.date().isoformat(), "sha256": hashes},
+                               indent=1, sort_keys=True), encoding="utf-8", newline="\n")
+    return "updated"
 
 
 def confident(value: str) -> list[str]:
@@ -97,9 +138,11 @@ def load(today: date | None = None, client=None) -> tuple[list[Feature], list[So
     today = today or datetime.now(timezone.utc).date()
     main_csv, tl_csv = SRC_DIR / "data_centers.csv", SRC_DIR / "data_center_timelines.csv"
     if not main_csv.exists():
-        fetch()
-    snap = date.fromtimestamp(main_csv.stat().st_mtime)
-    retrieved = datetime.fromtimestamp(main_csv.stat().st_mtime, tz=timezone.utc)
+        with net.client() as c:
+            refresh(c)
+    meta = json.loads(META.read_text(encoding="utf-8"))
+    snap = date.fromisoformat(meta["snapshot_date"])
+    retrieved = datetime.fromisoformat(meta["retrieved_at"])
     s_main, s_tl = sources(snap, retrieved)
     geo_sources = {
         geocode.SOURCE_GEOCODER: Source(

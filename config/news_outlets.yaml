@@ -1,0 +1,147 @@
+# News organizations whose headlines may appear as "unverified" signals and count toward the
+# "Possible stop: unverified" flag (docs/METHODOLOGY.md, Signals).
+#
+# This is NOT the list of outlets the tracker may cite for facts: that is sources_allowlist.yaml.
+# The daily job never opens these outlets' articles. It keeps a headline, link and date from GDELT's
+# public index. A fact enters a record only through `python -m tracker propose`, under the citing rules.
+#
+# To add one: it must be a news organization with its own reporters (newspaper, TV or radio station,
+# public radio, trade press). Leave out press-release wires, aggregators, investor-promotion sites,
+# advocacy groups and political commentary. Group it under its home state; that state is assumed when a
+# headline does not say where it is about. Outlets that cover several states go under `regional`.
+
+home_state:
+  AK: [alaskasnewssource.com, kmxt.org, kyuk.org]
+  AL: [apr.org]
+  AR: [kasu.org, ualrpublicradio.org]
+  AZ: [azfamily.com, azpm.org, eacourier.com, kawc.org, kjzz.org, knau.org, kold.com, kvoa.com, kyma.com, tucson.com, yumasun.com]
+  CA: [eastcountymagazine.org, kalw.org, kazu.org, kcbx.org, kclu.org, kpbs.org, kvpr.org, kzyx.org, thereporter.com, timesheraldonline.com]
+  CO: [bizwest.com, dailycamera.com, kktv.com, ksut.org, kunc.org]
+  CT: [courant.com, hartfordbusiness.com, newtownbee.com]
+  FL: [wfsu.org, wgcu.org, wjct.org, wlrn.org, wuft.org]
+  GA: [chattooga1180.com, effinghamherald.net, mdjonline.com, times-herald.com, wabe.org, wrdw.com, wsbtv.com]
+  IA: [iowapublicradio.org, kiwaradio.com, kscj.com, timesrepublican.com]
+  ID: [kmvt.com]
+  IL: [chicagotribune.com, hpherald.com, news-gazette.com, rockfordnewsfirst.com, taylorvilledailynews.com, tspr.org, wglt.org, wlds.com, wsiu.org]
+  IN: [elkharttruth.com, insideindianabusiness.com, wbaa.org, wboi.org, wfyi.org, wlfi.com]
+  KS: [kansaspublicradio.org, kmaj1440.com, kmuw.org, ljworld.com, wibw.com]
+  KY: [mountaineagle.com, the-messenger.com, wkms.org, wkyt.com, wkyufm.org, wuky.org]
+  LA: [kedm.org, krvs.org, louisianaradionetwork.com, theadvocate.com, wrkf.org]
+  MA: [berkshireeagle.com, bostonglobe.com, capeandislands.org, recorder.com, wbjournal.com, wbur.org]
+  MD: [somdnews.com, stardem.com, wypr.org]
+  ME: [bangordailynews.com, wiscassetnewspaper.com]
+  MI: [9and10news.com, bridgemi.com, interlochenpublicradio.org, michiganpublic.org, upnorthlive.com, wemu.org, wkzo.com, wmuk.org, wwmt.com]
+  MN: [fillmorecountyjournal.com, hometownsource.com]
+  MO: [abc17news.com, kbia.org, ksmu.org, newspressnow.com]
+  MS: [wdam.com]
+  MT: [ypradio.org]
+  NC: [wcti12.com, wfae.org, wfdd.org, whqr.org, wncw.org, wral.com]
+  ND: [bismarcktribune.com, kfyrtv.com, kvrr.com, prairiepublic.org]
+  NE: [northplattebulletin.com]
+  NH: [nhpr.org]
+  NJ: [trentonian.com]
+  NM: [abqjournal.com, kenw.org, krwg.org, ksfr.org, kunm.org, santafenewmexican.com]
+  NV: [carsonnow.org, foxreno.com, knpr.org, kunr.org, mynews4.com, news3lv.com]
+  NY: [dailygazette.com, fingerlakes1.com, fltimes.com, northcountrypublicradio.org, rocklandtimes.com, waer.org, whec.com, wnyc.org, wrvo.org]
+  OH: [abc6onyourside.com, daytondailynews.com, journal-news.com, local12.com, mariettatimes.com, myfox28columbus.com, springfieldnewssun.com, thevwindependent.com, wcbe.org, wcpo.com, wcsmradio.com, whio.com, wvxu.org, wyso.org, wysu.org]
+  OK: [kccu.org, kgou.org, publicradiotulsa.org]
+  OR: [eastoregonian.com, hermistonherald.com, ijpr.org, klcc.org]
+  PA: [bradfordera.com, butlereagle.com, heraldstandard.com, inquirer.com, lockhaven.com, observer-reporter.com, phillyvoice.com, sungazette.com, thecourierexpress.com, thereporteronline.com, thetimes-tribune.com, wdiy.org, wfmz.com, witf.org, wpsu.org, wvia.org]
+  SC: [abccolumbia.com, foxcarolina.com, greenvillebusinessmag.com, postandcourier.com, southcarolinapublicradio.org, wgog.com, wistv.com, wyff4.com]
+  SD: [capjournal.com, dakotanewsnow.com, newscenter1.tv, yankton.net]
+  TN: [clarksvilleonline.com, wbbjtv.com]
+  TX: [abc13.com, click2houston.com, easttexasradio.com, fox26houston.com, fox34.com, fox4news.com, fox7austin.com, gilmermirror.com, houstonpublicmedia.org, kacu.org, kcbd.com, kdhnews.com, ketr.org, krgv.com, kristv.com, ksat.com, ktbb.com, ktxs.com, kut.org, kwbu.org, kwtx.com, kxxv.com, nbcdfw.com, sacurrent.com, texastribune.org, tpr.org, tylerpaper.com]
+  UT: [cachevalleydaily.com, kpcw.org, upr.org]
+  VA: [12onyourside.com, augustafreepress.com, dailypress.com, henricocitizen.com, pilotonline.com, vpm.org, wmra.org, wvtf.org, wydaily.com]
+  VT: [benningtonbanner.com]
+  WA: [applevalleynewsnow.com, dailyrecordnews.com, heraldnet.com, khq.com, kiro7.com, kpq.com, kuow.org, kw3.com, nbcrightnow.com, spokanepublicradio.org, spokesman.com, wenatcheeworld.com, yoursourceone.com]
+  WI: [biztimes.com, doorcountydailynews.com, fox11online.com, hudsonstarobserver.com, riverfallsjournal.com, urbanmilwaukee.com, wbay.com, wpr.org, wxpr.org]
+  WV: [herald-dispatch.com, newsandsentinel.com, wchstv.com, wdtv.com, wvgazettemail.com, wvpublic.org]
+  WY: [wyomingnews.com, wyomingpublicmedia.org]
+
+regional:                      # outlet: the states it covers
+  actionnews5.com: [TN, MS, AR]
+  agweek.com: [ND, SD, MN]
+  columbiagorgenews.com: [OR, WA]
+  duluthnewstribune.com: [MN, WI]
+  fox13memphis.com: [TN, MS, AR]
+  hppr.org: [KS, OK, TX]
+  inforum.com: [ND, MN]
+  kcur.org: [MO, KS]
+  kimt.com: [MN, IA]
+  kmaland.com: [IA, NE, MO]
+  kmbc.com: [MO, KS]
+  kotatv.com: [SD, WY]
+  kshb.com: [MO, KS]
+  ktiv.com: [IA, NE, SD]
+  local3news.com: [TN, GA]
+  mynbc5.com: [NY, VT]
+  navajotimes.com: [AZ, NM, UT]
+  newschannel9.com: [TN, GA]
+  texarkanagazette.com: [TX, AR]
+  wamc.org: [NY, MA]
+  wboc.com: [MD, DE, VA]
+  wcyb.com: [TN, VA]
+  wdio.com: [MN, WI]
+  wknofm.org: [TN, MS, AR]
+  wpsdlocal6.com: [KY, IL, MO]
+  wsaz.com: [WV, KY, OH]
+  wsoctv.com: [NC, SC]
+  wtoc.com: [GA, SC]
+  wutc.org: [TN, GA]
+  wvik.org: [IL, IA]
+
+national:                      # national news and trade press
+  - businessinsider.com
+  - cbsnews.com
+  - circleofblue.org
+  - cnbc.com
+  - commercialobserver.com
+  - constructiondive.com
+  - datacenterknowledge.com
+  - dailyyonder.com
+  - enr.com
+  - fortune.com
+  - governing.com
+  - govtech.com
+  - insurancejournal.com
+  - patch.com
+  - rtoinsider.com
+  - techcrunch.com
+  - technical.ly
+  - theguardian.com
+  - time.com
+  - utilitydive.com
+  - wired.com
+
+# Never kept, not even as unreviewed leads: press-release wires, aggregators and syndication shells.
+ignored:
+  - 247wallst.com
+  - aol.com
+  - asiabulletin.com
+  - australianherald.com
+  - australiannews.net
+  - bignewsnetwork.com
+  - californiatelegraph.com
+  - cedarnews.net
+  - dallassun.com
+  - finanznachrichten.de
+  - floridastatesman.com
+  - globenewswire.com
+  - malaysiasun.com
+  - naturalnews.com
+  - newjerseytelegraph.com
+  - openpr.com
+  - orlandoecho.com
+  - philippinetimes.com
+  - pravdareport.com
+  - prnewswire.com
+  - sanantoniopost.com
+  - singaporestar.com
+  - sydneysun.com
+  - texasguardian.com
+  - theuknews.com
+  - torontotelegraph.com
+  - webindia123.com
+  - wn.com
+  - zerohedge.com

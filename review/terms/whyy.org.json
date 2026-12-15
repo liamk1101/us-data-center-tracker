@@ -4,9 +4,9 @@
  "tier": 3,
  "kind": "news",
  "automated_access": "barred",
- "terms_url": "https://whyy.org/terms-of-use/",
- "evidence": "robots.txt disallows our User-Agent for the terms pages (fetch refused); terms not read.",
+ "terms_url": null,
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read.",
  "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "status": "added to allowlist"
 }

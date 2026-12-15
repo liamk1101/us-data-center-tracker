@@ -7,6 +7,9 @@
   fetch    - read a web page under the source rules (the only way research agents read pages)
   records  - list existing records, to attach facts to them instead of creating duplicates
   backtest - score known stopped projects using only what was true before each decision
+  daily    - the daily update: refresh sources, find signals, rebuild, write the digest
+  worklist - what the research run should look at: possible stops, open signals, stale records
+  resolve  - close signals after reading their documents (clears the "Possible stop" flag they raised)
   terms    - record a publisher's terms-of-use check (lets `fetch` read it; the gate needs the allowlist)
 """
 
@@ -21,7 +24,7 @@ from pathlib import Path
 def _build(args) -> int:
     from tracker import build, research
     r = build.run(overlay=research.overlay, baseline=args.baseline)
-    print(json.dumps({k: v for k, v in r.items() if k != "notes"}, indent=1, default=str))
+    print(json.dumps({k: v for k, v in r.items() if k not in ("notes", "changes")}, indent=1, default=str))
     for n in r["notes"]:
         print("note:", n)
     return 0
@@ -170,6 +173,35 @@ def _qa(args) -> int:
     return 0
 
 
+def _daily(args) -> int:
+    from tracker import daily
+    unknown = set(args.skip) - set(daily.STEPS)
+    if unknown:
+        print(f"unknown steps: {sorted(unknown)}; choose from {list(daily.STEPS)}")
+        return 2
+    rep = daily.run(osm_max=args.osm_max, skip=set(args.skip))
+    print((daily.OUT / "digest.md").read_text(encoding="utf-8"))
+    return 0 if rep["ok"] else 1
+
+
+def _worklist(args) -> int:
+    from tracker import daily
+    print(daily.worklist(limit=args.limit))
+    return 0
+
+
+def _resolve(args) -> int:
+    from tracker.signals import store
+    signals = store.load()
+    done = store.resolve(signals, args.ids, args.outcome, args.note)
+    for i in args.ids:
+        print(f"{i}: {'closed' if i in done else 'not found, or already closed'}")
+    if done:
+        store.save(signals)
+        print("Run `python -m tracker build` to update the site data and flags.")
+    return 0 if len(done) == len(args.ids) else 2
+
+
 def _backtest(args) -> int:
     from tracker.risk import backtest
     cases = backtest.run()
@@ -198,6 +230,18 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("backtest", help="Score the known stopped projects as of the day before each decision.")
 
+    d = sub.add_parser("daily", help="Refresh sources, find signals, rebuild and write the digest.")
+    d.add_argument("--osm-max", type=int, default=8, help="OpenStreetMap states to refresh at most (default 8; 51 for a full load).")
+    d.add_argument("--skip", nargs="*", default=[], help="Steps to leave out: epoch census pnnl osm gdelt rss watchlist")
+
+    w = sub.add_parser("worklist", help="List what the research run should look at, most important first.")
+    w.add_argument("--limit", type=int, default=25, help="Rows per section.")
+
+    rs = sub.add_parser("resolve", help="Close signals after reading their documents.")
+    rs.add_argument("ids", nargs="+", help="Signal ids (sig-...).")
+    rs.add_argument("--outcome", required=True, choices=["applied", "no_change", "not_relevant", "duplicate"])
+    rs.add_argument("--note", required=True, help="What the document said, in one line.")
+
     f = sub.add_parser("fetch", help="Read a web page under the source rules (allowlist, terms, robots.txt).")
     f.add_argument("url")
     f.add_argument("--terms", action="store_true", help="Allow reading the terms/legal page of an unchecked domain.")
@@ -224,7 +268,8 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     return {"build": _build, "propose": _propose, "review": _review, "qa": _qa, "fetch": _fetch,
-            "records": _records, "terms": _terms, "backtest": _backtest}[args.command](args)
+            "records": _records, "terms": _terms, "backtest": _backtest, "daily": _daily, "worklist": _worklist,
+            "resolve": _resolve}[args.command](args)
 
 
 if __name__ == "__main__":

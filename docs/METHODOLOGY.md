@@ -103,6 +103,41 @@ A policy is a record of its own with its own sources: a state action (`policy:TX
 - **Coverage is by name, never by distance.** A township's moratorium covers projects whose sources place them in that township. A county's covers its unincorporated area: a project in an incorporated city or town is not counted, because that place zones for itself. If a project's municipality is unknown, a municipal restriction is not applied to it.
 - **The list is not complete.** There is no national register of local moratoria. "None on record" is not proof there is none.
 
+## Signals and the "Possible stop" flag
+
+A signal is an unverified lead: a headline, or a change on a government page, that mentions a data center. **Signals never change a record, a count, a cost or a risk score.** They are shown separately and labeled "unverified" until a research run reads the underlying document.
+
+**Where they come from** (`tracker daily`, every morning):
+
+- **News headlines** from the GDELT Project's public article index for the last 48 hours. Only the link, outlet, date and headline are kept. The articles are not opened.
+- **Feeds** of the few publishers whose terms allow automated reading.
+- **Government pages** in `config/watchlist.yaml`. New documents on them are opened and searched for data centers and tracked project names. The first reading of a page is its baseline and raises nothing.
+
+**Which outlets are shown.** The site shows headlines only from reviewed outlets: those in `config/news_outlets.yaml` and Tier 1 and 3 of the allowlist. Headlines from other outlets are kept for the research run and named in the digest, never shown. Press-release wires, aggregators and excluded sites are dropped. The same headline in several outlets is one syndicated story and is kept once.
+
+**Class.** Fixed word rules sort each headline into stop, approval, construction, policy or other. "Stop" needs wording that says a project *was* denied, withdrawn, cancelled, halted or paused. A denial that someone wants, fears, recommends or will vote on is not a stop, and rejecting a moratorium is policy news. In government documents, the passage must be about the data center itself and state an action, so another applicant's denial or a resident's comment does not count.
+
+**Matching to a project** uses fixed rules, with the confidence each one carries:
+
+| Rule | Confidence |
+|---|---|
+| The project's own name or alias | 0.95 (0.85 if the state is unknown; 0.55 for a bare "Project X" code name) |
+| Its company, and its town or county | 0.85 (0.50 if the same company already operates a site there, since the story may be about that one) |
+| Its town, when it is the only tracked pipeline project there | 0.70 |
+| Its county, under the same condition | 0.60 |
+| Its company and state, both in the headline, when that is its only one there | 0.50 |
+
+If several tracked projects share the place, none is picked and the signal shows only the place. If the state is uncertain, a place match is capped at 0.50.
+
+**"Possible stop: unverified"** appears on a planned or under-construction project when, within 7 days:
+
+- two independent reviewed outlets carry a "stop" signal for it (different outlets and different headlines, each matched at 0.60 or more); or
+- one government page does, and names the project or its company (0.85 or more).
+
+The flag adds no risk points and does not change the status. It clears when a research run has read the documents and closed the signals.
+
+**Limits.** GDELT does not cover every local paper, and headlines can mislead. Most places with tracked projects have no agenda page that can be read automatically: on 2026-12-15, 56 of 179 pipeline projects were in a town or county with a watched page (docs/SOURCES.md). No signal is not evidence that nothing happened.
+
 ## Risk indicator
 
 A rule-based score from 0 to 100 for planned and under-construction projects. **It is not a probability.** Operating projects show "n/a" and stopped projects show their outcome. Weights, caps and tiers are in [`config/risk_config.yaml`](../config/risk_config.yaml); the rules are in `tracker/risk/engine.py`.
