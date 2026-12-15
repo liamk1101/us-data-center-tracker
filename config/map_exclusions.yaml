@@ -1,0 +1,29 @@
+# OpenStreetMap elements that carry a data center tag but are not data centers (docs/RUNBOOK.md).
+#
+# Only a person adds an entry. The daily job, the research run and the pipeline never do: a record is
+# removed from the site only because someone decided that the map is wrong about it.
+# An entry also covers the PNNL Atlas row for the same element, since the Atlas is built from OpenStreetMap.
+#
+# element: node/ID, way/ID or relation/ID, as in the address of the element's page on openstreetmap.org.
+
+elements:
+  - element: node/8641856300
+    name: "Chick-fil-A Hiring Center"
+    state: "MI"
+    reason: "A restaurant hiring office, judging by its name."
+    decided: 2026-12-15
+  - element: node/7264976991
+    name: "Agricultural and Biological Engineering"
+    state: "IN"
+    reason: "A university department, judging by its name."
+    decided: 2026-12-15
+  - element: node/7264976228
+    name: "Learning GIS!"
+    state: "IN"
+    reason: "Looks like a mapping exercise, judging by its name."
+    decided: 2026-12-15
+  - element: node/10796113033
+    name: "Profit Finder Pro Software"
+    state: "AZ"
+    reason: "A software company, judging by its name. The VaultLogix point beside it stays."
+    decided: 2026-12-15

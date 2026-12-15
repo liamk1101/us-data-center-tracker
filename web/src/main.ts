@@ -655,7 +655,7 @@ class App {
         const src = c.source_id ? this.data.sources[c.source_id] : null;
         const v = (x: unknown) => (x == null || x === '' ? '—' : typeof x === 'object' ? JSON.stringify(x) : String(x));
         return `<li><span class="tl-date">${fmtDate(c.date)}</span>
-          ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>` : esc(policyName(c.project_id))}
+          ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>` : c.new === 'removed' ? esc(v(c.old ?? c.project_id)) : esc(policyName(c.project_id))}
           — ${c.field === '(record)' ? `record ${esc(v(c.new))}` : `${esc(humanize(c.field))}: ${c.old == null ? '' : `${esc(v(c.old))} → `}${esc(v(c.new))}`}
           ${src ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener" class="small">source</a>` : ''}
           <span class="muted small">(${c.correction ? 'correction of our earlier reading' : esc(humanize(c.applied_by))})</span></li>`;

@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-15 20:15 UTC. 1293 records, 305 cited sources.
+Generated 2026-12-15 20:23 UTC. 1290 records, 305 cited sources.
 
 ## Provenance
 
@@ -17,7 +17,7 @@ Generated 2026-12-15 20:15 UTC. 1293 records, 305 cited sources.
 
 | Status | Records |
 |---|---|
-| operating | 1063 |
+| operating | 1060 |
 | planned | 133 |
 | stopped | 7 |
 | under_construction | 90 |
@@ -30,8 +30,8 @@ Generated 2026-12-15 20:15 UTC. 1293 records, 305 cited sources.
 | epoch + osm + pnnl | 12 |
 | epoch + pnnl | 5 |
 | new | 143 |
-| osm | 47 |
-| osm + pnnl | 657 |
+| osm | 46 |
+| osm + pnnl | 655 |
 | pnnl | 380 |
 
 ## Location precision
@@ -41,7 +41,7 @@ Generated 2026-12-15 20:15 UTC. 1293 records, 305 cited sources.
 | county | 56 |
 | exact | 988 |
 | municipality | 86 |
-| street | 163 |
+| street | 160 |
 
 Approximate locations (hollow dots): 144
 
@@ -84,23 +84,23 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1293 | 100% |
-| lon | 1293 | 100% |
-| state | 1293 | 100% |
-| status | 1293 | 100% |
-| county | 1253 | 97% |
-| county_fips | 1248 | 97% |
-| status_as_of | 1150 | 89% |
-| name | 1085 | 84% |
+| lat | 1290 | 100% |
+| lon | 1290 | 100% |
+| state | 1290 | 100% |
+| status | 1290 | 100% |
+| county | 1250 | 97% |
+| county_fips | 1245 | 97% |
+| status_as_of | 1147 | 89% |
+| name | 1082 | 84% |
 | buildings | 915 | 71% |
-| operator | 676 | 52% |
+| operator | 675 | 52% |
 | address | 558 | 43% |
 | municipality | 544 | 42% |
 | status_detail | 514 | 40% |
-| aliases | 236 | 18% |
+| aliases | 235 | 18% |
 | owner | 129 | 10% |
 | stage | 91 | 7% |
-| developer | 84 | 6% |
+| developer | 84 | 7% |
 | construction_start_date | 77 | 6% |
 | mw_facility | 69 | 5% |
 | mw_basis | 68 | 5% |
@@ -152,16 +152,16 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | IA | 19 |
 | MO | 19 |
 | NC | 19 |
-| IN | 18 |
 | WI | 18 |
 | NV | 17 |
 | FL | 16 |
+| IN | 16 |
 | MN | 16 |
 | NE | 16 |
 | UT | 16 |
-| MI | 14 |
 | NM | 14 |
 | MD | 13 |
+| MI | 13 |
 | WY | 12 |
 | SC | 11 |
 | AL | 10 |

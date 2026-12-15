@@ -38,7 +38,7 @@ Records whose location can't be determined at least to a municipality are held b
 3. Features naming different operators are never grouped, and a campus never spans more than 3 km corner to corner (this stops chains of nearby buildings from merging a whole county).
 4. An Epoch AI site joins a nearby group (2 km, or 8 km for an approximate location) whose operator, owner or name matches its owner or name, or the single group within 300 m. Two Epoch AI sites are never grouped.
 
-Record ids (`dc-` plus 10 characters) stay the same from run to run. The pipeline never merges or deletes records on its own:
+Record ids (`dc-` plus 10 characters) stay the same from run to run. The pipeline never merges or deletes records on its own. A person can rule out a map element that is tagged as a data center but is not one (`config/map_exclusions.yaml`); the change log then shows the record as removed. Otherwise:
 
 - If new data would join two existing records, they stay separate and both are flagged as possible duplicates.
 - If a record's features disappear from every source (a new Atlas version can drop locations), the record is kept as it was and flagged as missing from the latest sources.

@@ -10,7 +10,7 @@ import json
 from datetime import date, datetime, timezone
 
 from tracker import geo, policies
-from tracker.config import MASTER
+from tracker.config import MASTER, excluded_map_keys
 from tracker.ingest import census_c30, epoch, osm_features, pnnl_atlas
 from tracker.models import ChangeLogEntry, Policy, Project, Source, fact_fields
 from tracker.publish import site
@@ -84,9 +84,10 @@ def run(today: date | None = None, overlay=None, baseline: bool = False, correct
     reg = SourceRegistry()
     registry = load_registry()
     feats, held = [], []
+    excluded = excluded_map_keys()
     for loader in (pnnl_atlas.load, osm_features.load):
         f, s = loader()
-        feats += f
+        feats += [x for x in f if x.key not in excluded]
         for x in s:
             reg.add(x)
     f, s, h = epoch.load(today)
@@ -110,11 +111,15 @@ def run(today: date | None = None, overlay=None, baseline: bool = False, correct
         notes += n
 
     # Never delete automatically: a record whose features no longer appear in any source is kept as it
-    # was, and flagged for a person to review with `python -m tracker review`.
+    # was, and flagged for a person to review with `python -m tracker review`. The one exception is a record
+    # whose every map element a person has ruled out in config/map_exclusions.yaml.
     old_records = {r["id"]: r for r in read_jsonl(PROJECTS)}
     present = {p.id for p in projects}
+    removed = []
     for pid, rec in sorted(old_records.items()):
-        if pid not in present:
+        if pid not in present and rec["dataset_keys"] and set(rec["dataset_keys"]) <= excluded:
+            removed.append(rec)
+        elif pid not in present:
             flag = "missing_from_latest_sources"
             rec["review_flags"] = sorted(set(rec.get("review_flags", [])) | {flag})
             projects.append(Project.model_validate(rec))
@@ -168,6 +173,9 @@ def run(today: date | None = None, overlay=None, baseline: bool = False, correct
         elif c.project_id in research_ids:
             c.applied_by = "research_run"
         c.correction = correction and c.applied_by == "pipeline"
+    new_changes += [ChangeLogEntry(date=now, project_id=r["id"], field="(record)", old=r.get("name"), new="removed",
+                                   source_id=(r["field_sources"].get("status") or [None])[0], applied_by="human")
+                    for r in removed]
     if baseline or first_build:   # bulk dataset loads are not news; research findings still are
         new_changes = [c for c in new_changes if c.applied_by != "pipeline"]
     # The first load of a state's OpenStreetMap extract is a bulk load too: its pipeline changes in that

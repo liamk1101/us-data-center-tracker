@@ -74,7 +74,7 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 
 ## `changes.json`, `signals.json`, `policies.json`
 
-- `changes.json`: `{"changes": [ChangeLogEntry]}` with `{date, project_id, field, old, new, source_id, applied_by}`; `applied_by` is `pipeline`, `research_run` or `human`. `correction: true` marks a change made because the tracker had read the source wrongly: nothing changed at the site itself.
+- `changes.json`: `{"changes": [ChangeLogEntry]}` with `{date, project_id, field, old, new, source_id, applied_by}`; `applied_by` is `pipeline`, `research_run` or `human`. `correction: true` marks a change made because the tracker had read the source wrongly: nothing changed at the site itself. `(record)` with `new: "removed"` is a record a person ruled out (`config/map_exclusions.yaml`); `old` is its name.
 - `signals.json`: `{"signals": [Signal]}`: `{id, url, outlet, date, headline, keyword_class, kind, state, place, matched_project_ids, match_confidence, status}`. `keyword_class`: `stop` · `approval` · `construction` · `policy` · `other`. `kind`: `news` · `government_page`. `status`: `open` · `resolved`. Last 60 days, reviewed outlets and government pages only. Always shown as **unverified**.
 - `policies.json`: `{"state_policy": {"states": {USPS: StatePolicy}, "status_values": [...]}, "local": [PolicyAction]}`.
   - `StatePolicy` = `{status, scope, effective_date, end_date, as_of, source_ids, actions: [PolicyAction]}`. `status` is the strongest active action; `none_known` means searched, nothing found; a state that is missing has not been reviewed.

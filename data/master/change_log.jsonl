@@ -307,3 +307,7 @@
 {"applied_by": "pipeline", "correction": true, "date": "2026-12-15T20:11:19Z", "field": "status", "new": "under_construction", "old": "operating", "project_id": "dc-yvyzial5wp", "source_id": "src-osm-virginia-2026-12-13"}
 {"applied_by": "research_run", "date": "2026-12-15T20:13:57Z", "field": "municipality", "new": "Point Pleasant", "old": null, "project_id": "dc-ryf7upyqaw", "source_id": "src-dep-wv-gov-2026-09-29-ca76c6a9"}
 {"applied_by": "research_run", "date": "2026-12-15T20:13:57Z", "field": "buildings", "new": 7, "old": null, "project_id": "dc-v6sotky2mx", "source_id": "src-sidneyoh-com-nd-e573deec"}
+{"applied_by": "human", "date": "2026-12-15T20:22:57Z", "field": "(record)", "new": "removed", "old": "Chick-fil-A Hiring Center", "project_id": "dc-4e5uzii5yj", "source_id": "src-osm-michigan-2026-12-14"}
+{"applied_by": "pipeline", "date": "2026-12-15T20:22:57Z", "field": "name", "new": "VaultLogix", "old": "Profit Finder Pro Software", "project_id": "dc-5wo3d3dxjn", "source_id": "src-osm-arizona-2026-12-13"}
+{"applied_by": "human", "date": "2026-12-15T20:22:57Z", "field": "(record)", "new": "removed", "old": "Learning GIS!", "project_id": "dc-g52tizltrk", "source_id": "src-osm-indiana-2026-12-14"}
+{"applied_by": "human", "date": "2026-12-15T20:22:57Z", "field": "(record)", "new": "removed", "old": "Agricultural and Biological Engineering", "project_id": "dc-wq4t666vt5", "source_id": "src-osm-indiana-2026-12-14"}

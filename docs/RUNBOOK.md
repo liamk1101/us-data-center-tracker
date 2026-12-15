@@ -27,6 +27,8 @@ Set up once: `python -m venv .venv`, then `.venv\Scripts\pip install -r requirem
 
 **Review flags** (`possible_duplicate`, `split_from`, `missing_from_latest_sources`) are listed in the QA report. Records are never merged or deleted automatically.
 
+**Map entries that are not data centers.** Anyone can tag anything on OpenStreetMap, so now and then an office or a shop arrives as a data center. Add its element to `config/map_exclusions.yaml` with the reason and run `python -m tracker build`. Only a person does this. Correcting the tag on openstreetmap.org fixes it for everyone.
+
 ## The daily run
 
 `.github/workflows/daily.yml` runs at 11:17 UTC (6:17 AM Eastern in winter, 7:17 AM in summer). GitHub can start it up to an hour late. Start it by hand under **Actions > Daily update > Run workflow**, or with `gh workflow run daily.yml`.

@@ -8,9 +8,10 @@ import re
 from datetime import date, datetime
 
 import pytest
+import yaml
 
 from tracker import geo
-from tracker.config import PUBLISHED, allowlist
+from tracker.config import MASTER, PUBLISHED, allowlist
 from tracker.models import Project, Source, fact_fields
 from tracker.publish.site import PIPELINE, STATE_NAME, mw_of
 from tracker.store import read_jsonl, SOURCES
@@ -186,3 +187,13 @@ def test_policies_are_sourced(sources):
         assert x["source_ids"] and all(s in sources for s in x["source_ids"]), x["id"]
     for p in load("projects.json")["projects"]:
         assert set(p.get("local_moratorium_ids", [])) <= ids
+
+
+def test_map_elements_a_person_ruled_out_are_not_on_the_site():
+    from tracker.config import CONFIG, excluded_map_keys
+    entries = yaml.safe_load((CONFIG / "map_exclusions.yaml").read_text(encoding="utf-8"))["elements"]
+    assert all(re.fullmatch(r"(node|way|relation)/\d+", e["element"]) and e["reason"] and e["decided"] for e in entries)
+    excluded = excluded_map_keys()
+    assert {"osm:node/8641856300", "pnnl:point/8641856300"} <= excluded
+    rows = [json.loads(line) for line in (MASTER / "projects.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert not [p["id"] for p in rows if set(p["dataset_keys"]) & excluded]
