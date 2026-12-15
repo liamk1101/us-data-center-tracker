@@ -29,6 +29,7 @@ from tracker.store import PROJECTS, read_jsonl
 OUT = RAW / "daily"
 FLAGS = MASTER / "flags.json"
 SITE = "https://liamk1101.github.io/us-data-center-tracker/"
+GDELT_GAP = 24                     # files of 15 minutes: six hours
 OSM_BUDGET_S = 75 * 60             # the workflow stops at 150 minutes; states not reached wait for tomorrow
 STEPS = ("epoch", "census", "pnnl", "osm", "gdelt", "rss", "watchlist")
 
@@ -122,6 +123,8 @@ def run(osm_max: int = 8, skip: set[str] | None = None, now: datetime | None = N
             arts, read, info = gdelt.scan(c, done, now=now, hours=hours)
             if not read and info["failed"]:
                 raise RuntimeError(f"no file could be read ({info['failed']} failed)")
+            if info["not_posted"] >= GDELT_GAP:        # a few late files are normal; a long gap is not a quiet news day
+                rep["failures"]["gdelt gap"] = f"{info['not_posted']} of the last {hours * 4} files were not posted; news may be missing"
             keep = set(gdelt.slots(now, hours + 24))
             state["_gdelt"] = {"read": sorted((done | read) & keep)}
             found.extend(s for a in arts if (s := store.from_article(a, "gdelt", matcher, now)))

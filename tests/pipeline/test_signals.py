@@ -334,3 +334,16 @@ def test_a_data_centers_menu_item_does_not_flag_every_press_release():
     assert not common.DATA_CENTER.search(clean("Governor Secures $27 Million Investment. A paint company will expand.", "Governor Secures $27 Million Investment"))
     assert common.DATA_CENTER.search(clean("Governor Secures Investment. The plant supplies a data center in Erie.", "Governor Secures Investment"))
     assert common.DATA_CENTER.search(clean("Governor Signs Data Center Order Today", "Governor Signs Data Center Order Today"))
+
+
+@pytest.mark.parametrize("missing,reported", [(3, False), (30, True)])
+def test_a_long_gdelt_gap_is_a_failure_not_a_quiet_day(monkeypatch, tmp_path, missing, reported):
+    monkeypatch.setattr(daily.gdelt, "scan", lambda *a, **k: ([], set(), {"files_read": 0, "not_posted": missing, "failed": 0, "left": missing, "articles": 0}))
+    monkeypatch.setattr(daily.store, "save", lambda *a: None)
+    monkeypatch.setattr(daily.watch, "save_state", lambda *a: None)
+    monkeypatch.setattr(daily, "OUT", tmp_path)
+    monkeypatch.setattr(daily, "update_flags", lambda *a: ([], []))
+    from tracker import build
+    monkeypatch.setattr(build, "run", lambda **k: {"projects": 0, "held_back": 0, "published_changed": [], "possible_stops": {}, "changes": [], "bulk": {}})
+    rep = daily.run(skip={"epoch", "census", "pnnl", "osm", "rss", "watchlist"})
+    assert rep["ok"] and ("gdelt gap" in rep["failures"]) == reported
