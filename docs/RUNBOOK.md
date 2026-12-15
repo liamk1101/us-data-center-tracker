@@ -6,7 +6,7 @@ Set up once: `python -m venv .venv`, then `.venv\Scripts\pip install -r requirem
 
 | Task | Command |
 |---|---|
-| Rebuild records and the site data | `python -m tracker build` (add `--baseline` for the first bulk load of a new dataset, so it isn't logged as news) |
+| Rebuild records and the site data | `python -m tracker build` (add `--baseline` for the first bulk load of a new dataset, so it isn't logged as news; add `--correction` after fixing how a source is read, so the change log says so) |
 | Check the data | `python -m pytest tests` and `python -m tracker qa` (writes `review/qa_report.md`) |
 | Refresh OpenStreetMap | `python -m tracker.ingest.osm_geofabrik` (all states, priority order, skips unchanged extracts) or name states: `... texas virginia` |
 | Submit researched facts | `python -m tracker propose FILE.json` (use `--no-fetch` for a dry run that stores nothing) |

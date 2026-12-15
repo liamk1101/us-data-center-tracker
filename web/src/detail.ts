@@ -355,7 +355,7 @@ function timelineItem(x: ChangeEntry, c: Cite): string {
       : x.old == null
         ? `${esc(humanize(x.field))} set to ${esc(fmt(x.new))}`
         : `${esc(humanize(x.field))}: ${esc(fmt(x.old))} → ${esc(fmt(x.new))}`;
-  return `<li><span class="tl-date">${fmtDate(x.date)}</span> ${what}${x.source_id ? c.sup([x.source_id]) : ''} <span class="muted">(${esc(humanize(x.applied_by))})</span></li>`;
+  return `<li><span class="tl-date">${fmtDate(x.date)}</span> ${what}${x.source_id ? c.sup([x.source_id]) : ''} <span class="muted">(${x.correction ? 'correction of our earlier reading' : esc(humanize(x.applied_by))})</span></li>`;
 }
 
 const SIGNAL_CLASS: Record<string, string> = {

@@ -191,7 +191,9 @@ def _locate(vals: dict, srcs: dict, reg: SourceRegistry, client) -> dict | None:
     st = vals.get("state")
     if vals.get("address"):
         g = geocode.geocode(f"{vals['address']}, {vals.get('municipality') or ''}, {st}".replace(", ,", ","), client)
-        if g and g.precision == "street" and g.state == st:
+        # The geocoder returns its nearest match, which can be a similar street in another county.
+        same_county = not vals.get("county") or geocode._norm_county(g.county if g else None) == geocode._norm_county(vals["county"])
+        if g and g.precision == "street" and g.state == st and same_county:
             return {"lat": g.lat, "lon": g.lon, "precision": "street", "approx": g.approximate,
                     "src": srcs["address"] + [g.source_id]}
     if vals.get("municipality"):

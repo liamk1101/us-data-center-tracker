@@ -23,7 +23,7 @@ from pathlib import Path
 
 def _build(args) -> int:
     from tracker import build, research
-    r = build.run(overlay=research.overlay, baseline=args.baseline)
+    r = build.run(overlay=research.overlay, baseline=args.baseline, correction=args.correction)
     print(json.dumps({k: v for k, v in r.items() if k not in ("notes", "changes")}, indent=1, default=str))
     for n in r["notes"]:
         print("note:", n)
@@ -215,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     b = sub.add_parser("build", help="Rebuild projects and the site JSON.")
+    b.add_argument("--correction", action="store_true",
+                   help="after fixing how a source is read: mark this build's changes as corrections in the change log")
     b.add_argument("--baseline", action="store_true", help="First bulk load of a dataset: log no changes.")
 
     propose = sub.add_parser("propose", help="Submit proposed changes through the verification gate.")

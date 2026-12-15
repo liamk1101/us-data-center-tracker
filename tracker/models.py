@@ -12,7 +12,7 @@ from datetime import date, datetime
 Date = date  # alias: some models have a field named `date`
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 Status = Literal["operating", "under_construction", "planned", "stopped"]
 Stage = Literal["announced", "application_filed", "approved", "permits_issued", "site_work", "vertical", "energized"]
@@ -128,6 +128,14 @@ class ChangeLogEntry(Strict):
     new: object = None
     source_id: str | None = None
     applied_by: AppliedBy
+    correction: bool = False        # the tracker had read the source wrongly; nothing changed at the site itself
+
+    @model_serializer(mode="wrap")
+    def _omit_false(self, handler):
+        d = handler(self)
+        if not d["correction"]:
+            del d["correction"]
+        return d
 
 
 Policy.model_rebuild()

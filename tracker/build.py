@@ -77,7 +77,7 @@ def diff_policies(old: dict[str, dict], new: list[Policy], when: datetime) -> li
 OSM_SEEN = MASTER / "osm_states_loaded.json"
 
 
-def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict:
+def run(today: date | None = None, overlay=None, baseline: bool = False, correction: bool = False) -> dict:
     """baseline=True: record no change-log entries (used for the first bulk load of a dataset)."""
     today = today or datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc).replace(microsecond=0)
@@ -167,6 +167,7 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
             c.applied_by = fact_by[c.source_id]
         elif c.project_id in research_ids:
             c.applied_by = "research_run"
+        c.correction = correction and c.applied_by == "pipeline"
     if baseline or first_build:   # bulk dataset loads are not news; research findings still are
         new_changes = [c for c in new_changes if c.applied_by != "pipeline"]
     # The first load of a state's OpenStreetMap extract is a bulk load too: its pipeline changes in that

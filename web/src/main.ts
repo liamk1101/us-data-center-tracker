@@ -658,7 +658,7 @@ class App {
           ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>` : esc(policyName(c.project_id))}
           — ${c.field === '(record)' ? `record ${esc(v(c.new))}` : `${esc(humanize(c.field))}: ${c.old == null ? '' : `${esc(v(c.old))} → `}${esc(v(c.new))}`}
           ${src ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener" class="small">source</a>` : ''}
-          <span class="muted small">(${esc(humanize(c.applied_by))})</span></li>`;
+          <span class="muted small">(${c.correction ? 'correction of our earlier reading' : esc(humanize(c.applied_by))})</span></li>`;
       })
       .join('');
     this.openModal(`

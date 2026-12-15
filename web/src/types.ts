@@ -178,6 +178,7 @@ export interface ChangeEntry {
   new?: unknown;
   source_id?: string | null;
   applied_by: 'pipeline' | 'research_run' | 'human';
+  correction?: boolean;
 }
 
 export interface Signal {

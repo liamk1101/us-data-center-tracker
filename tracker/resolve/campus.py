@@ -172,6 +172,13 @@ def cluster(feats: list[Feature]) -> list[list[Feature]]:
             oa, ob = norm_org(fa.fact("operator")), norm_org(fb.fact("operator"))
             if (r and d <= r) or (orgs_match(oa, ob) and d <= R_SAME_OPERATOR) or d <= R_ADJOIN:
                 uf.union(idx[a], idx[b])
+    # A very large campus reaches past the neighboring grid cells: compare it with everything inside its radius.
+    for a, fa in enumerate(sub):
+        r = campus_radius(fa)
+        if r > R_SAME_OPERATOR:
+            for b, fb in enumerate(sub):
+                if a != b and fa.fact("status") == fb.fact("status") and dist_m(fa, fb) <= r:
+                    uf.union(idx[a], idx[b])
 
     # Pass 2: attach Epoch sites.
     groups = defaultdict(list)

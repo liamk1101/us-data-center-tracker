@@ -17,11 +17,12 @@ def _usps(slug: str) -> str | None:
     return STATE_NAMES.get(slug.replace("-", " "))
 
 
-def status_of(matched: list[str], name: str | None = None) -> str:
-    """From the tags. A feature whose own name says "Proposed" is planned, even when it is tagged as if built."""
-    if any(m.startswith("proposed:") for m in matched) or (name or "").lower().startswith("proposed "):
+def status_of(matched: list[str], tags: dict) -> str:
+    """What the map says. `matched` holds the data center tags. The land or building can be marked as under
+    construction separately (`landuse=construction`, `building=construction`), and a name can say "Proposed"."""
+    if any(m.startswith("proposed:") for m in matched) or tags.get("name", "").lower().startswith("proposed "):
         return "planned"
-    if any(m.startswith("construction") for m in matched):
+    if any(m.startswith("construction") for m in matched) or "construction" in (tags.get("landuse"), tags.get("building")):
         return "under_construction"
     return "operating"
 
@@ -90,7 +91,7 @@ def load() -> tuple[list[Feature], list[Source]]:
                 feat.set("lon", r["lon"], s)
                 feat.set("location_precision", "exact" if r["osm_type"] != "node" else "street", s)
                 feat.set("state", usps, s)
-                feat.set("status", status_of(r["matched"], tags.get("name")), s)
+                feat.set("status", status_of(r["matched"], tags), s)
                 if src.pub_date:
                     feat.set("status_as_of", src.pub_date, s)
                 feats.append(feat)

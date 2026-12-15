@@ -117,9 +117,40 @@ def test_possible_duplicates_lists_research_records_near_same_company():
     assert ("dc-town", "dc-town2") not in pairs
 
 
-def test_a_map_feature_named_proposed_is_not_shown_as_operating():
+def test_map_features_marked_as_proposed_or_under_construction_are_not_operating():
     from tracker.ingest.osm_features import status_of
     built = ["telecom=data_center", "building=data_center"]
-    assert status_of(built, "Proposed Data Center in Johnson Creek") == "planned"
-    assert status_of(built, "Johnson Creek Data Center") == status_of(built) == "operating"
-    assert status_of(["construction=data_center"], "Port Washington") == "under_construction"
+    assert status_of(built, {"name": "Proposed Data Center in Johnson Creek"}) == "planned"
+    assert status_of(built, {"name": "Johnson Creek Data Center", "landuse": "industrial"}) == status_of(built, {}) == "operating"
+    assert status_of(["construction=data_center"], {}) == "under_construction"
+    # Meta's Richland Parish site: the data center tag says nothing about construction, the land use does
+    assert status_of(["industrial=data_centre"], {"landuse": "construction", "industrial": "data_centre"}) == "under_construction"
+    assert status_of(["telecom=data_center"], {"building": "construction"}) == "under_construction"
+
+
+def test_an_address_matched_in_another_county_is_not_used(monkeypatch):
+    from tracker import geocode, research
+    hit = geocode.GeoResult(lat=37.74, lon=-81.12, precision="street", approximate=False, state="WV", county="Raleigh County",
+                            county_fips="54081", municipality="Daniels", matched="30 MONARCH DR, DANIELS, WV", source_id="src-census-geocoder")
+    monkeypatch.setattr(geocode, "geocode", lambda address, client: hit)
+    srcs = {k: ["src-x"] for k in ("address", "county", "state")}
+    vals = {"address": "30 Monarch Way", "state": "WV"}
+    wrong = research._locate({**vals, "county": "Mason County"}, srcs, None, None)
+    assert (wrong["precision"], wrong["approx"]) == ("county", True) and 38.5 < wrong["lat"] < 39.1
+    assert research._locate({**vals, "county": "Raleigh County"}, srcs, None, None)["precision"] == "street"
+
+
+def test_a_point_deep_inside_a_very_large_campus_joins_it():
+    site = feat("osm:way/1", 35.2927, -101.5796, status="under_construction", kind="campus", dataset="osm")
+    site.area_m2 = 24_000_000.0                                                                  # 2.8 km radius
+    inside = feat("osm:node/2", 35.2878, -101.5968, status="under_construction", kind="point", dataset="osm")   # 1.7 km away
+    outside = feat("osm:node/3", 35.2927, -101.5400, status="under_construction", kind="point", dataset="osm")  # 3.6 km away
+    groups = sorted(sorted(f.key for f in g) for g in campus.cluster([site, inside, outside]))
+    assert groups == [["osm:node/2", "osm:way/1"], ["osm:node/3"]]
+
+
+def test_corrections_are_marked_and_ordinary_changes_stay_as_they_were():
+    from tracker.models import ChangeLogEntry
+    base = dict(date="2026-12-15T20:11:19Z", project_id="dc-x", field="status", old="operating", new="under_construction", applied_by="pipeline")
+    assert "correction" not in ChangeLogEntry(**base).model_dump(mode="json")
+    assert ChangeLogEntry(**base, correction=True).model_dump(mode="json")["correction"] is True
