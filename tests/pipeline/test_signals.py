@@ -266,7 +266,7 @@ def test_stories_of_no_use_are_not_kept():
 
 from tracker import daily  # noqa: E402
 from tracker.ingest import census_c30, epoch, osm_geofabrik  # noqa: E402
-from tracker.signals import rss  # noqa: E402
+from tracker.signals import common, rss  # noqa: E402
 
 
 def test_rss_and_atom():
@@ -325,3 +325,12 @@ def test_a_bracketed_code_is_a_name_and_a_running_site_weakens_a_place_match():
     assert (r.project_ids, r.confidence, r.rule) == (["dc-pax"], 0.95, "name")
     r = m.match("Acme Compute says York County data center is done", {"PA"})
     assert (r.project_ids, r.confidence) == (["dc-new"], 0.50)          # too weak for a badge or a flag
+
+
+def test_a_data_centers_menu_item_does_not_flag_every_press_release():
+    menu = "Key Topics Freedom to Choose Data Centers Newsroom Public Schedule Contact Us "
+    listing = menu + "December 15, 2026 Governor Secures $27 Million Investment December 14, 2026 Governor Signs Data Center Order Today"
+    clean = lambda doc, title: watch.without_menu(menu + doc, listing, title)  # noqa: E731
+    assert not common.DATA_CENTER.search(clean("Governor Secures $27 Million Investment. A paint company will expand.", "Governor Secures $27 Million Investment"))
+    assert common.DATA_CENTER.search(clean("Governor Secures Investment. The plant supplies a data center in Erie.", "Governor Secures Investment"))
+    assert common.DATA_CENTER.search(clean("Governor Signs Data Center Order Today", "Governor Signs Data Center Order Today"))

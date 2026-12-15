@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-15 17:54 UTC. 1282 records, 284 cited sources.
+Generated 2026-12-15 18:09 UTC. 1282 records, 284 cited sources.
 
 ## Provenance
 

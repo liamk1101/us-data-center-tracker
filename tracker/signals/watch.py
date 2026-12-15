@@ -88,6 +88,23 @@ def doc_title(link_text: str, url: str, page: dict) -> str:
     return clean_headline(" ".join(x for x in (slug if len(slug.split()) >= 4 else page["title"], f"({t})" if t and len(slug.split()) < 4 else "") if x))
 
 
+def without_menu(doc: str, listing: str, title: str) -> str:
+    """The document without data center mentions that belong to the site's menu or footer: the same words
+    around the mention also appear on the page that lists the document. A "Data Centers" menu item would
+    otherwise flag every press release on the site. A headline about data centers is kept as it is."""
+    if DATA_CENTER.search(title):
+        return doc
+    page = f" {norm(listing)} "
+    out, last = [], 0
+    for m in DATA_CENTER.finditer(doc):
+        before = norm(doc[max(0, m.start() - 80):m.start()]).split()[-3:]
+        after = norm(doc[m.end():m.end() + 80]).split()[:3]
+        if len(before) + len(after) >= 3 and f" {' '.join([*before, *norm(m.group()).split(), *after])} " in page:
+            out.append(doc[last:m.start()])
+            last = m.end()
+    return "".join(out) + doc[last:]
+
+
 def class_of(texts: list[str]) -> str:
     """The strongest class among a document's passages."""
     got = {classify_passage(t) for t in texts}
@@ -170,6 +187,7 @@ def run(pages: list[dict], client, matcher: Matcher, state: dict, today: date | 
                 doc = title                               # the link text alone may still name a project
             else:
                 res.docs += 1
+                doc = without_menu(doc, text, text_)
             near, m = inspect(doc[:MAX_DOC_CHARS], page, matcher)
             if near:
                 res.hits.append(Hit(url, f"{page['publisher']}: {title}", page, class_of(near), m))
