@@ -115,3 +115,11 @@ def test_possible_duplicates_lists_research_records_near_same_company():
     pairs = {(a, b) for a, _, b, *_ in possible_duplicates(ps)}
     assert ("dc-new", "dc-old") in pairs
     assert ("dc-town", "dc-town2") not in pairs
+
+
+def test_a_map_feature_named_proposed_is_not_shown_as_operating():
+    from tracker.ingest.osm_features import status_of
+    built = ["telecom=data_center", "building=data_center"]
+    assert status_of(built, "Proposed Data Center in Johnson Creek") == "planned"
+    assert status_of(built, "Johnson Creek Data Center") == status_of(built) == "operating"
+    assert status_of(["construction=data_center"], "Port Washington") == "under_construction"

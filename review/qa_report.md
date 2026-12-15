@@ -1,11 +1,11 @@
 # Data QA report
 
-Generated 2026-12-15 20:04 UTC. 1288 records, 292 cited sources.
+Generated 2026-12-15 20:08 UTC. 1288 records, 292 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
-- Records flagged for human review (possible duplicates): **4**
+- Records flagged for human review (possible duplicates): **3**
 - Fields where sources differ: **21**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
@@ -17,8 +17,8 @@ Generated 2026-12-15 20:04 UTC. 1288 records, 292 cited sources.
 
 | Status | Records |
 |---|---|
-| operating | 1100 |
-| planned | 130 |
+| operating | 1099 |
+| planned | 131 |
 | stopped | 7 |
 | under_construction | 51 |
 
@@ -47,7 +47,7 @@ Approximate locations (hollow dots): 141
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 181
+- Pipeline records (planned + under construction): 182
 - With a disclosed cost: 56
 - With a third-party cost estimate: 0
 - With MW: 12
@@ -66,13 +66,13 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | AZ | 7 | 7 (100%) | 1 (14%) | 1 (14%) | 4 (57%) | 1 (14%) | 0 |
 | IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
 | SC | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| WI | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | IL | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | IN | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | LA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | OK | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | OR | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | UT | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
-| WI | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | CO | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | MA | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | MI | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -252,7 +252,6 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 |---|---|---|
 | dc-4jibaakaip | Anthropic-Amazon New Carlisle | possible_duplicate:dc-e44ffno6ul; possible_duplicate:dc-rhauukol6n |
 | dc-e44ffno6ul | Project Ranier AWS Data Center | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-rhauukol6n |
-| dc-mr6b2qd6je | Microsoft | split_from:dc-ddaplnji3w |
 | dc-rhauukol6n | None | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-e44ffno6ul |
 
 ## Held back

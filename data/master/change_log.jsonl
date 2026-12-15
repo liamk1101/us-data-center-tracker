@@ -247,3 +247,4 @@
 {"applied_by": "research_run", "date": "2026-12-15T05:10:47Z", "field": "stage", "new": "announced", "old": null, "project_id": "dc-5dw77p7up3", "source_id": "src-purelansing-com-2026-10-27-871ca6ac"}
 {"applied_by": "research_run", "date": "2026-12-15T05:12:24Z", "field": "power_status", "new": "secured", "old": null, "project_id": "dc-lwwxgxza2g", "source_id": "src-azcc-gov-2025-12-05-31fea157"}
 {"applied_by": "research_run", "date": "2026-12-15T05:12:24Z", "field": "stage", "new": "approved", "old": null, "project_id": "dc-lwwxgxza2g", "source_id": "src-azcc-gov-2025-12-05-31fea157"}
+{"applied_by": "pipeline", "date": "2026-12-15T20:07:33Z", "field": "status", "new": "planned", "old": "operating", "project_id": "dc-y2c7mbi7an", "source_id": "src-osm-wisconsin-2026-12-14"}

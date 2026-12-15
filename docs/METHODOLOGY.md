@@ -11,7 +11,7 @@ A record is a project or campus: one site with one operator. Building-level mapp
 | Layer | What it adds | Status it implies |
 |---|---|---|
 | PNNL IM3 Open Source Data Center Atlas (ODbL) | Existing facilities mapped in OpenStreetMap, with county | Operating |
-| OpenStreetMap via Geofabrik state extracts (ODbL) | Features tagged `telecom=data_center`, `building=data_center`, `industrial=data_centre`, `construction:*` and `proposed:*` variants | Operating, or under construction / planned from the construction and proposed tags |
+| OpenStreetMap via Geofabrik state extracts (ODbL) | Features tagged `telecom=data_center`, `building=data_center`, `industrial=data_centre`, `construction:*` and `proposed:*` variants | Operating, or under construction / planned from the construction and proposed tags. Planned when the name itself starts with "Proposed" |
 | Epoch AI, AI data centers (CC BY 4.0) | About 80 large US AI sites with dated timelines, power and an estimated cost | From the dated timeline (below) |
 | Research facts | Documents found by the research run, then checked by the verification gate | As the document states |
 
