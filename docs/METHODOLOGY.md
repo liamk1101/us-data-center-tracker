@@ -27,6 +27,8 @@ A record is a project or campus: one site with one operator. Building-level mapp
 
 Town names repeat within a state (Ohio alone has several Orange and Union townships). The lookup uses the type the source gives ("Orange Township" matches townships only) and the county the source names. A bare name matches the one incorporated city or village of that name if there is exactly one. If more than one place is still possible, the record is placed at the county instead, or held back if no county is given. We never pick one at random.
 
+Records with identical coordinates are drawn as one numbered marker that opens a list of them. They are not spread out on the map, because that would show places no source gives.
+
 Records whose location can't be determined at least to a municipality are held back from the map and listed in `data/master/held_back.json`. State and county are always taken from the Census 2025 cartographic boundary files at the record's point. The map covers the 50 states and DC; records in territories (for example, two Atlas facilities in Puerto Rico) are held back with that reason.
 
 ## Grouping into campuses

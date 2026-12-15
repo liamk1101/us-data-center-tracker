@@ -13,7 +13,9 @@ import {
   parseDate,
   placeLine,
   projectMW,
+  sharedPlace,
   STATUS_LABEL,
+  statusCounts,
   TIER_LABEL,
 } from './format';
 import { TrackerMap } from './map';
@@ -67,7 +69,8 @@ class App {
       onStateClick: (usps) => this.selectState(usps),
       onBackgroundClick: () => {},
       onProjectClick: (p) => this.openDetail(p),
-      onHover: (p, x, y) => this.showTooltip(p, x, y),
+      onStackClick: (members) => this.openStack(members),
+      onHover: (members, x, y) => this.showTooltip(members, x, y),
     });
     this.map.setProjects(this.data.projects);
 
@@ -489,10 +492,18 @@ class App {
   }
 
   // ---------- tooltip ----------
-  private showTooltip(p: Project | null, x: number, y: number) {
+  private showTooltip(members: Project[] | null, x: number, y: number) {
     const tip = $('tooltip');
-    if (!p) {
+    if (!members) {
       tip.hidden = true;
+      return;
+    }
+    const p = members[0];
+    if (members.length > 1) {
+      tip.innerHTML = `<div class="tt-name">${members.length} projects at this point</div>
+        <div class="tt-place">${esc(sharedPlace(members))}${members.every((m) => m.location_approximate) ? ' · approximate location' : ''}</div>
+        <div>${esc(statusCounts(members))}</div><div class="muted">Click to list them</div>`;
+      this.placeTooltip(tip, x, y);
       return;
     }
     const cost =
@@ -525,6 +536,10 @@ class App {
         <div><dt>Risk</dt><dd>${risk}</dd></div>
       </dl>
       ${p.possible_stop ? '<div class="badge badge-alert">Possible stop: unverified</div>' : ''}`;
+    this.placeTooltip(tip, x, y);
+  }
+
+  private placeTooltip(tip: HTMLElement, x: number, y: number) {
     tip.hidden = false;
     const wrap = $('map-region').getBoundingClientRect();
     const tw = tip.offsetWidth;
@@ -561,6 +576,33 @@ class App {
   }
 
   // ---------- modals ----------
+  /** Records that share one map point: list them so each can be opened. */
+  private openStack(members: Project[]) {
+    $('tooltip').hidden = true;
+    const approx = members.every((m) => m.location_approximate);
+    const rows = members
+      .map(
+        (p) => `<li><span class="swatch sw-${p.status}">${p.status === 'stopped' ? '✕' : ''}</span>
+          <button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>
+          <span class="muted small">${esc(
+            [STATUS_LABEL[p.status], p.developer || p.operator || p.owner, p.cost_disclosed_usd != null ? fmtUSD(p.cost_disclosed_usd) : null, projectMW(p) != null ? fmtMW(projectMW(p)) : null]
+              .filter(Boolean)
+              .join(' · ')
+          )}</span></li>`
+      )
+      .join('');
+    this.openModal(`
+      <div class="modal-head"><h2 id="modal-title" tabindex="-1">${members.length} projects at this point</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button></div>
+      <p class="hint">${esc(sharedPlace(members))}. ${
+        approx
+          ? 'Their sources name only a town or county, so these projects share one approximate point. It does not mark their actual sites.'
+          : 'These records have the same coordinates.'
+      }</p>
+      <ul class="plain stack-list">${rows}</ul>`);
+    this.bindOpenLinks($('modal'));
+  }
+
   private openModal(html: string) {
     this.lastFocus = document.activeElement as HTMLElement | null;
     const m = $('modal');
@@ -645,6 +687,7 @@ class App {
         <li><span class="lg-dot sw-planned"></span>Planned</li>
         <li><span class="lg-x">✕</span>Stopped</li>
         <li><span class="lg-dot hollow"></span>Approximate location</li>
+        <li><span class="lg-count">3</span>Several projects at one point</li>
         <li><span class="lg-size"><i></i><i></i><i></i></span>Size = MW (fixed when unknown)</li>
         <li class="lg-risk"><span class="lg-ring r1"></span><span class="lg-ring r2"></span><span class="lg-ring r3"></span>Risk: Elevated · High · Critical</li>
         <li><span class="lg-alert">!</span>News alert (unverified)</li>

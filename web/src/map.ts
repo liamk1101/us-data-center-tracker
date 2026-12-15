@@ -22,11 +22,19 @@ interface Placed {
   y: number;
 }
 
+/** One marker: a single record, or several records whose coordinates are identical (usually because their
+ *  sources name only a town or county). Those are never spread out: that would draw places no source gives. */
+interface Marker extends Placed {
+  members: Project[]; // all records at the point, pipeline first; members[0] === p
+}
+
 export interface MapCallbacks {
   onStateClick(usps: string): void;
   onBackgroundClick(): void;
   onProjectClick(p: Project): void;
-  onHover(p: Project | null, clientX: number, clientY: number): void;
+  /** Several records share the clicked point. */
+  onStackClick(members: Project[]): void;
+  onHover(members: Project[] | null, clientX: number, clientY: number): void;
 }
 
 const RING_WIDTH: Record<string, number> = { elevated: 1.25, high: 2.4, critical: 3.8 };
@@ -53,8 +61,9 @@ export class TrackerMap {
   private all: Project[] = [];
   private placed: Placed[] = [];
   private visible: Placed[] = [];
-  private tree: Quadtree<Placed> | null = null;
-  private hovered: Project | null = null;
+  private markers: Marker[] = [];
+  private tree: Quadtree<Marker> | null = null;
+  private hovered: Marker | null = null;
   private selected: Project | null = null;
   private selectedState: string | null = null;
   private moratoriumCounties = new Set<string>();
@@ -120,11 +129,33 @@ export class TrackerMap {
     // draw order: stopped, existing, then pipeline on top
     const rank = (p: Project) => (p.status === 'stopped' ? 0 : p.status === 'operating' ? 1 : 2);
     this.visible = this.placed.filter((d) => ids.has(d.p.id)).sort((a, b) => rank(a.p) - rank(b.p));
-    this.tree = quadtree<Placed>()
+    const byPoint = new Map<string, Placed[]>();
+    for (const d of this.visible) {
+      const key = `${d.p.lat.toFixed(5)},${d.p.lon.toFixed(5)}`;
+      const g = byPoint.get(key);
+      if (g) g.push(d);
+      else byPoint.set(key, [d]);
+    }
+    this.markers = [...byPoint.values()]
+      .map((g) => {
+        const top = [...g].sort((a, b) => rank(b.p) - rank(a.p));
+        return { ...top[0], members: top.map((d) => d.p) };
+      })
+      .sort((a, b) => Number(a.members.length > 1) - Number(b.members.length > 1) || rank(a.p) - rank(b.p));
+    this.hovered = null;
+    this.tree = quadtree<Marker>()
       .x((d) => d.x)
       .y((d) => d.y)
-      .addAll(this.visible);
+      .addAll(this.markers);
     this.requestDraw();
+  }
+
+  /** Page coordinates of a record's marker (used by the UI tests). */
+  screenPoint(id: string): { x: number; y: number; count: number } | null {
+    const d = this.markers.find((m) => m.members.some((p) => p.id === id));
+    if (!d) return null;
+    const r = this.el.getBoundingClientRect();
+    return { x: r.left + this.t.applyX(d.x), y: r.top + this.t.applyY(d.y), count: d.members.length };
   }
 
   setSelectedProject(p: Project | null) {
@@ -290,6 +321,38 @@ export class TrackerMap {
     return base * this.zoomFactor();
   }
 
+  /** Smallest radius that fits the count on a numbered marker. */
+  private countRadius(d: Marker): number {
+    return (d.members.length > 9 ? 8 : 7) * Math.min(1.6, this.zoomFactor());
+  }
+
+  /** A numbered marker is at least as large as its largest record, so size still shows MW. */
+  private markerRadius(d: Marker): number {
+    if (d.members.length === 1) return this.radius(d.p);
+    return Math.max(this.countRadius(d), ...d.members.map((p) => this.radius(p)));
+  }
+
+  /** A numbered marker: the count of records at one point, in the color of their status if they share one. */
+  private drawStack(d: Marker, x: number, y: number) {
+    const ctx = this.ctx;
+    const r = this.markerRadius(d);
+    const same = d.members.every((p) => p.status === d.p.status);
+    const color = same ? statusColor(d.p.status) : cssVar('--ink-2', '#4a5566');
+    const approx = d.members.some((p) => p.location_approximate);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = approx ? '#ffffff' : color;
+    ctx.fill();
+    ctx.strokeStyle = approx ? color : '#ffffff';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.fillStyle = approx ? color : '#ffffff';
+    ctx.font = `700 ${Math.round(this.countRadius(d) * 1.25)}px ${cssVar('--font', 'sans-serif')}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(d.members.length), x, y + 0.5);
+  }
+
   private requestDraw() {
     if (this.raf) return;
     this.raf = requestAnimationFrame(() => {
@@ -307,11 +370,15 @@ export class TrackerMap {
     const alert = cssVar('--accent', '#364D6E');
     const zf = this.zoomFactor();
     const pad = 20;
-    // pass 1: dots and stopped markers
-    for (const d of this.visible) {
+    // pass 1: dots, stopped markers and numbered markers
+    for (const d of this.markers) {
       const x = t.applyX(d.x);
       const y = t.applyY(d.y);
       if (x < -pad || y < -pad || x > this.width + pad || y > this.height + pad) continue;
+      if (d.members.length > 1) {
+        this.drawStack(d, x, y);
+        continue;
+      }
       const p = d.p;
       if (p.status === 'stopped') {
         const s = 3.2 * zf;
@@ -346,15 +413,19 @@ export class TrackerMap {
       }
     }
     // pass 2: risk rings and news-alert badges (on top)
-    for (const d of this.visible) {
-      const p = d.p;
+    const tierRank = ['elevated', 'high', 'critical'];
+    for (const d of this.markers) {
+      // A numbered marker carries the highest risk tier, and any alert, among its records.
+      const p = d.members
+        .filter((m) => hasRiskRing(m))
+        .sort((a, b) => tierRank.indexOf(b.risk_tier!) - tierRank.indexOf(a.risk_tier!))[0] ?? d.p;
       const ring = hasRiskRing(p);
-      const alerted = (p.signals?.length ?? 0) > 0 || !!p.possible_stop;
+      const alerted = d.members.some((m) => m.status !== 'stopped' && ((m.signals?.length ?? 0) > 0 || !!m.possible_stop));
       if (!ring && !alerted) continue;
       const x = t.applyX(d.x);
       const y = t.applyY(d.y);
       if (x < -pad || y < -pad || x > this.width + pad || y > this.height + pad) continue;
-      const r = this.radius(p);
+      const r = this.markerRadius(d);
       if (ring) {
         const w = RING_WIDTH[p.risk_tier!] ?? 1.25;
         ctx.strokeStyle = red;
@@ -363,7 +434,7 @@ export class TrackerMap {
         ctx.arc(x, y, r + 1.5 + w / 2, 0, Math.PI * 2);
         ctx.stroke();
       }
-      if (alerted && p.status !== 'stopped') {
+      if (alerted) {
         const bx = x + r + 3;
         const by = y - r - 3;
         ctx.fillStyle = alert;
@@ -376,45 +447,45 @@ export class TrackerMap {
       }
     }
     // highlight
-    for (const p of [this.selected, this.hovered]) {
-      if (!p) continue;
-      const d = this.visible.find((v) => v.p === p);
+    const sel = this.selected;
+    const selected = sel ? (this.markers.find((m) => m.members.includes(sel)) ?? null) : null;
+    for (const d of [selected, this.hovered]) {
       if (!d) continue;
       const x = t.applyX(d.x);
       const y = t.applyY(d.y);
-      const r = this.radius(p) + (hasRiskRing(p) ? 6 : 3);
+      const r = this.markerRadius(d) + (d.members.some((m) => hasRiskRing(m)) ? 6 : 3);
       ctx.strokeStyle = '#111827';
-      ctx.lineWidth = p === this.selected ? 2 : 1.25;
+      ctx.lineWidth = d === selected ? 2 : 1.25;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.stroke();
     }
   }
 
-  private findAt(clientX: number, clientY: number): Project | null {
+  private findAt(clientX: number, clientY: number): Marker | null {
     if (!this.tree) return null;
     const r = this.el.getBoundingClientRect();
     const [bx, by] = this.t.invert([clientX - r.left, clientY - r.top]);
     const radius = (12 * this.zoomFactor()) / this.t.k;
-    const hit = this.tree.find(bx, by, radius);
-    return hit ? hit.p : null;
+    return this.tree.find(bx, by, radius) ?? null;
   }
 
   private handleMove(e: MouseEvent) {
-    const p = this.findAt(e.clientX, e.clientY);
-    if (p !== this.hovered) {
-      this.hovered = p;
+    const d = this.findAt(e.clientX, e.clientY);
+    if (d !== this.hovered) {
+      this.hovered = d;
       this.requestDraw();
     }
-    this.el.style.cursor = p ? 'pointer' : 'grab';
-    this.cb.onHover(p, e.clientX, e.clientY);
+    this.el.style.cursor = d ? 'pointer' : 'grab';
+    this.cb.onHover(d ? d.members : null, e.clientX, e.clientY);
   }
 
   private handleClick(e: MouseEvent) {
     if (e.defaultPrevented) return;
-    const p = this.findAt(e.clientX, e.clientY);
-    if (p) {
-      this.cb.onProjectClick(p);
+    const d = this.findAt(e.clientX, e.clientY);
+    if (d) {
+      if (d.members.length > 1) this.cb.onStackClick(d.members);
+      else this.cb.onProjectClick(d.p);
       return;
     }
     const r = this.el.getBoundingClientRect();

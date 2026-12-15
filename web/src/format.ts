@@ -138,3 +138,21 @@ export function displayName(p: Project): string {
 export function placeLine(p: Project): string {
   return [p.municipality, p.county, p.state].filter(Boolean).join(', ');
 }
+
+/** The narrowest place that all of these records share. */
+export function sharedPlace(ps: Project[]): string {
+  const same = (f: (p: Project) => string) => ps.every((p) => f(p) === f(ps[0]));
+  if (same(placeLine)) return placeLine(ps[0]);
+  const county = (p: Project) => [p.county, p.state].filter(Boolean).join(', ');
+  return same(county) ? county(ps[0]) : ps[0].state;
+}
+
+/** "13 planned, 1 stopped", pipeline first. */
+export function statusCounts(ps: Project[]): string {
+  const order: Status[] = ['planned', 'under_construction', 'operating', 'stopped'];
+  return order
+    .map((s) => [ps.filter((p) => p.status === s).length, STATUS_LABEL[s].toLowerCase()] as const)
+    .filter(([n]) => n > 0)
+    .map(([n, label]) => `${n} ${label}`)
+    .join(', ');
+}

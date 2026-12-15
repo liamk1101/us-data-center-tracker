@@ -162,6 +162,8 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .legend li { display: flex; align-items: center; gap: 6px; }
 .lg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .lg-dot.hollow { background: #fff; border: 1.6px solid var(--c-existing); }
+.lg-count { width: 14px; height: 14px; margin: 0 -2px; border-radius: 50%; background: #fff; border: 1.6px solid var(--c-planned); color: var(--c-planned); font-size: 9px; font-weight: 700; line-height: 11px; text-align: center; display: inline-block; box-sizing: border-box; }
+.stack-list li { padding: 5px 0; }
 .lg-x { color: var(--c-stopped); font-weight: 700; width: 10px; text-align: center; }
 .lg-size { display: inline-flex; align-items: center; gap: 2px; }
 .lg-size i { display: inline-block; border-radius: 50%; background: var(--c-existing); }

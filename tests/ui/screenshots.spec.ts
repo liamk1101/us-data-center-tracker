@@ -89,3 +89,42 @@ test('mixed-status campus note', async ({ page }) => {
   await expect(detail.locator('.conflict')).toContainText('Under construction');
   await page.screenshot({ path: path.join(OUT, 'conflict-detail.png') });
 });
+
+test('records sharing one point open from a numbered marker', async ({ page }) => {
+  await ready(page);
+  // The point shared by the most records, from the published data.
+  const shared = await page.evaluate(async () => {
+    const r = await fetch('data/projects.json').then((x) => x.json());
+    const g = new Map<string, { id: string; state: string }[]>();
+    for (const p of r.projects) {
+      const k = `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+      g.set(k, [...(g.get(k) ?? []), { id: p.id, state: p.state }]);
+    }
+    return [...g.values()].sort((a, b) => b.length - a.length)[0];
+  });
+  expect(shared.length).toBeGreaterThan(1);
+  await page.selectOption('#bc-jump', shared[0].state);
+  await page.waitForTimeout(1200); // zoom animation
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  const at = await page.evaluate((id) => (window as any).__tracker.map.screenPoint(id), shared[0].id);
+  // The marker counts only records that pass the current filters.
+  expect(at.count).toBeGreaterThan(1);
+  expect(at.count).toBeLessThanOrEqual(shared.length);
+
+  await page.mouse.move(at.x, at.y);
+  await expect(page.locator('#tooltip')).toContainText(`${at.count} projects at this point`);
+  await page.screenshot({ path: path.join(OUT, 'stack-marker.png') });
+
+  await page.mouse.click(at.x, at.y);
+  const modal = page.locator('#modal');
+  await expect(modal).toBeVisible();
+  const items = modal.locator('button[data-open]');
+  await expect(items).toHaveCount(at.count);
+  await page.screenshot({ path: path.join(OUT, 'stack-list.png') });
+
+  const last = items.last();
+  const name = (await last.innerText()).trim();
+  await last.click();
+  await expect(modal).toBeHidden();
+  await expect(page.locator('#detail')).toContainText(name);
+});
