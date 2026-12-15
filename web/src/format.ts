@@ -88,7 +88,19 @@ export function parseDate(s: string | null | undefined): Date | null {
 export function fmtDate(s: string | null | undefined): string {
   const d = parseDate(s);
   if (!d) return NOT_DISCLOSED;
+  // A plain date is shown as written. A timestamp (retrieval, change log) is shown in the viewer's
+  // time zone, like the "Data as of" time in the header.
+  if (s && s.length > 10) return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+
+/** A date stated only to the month or year is shown that way ("Mar 2028", "2028"); no day is implied. */
+export function fmtDateP(s: string | null | undefined, precision: string | null | undefined): string {
+  const d = parseDate(s);
+  if (!d) return NOT_DISCLOSED;
+  if (precision === 'year') return `${d.getUTCFullYear()}`;
+  if (precision === 'month') return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return fmtDate(s);
 }
 
 export function fmtDateTime(s: string | null | undefined): string {

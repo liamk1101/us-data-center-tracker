@@ -37,14 +37,14 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 | `status_detail` | string | Free text, e.g. "denied, under appeal". |
 | `stage` | enum | `announced` · `application_filed` · `approved` · `permits_issued` · `site_work` · `vertical` · `energized`. |
 | `status_as_of` | date | |
-| `decision_date` | date | For stopped projects: date of the denial, withdrawal or cancellation. |
+| `decision_date` | date | For stopped projects: date of the denial, withdrawal or cancellation. `decision_date_precision` as above; `cost_announced_date` has `cost_announced_date_precision` too. |
 | `cost_disclosed_usd` | number | Announced by a developer, company or government. Counted in "$ disclosed". |
 | `cost_basis` | string | Whole campus vs. phase, IT equipment in or out, year announced. |
 | `cost_announced_date` | date | |
 | `cost_estimate_usd`, `cost_estimate_by` | number, string | Third-party estimate (e.g. Epoch AI). **Never** added to "$ disclosed" unless the user turns on the labeled toggle. |
 | `mw_it`, `mw_facility`, `mw_basis` | number, number, string | `mw_basis` says what the figure is (e.g. "Epoch AI estimate of current facility power"). |
 | `sq_ft`, `acres`, `buildings` | number | |
-| `announced_date`, `application_date`, `approval_date`, `construction_start_date`, `construction_end_date` | date | Each has a matching `*_is_expected` bool: true = forecast, false = actual. |
+| `announced_date`, `application_date`, `approval_date`, `construction_start_date`, `construction_end_date` | date | Each has a matching `*_is_expected` bool (true = forecast, false = actual) and `*_precision` (`day`, `month` or `year`). A month or year is stored as the first day of the period and shown without a day. |
 | `zoning_path` | enum | `by_right` · `rezoning` · `conditional_use` · `annexation` · `unknown`. |
 | `permits[]` | list | `{type, agency, status, date, source_id}`. |
 | `utility`, `iso_rto`, `interconnection_status`, `energization_status`, `site_control` | string / enum | |
@@ -58,7 +58,7 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 | `conflicts[]` | list | `{field, values: [{value, source_id}], displayed_source_id, note}`: show "sources differ". |
 | `dataset_keys[]` | list | Dataset element keys merged into this record (e.g. `osm:way/123`, `pnnl:way/123`, `epoch:Colossus 2`). |
 | `review_flags[]` | list | e.g. `possible_duplicate:dc-…`, `needs_human_confirmation`. |
-| `last_verified` | date | |
+| `last_verified` | timestamp (UTC) | When a research run last accepted a fact for this record. The site shows it as a date in the viewer's time zone. |
 
 ## `sources.json`
 

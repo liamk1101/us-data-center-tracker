@@ -1,0 +1,12 @@
+{
+ "domain": "thecurrentga.org",
+ "publisher": "The Current (Georgia)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://thecurrentga.org/terms-of-use/",
+ "evidence": "'You have permission to use the Sites solely for your personal and non-commercial use on the condition that you comply with these Terms.'",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

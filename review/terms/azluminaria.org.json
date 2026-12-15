@@ -1,0 +1,12 @@
+{
+ "domain": "azluminaria.org",
+ "publisher": "Arizona Luminaria (nonprofit newsroom, Tucson)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://azluminaria.org/privacy-policy/",
+ "evidence": "No site terms of use found (terms-of-use/terms-of-service 404; footer links only Google reCAPTCHA terms); privacy policy has no automated-access clause.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

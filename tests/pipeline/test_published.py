@@ -97,6 +97,8 @@ def test_no_future_actual_dates(projects, manifest):
                 assert v <= asof, (p.id, f, v)
         for f in ("decision_date", "cost_announced_date", "status_as_of", "last_verified"):
             v = getattr(p, f)
+            if isinstance(v, datetime):
+                v = v.date()
             if v:
                 assert v <= asof, (p.id, f, v)
 

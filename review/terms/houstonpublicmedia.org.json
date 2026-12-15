@@ -1,0 +1,12 @@
+{
+ "domain": "houstonpublicmedia.org",
+ "publisher": "Houston Public Media",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": null,
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

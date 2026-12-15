@@ -1,0 +1,12 @@
+{
+ "domain": "wcpo.com",
+ "publisher": "WCPO 9 (Scripps)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.wcpo.com/terms-of-use",
+ "evidence": "Content 'for your information and personal, non-commercial use only'; may not 'use an automatic device (such as a robot or spider)... to copy or scrape'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "tract.com",
+ "publisher": "Tract (data center park developer)",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "barred",
+ "terms_url": "https://tract.com/terms-of-use",
+ "evidence": "Terms grant a license to access and make personal and non-commercial use of this Website.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

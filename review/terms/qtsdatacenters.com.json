@@ -1,0 +1,12 @@
+{
+ "domain": "qtsdatacenters.com",
+ "publisher": "QTS Data Centers",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://qtsdatacenters.com/terms-of-use",
+ "evidence": "Terms, legal and privacy pages all return HTTP 403 to automated requests (not bypassed); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

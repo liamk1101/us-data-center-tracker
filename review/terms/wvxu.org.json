@@ -1,0 +1,12 @@
+{
+ "domain": "wvxu.org",
+ "publisher": "WVXU (Cincinnati Public Radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.wvxu.org/robots.txt",
+ "evidence": "No terms of use or privacy page found at common paths (404); robots.txt allows all.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

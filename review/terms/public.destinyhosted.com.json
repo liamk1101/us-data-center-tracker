@@ -1,0 +1,12 @@
+{
+ "domain": "public.destinyhosted.com",
+ "publisher": "Destiny Agenda hosting (Cochise County, AZ agendas and documents)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://public.destinyhosted.com/robots.txt",
+ "evidence": "robots.txt disallows our User-Agent/Anthropic crawlers (fetch refused even the robots.txt path); no terms page read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

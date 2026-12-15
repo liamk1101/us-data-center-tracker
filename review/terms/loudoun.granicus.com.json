@@ -1,0 +1,12 @@
+{
+ "domain": "loudoun.granicus.com",
+ "publisher": "Loudoun County (Granicus meeting portal)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://loudoun.granicus.com/robots.txt",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (fetch refused); terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "cardinalnews.org",
+ "publisher": "Cardinal News",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://cardinalnews.org/privacy-policy/",
+ "evidence": "Privacy policy has no clause on robots, scraping or AI, but cites a separate Terms of Service that could not be found (terms paths 404); not confirmed.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

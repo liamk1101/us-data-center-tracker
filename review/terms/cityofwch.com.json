@@ -1,0 +1,12 @@
+{
+ "domain": "cityofwch.com",
+ "publisher": "City of Washington Court House, Ohio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.cityofwch.com/Disclaimer",
+ "evidence": "No clause on automated access found: Disclaimer and Privacy pages are empty placeholders (CivicPlus). robots.txt allows DocumentCenter, Crawl-delay 10.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

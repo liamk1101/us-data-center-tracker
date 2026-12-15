@@ -1,0 +1,12 @@
+{
+ "domain": "azpm.org",
+ "publisher": "Arizona Public Media (University of Arizona)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.azpm.org/terms/",
+ "evidence": "No terms of use found (terms, terms-of-use and privacy paths 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

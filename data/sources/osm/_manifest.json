@@ -1,10 +1,66 @@
 {
+  "arizona": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 84,
+    "last_modified": "Mon, 14 Dec 2026 01:09:46 GMT",
+    "pbf_bytes": 307596975,
+    "retrieved_at": "2026-12-15T00:38:21+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/arizona-latest.osm.pbf"
+  },
   "delaware": {
     "extract_timestamp": "2026-12-13T21:20:59Z",
     "features": 0,
     "pbf_bytes": 22330481,
     "retrieved_at": "2026-12-14T22:53:18+00:00",
     "url": "https://download.geofabrik.de/north-america/us/delaware-latest.osm.pbf"
+  },
+  "georgia": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 72,
+    "last_modified": "Mon, 14 Dec 2026 01:07:11 GMT",
+    "pbf_bytes": 359655199,
+    "retrieved_at": "2026-12-15T00:02:23+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/georgia-latest.osm.pbf"
+  },
+  "illinois": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 70,
+    "last_modified": "Tue, 15 Dec 2026 00:36:44 GMT",
+    "pbf_bytes": 367072427,
+    "retrieved_at": "2026-12-15T01:05:29+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/illinois-latest.osm.pbf"
+  },
+  "indiana": {
+    "extract_timestamp": "2026-12-14T21:21:21Z",
+    "features": 21,
+    "last_modified": "Tue, 15 Dec 2026 00:37:42 GMT",
+    "pbf_bytes": 204494052,
+    "retrieved_at": "2026-12-15T01:12:46+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/indiana-latest.osm.pbf"
+  },
+  "north-carolina": {
+    "extract_timestamp": "2026-12-14T21:21:21Z",
+    "features": 30,
+    "last_modified": "Tue, 15 Dec 2026 00:40:39 GMT",
+    "pbf_bytes": 432369218,
+    "retrieved_at": "2026-12-15T01:25:55+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/north-carolina-latest.osm.pbf"
+  },
+  "ohio": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 110,
+    "last_modified": "Mon, 14 Dec 2026 01:08:18 GMT",
+    "pbf_bytes": 329827253,
+    "retrieved_at": "2026-12-15T00:11:43+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/ohio-latest.osm.pbf"
+  },
+  "pennsylvania": {
+    "extract_timestamp": "2026-12-13T21:20:59Z",
+    "features": 48,
+    "last_modified": "Mon, 14 Dec 2026 01:08:50 GMT",
+    "pbf_bytes": 352111656,
+    "retrieved_at": "2026-12-15T00:51:14+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf"
   },
   "texas": {
     "extract_timestamp": "2026-12-13T21:20:59Z",

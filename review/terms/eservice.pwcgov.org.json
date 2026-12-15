@@ -1,0 +1,12 @@
+{
+ "domain": "eservice.pwcgov.org",
+ "publisher": "Prince William County, Virginia",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://eservice.pwcgov.org/robots.txt",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (even robots.txt and legal pages refused); terms not read. Main county site pwcva.gov is also robots-disallowed.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -156,17 +156,76 @@ def gazetteer_cousubs() -> dict[tuple[str, str], tuple[float, float, str]]:
     return out
 
 
-def place_point(name: str, state: str) -> tuple[float, float, str, str] | None:
-    """Internal point of a named municipality (place or county subdivision). -> (lat, lon, full name, source id)"""
-    base = re.sub(_SUFFIXES, "", name.strip(), flags=re.I).lower()
-    base = re.sub(r"^(city|town|village|borough|township) of\s+", "", base)
-    hit = gazetteer().get((state, base))
-    if hit:
-        return hit[0], hit[1], hit[2], SOURCE_GAZETTEER
-    hit = gazetteer_cousubs().get((state, base))
-    if hit:
-        return hit[0], hit[1], hit[2], SOURCE_GAZETTEER_COUSUB
-    return None
+@lru_cache
+def gazetteer_candidates() -> dict[tuple[str, str], list[tuple[float, float, str, str]]]:
+    """Every place and county subdivision by (state, base name): [(lat, lon, full name, source id)].
+    Names repeat within a state (Ohio has many Orange and Union townships), so all are kept."""
+    out: dict[tuple[str, str], list] = {}
+    for zpath, sid in ((GAZ_ZIP, SOURCE_GAZETTEER), (COUSUB_ZIP, SOURCE_GAZETTEER_COUSUB)):
+        if not zpath.exists():
+            (gazetteer if sid == SOURCE_GAZETTEER else gazetteer_cousubs)()
+        with zipfile.ZipFile(zpath) as z:
+            text = z.read(next(n for n in z.namelist() if n.endswith(".txt"))).decode("utf-8", errors="replace")
+        delim = "|" if text.split("\n", 1)[0].count("|") > 2 else "\t"
+        for row in csv.DictReader(io.StringIO(text), delimiter=delim):
+            row = {k.strip(): v.strip() for k, v in row.items() if k}
+            base = re.sub(_SUFFIXES, "", row["NAME"], flags=re.I).lower()
+            out.setdefault((row["USPS"], base), []).append(
+                (float(row["INTPTLAT"]), float(row["INTPTLONG"]), row["NAME"], sid))
+    return out
+
+
+def _norm_county(c: str | None) -> str:
+    return re.sub(r"\s+(county|parish|borough|census area|city and borough|municipality)$", "", (c or "").strip(),
+                  flags=re.I).lower()
+
+
+def place_point(name: str, state: str, county: str | None = None) -> tuple[float, float, str, str] | None:
+    """Internal point of a named municipality (place or county subdivision). -> (lat, lon, full name, source id)
+
+    The name's own type word narrows the match ("Orange Township" matches townships only). A stated county
+    narrows it further. If more than one distinct place is still possible, the result is None: the caller
+    falls back to the county or holds the record back, rather than guessing."""
+    from tracker import geo
+    raw = re.sub(r"\s+twp\.?$", " Township", name.strip(), flags=re.I)        # "Newport Twp." -> "Newport Township"
+    raw = re.sub(r"\s+boro\.?$", " Borough", raw, flags=re.I)
+    base = re.sub(r"^(city|town|village|borough|township) of\s+", "", re.sub(_SUFFIXES, "", raw, flags=re.I).lower())
+    kind = re.search(_SUFFIXES, raw, flags=re.I) or re.match(r"^(city|town|village|borough|township) of\s+", raw, re.I)
+    want = (kind.group(1).lower() if kind else None)
+    # "Colorado City" is a city named Colorado City: try the full name before the name without its type word.
+    full = re.sub(r"^(city|town|village|borough|township) of\s+", "", raw.lower())
+    cands = list(gazetteer_candidates().get((state, full), [])) if full != base else []
+    if cands:
+        want = None
+    else:
+        cands = list(gazetteer_candidates().get((state, base), []))
+    if want:
+        typed = [c for c in cands if c[2].lower().endswith(" " + want) or (want == "township" and "township" in c[2].lower())]
+        cands = typed or cands
+    if county:
+        cn = _norm_county(county)
+        in_cty = []
+        for c in cands:
+            cty = geo.county_for(c[0], c[1])
+            if cty and (cty.get("NAME") or "").lower() == cn:
+                in_cty.append(c)
+        # A town that straddles a county line has its internal point in one county only; if none falls in
+        # the stated county, keep the name-only candidates (still subject to the ambiguity check below).
+        cands = in_cty or cands
+    if not want and len(cands) > 1:
+        # A bare name ("Union") refers to the incorporated city or village when exactly one exists.
+        inc = [c for c in cands if c[3] == SOURCE_GAZETTEER and not c[2].endswith(" CDP")]
+        if len(inc) == 1:
+            cands = inc
+    if not cands:
+        return None
+    # Prefer an incorporated place over a CDP; distinct candidates more than 10 km apart are ambiguous.
+    cands.sort(key=lambda c: (c[2].endswith(" CDP"), c[3] != SOURCE_GAZETTEER))
+    first = cands[0]
+    far = [c for c in cands[1:] if abs(c[0] - first[0]) > 0.09 or abs(c[1] - first[1]) > 0.12]
+    if far:
+        return None
+    return first
 
 
 def parse_city_state(address: str) -> tuple[str | None, str | None]:

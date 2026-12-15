@@ -1,0 +1,12 @@
+{
+ "domain": "spaldingcounty.com",
+ "publisher": "Spalding County, Georgia",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://www.spaldingcounty.com/",
+ "evidence": "Terms could not be read: /disclaimer returns 404 and robots.txt is empty; no terms or legal page found.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

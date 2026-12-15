@@ -1,0 +1,12 @@
+{
+ "domain": "yourvalley.net",
+ "publisher": "Independent Newsmedia Inc. (YourValley.net)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.yourvalley.net/stories/copyright-language,447427",
+ "evidence": "Terms bar scraping content and any automated system, including 'robots,' 'spiders,' or 'offline readers,' to access content.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

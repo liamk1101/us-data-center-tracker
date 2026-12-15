@@ -1,0 +1,12 @@
+{
+ "domain": "iren.com",
+ "publisher": "IREN",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "barred",
+ "terms_url": "https://iren.com/terms-of-use",
+ "evidence": "Terms s.6 'No text or data mining, or web scraping': bars any robot, bot, spider, scraper or other automated device to access our Websites.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

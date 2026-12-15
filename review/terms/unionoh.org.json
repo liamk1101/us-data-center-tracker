@@ -1,0 +1,12 @@
+{
+ "domain": "unionoh.org",
+ "publisher": "City of Union, Ohio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.unionoh.org/Disclaimer",
+ "evidence": "CivicPlus Disclaimer page has no text (title only); no Terms of Use or Privacy page (404). robots.txt names ClaudeBot and other AI crawlers but disallows only admin, search, calendar, RSS, FAQ and bids endpoints, not content pages.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

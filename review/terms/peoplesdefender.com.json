@@ -1,0 +1,12 @@
+{
+ "domain": "peoplesdefender.com",
+ "publisher": "People's Defender (West Union, Ohio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.peoplesdefender.com/terms-of-service/",
+ "evidence": "Terms Of Service page serves no terms text (title only); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "newalbanyohio.org",
+ "publisher": "City of New Albany, Ohio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://newalbanyohio.org/privacy-policy/",
+ "evidence": "Legal pages return HTTP 403 to automated requests (not bypassed); terms could not be read. robots.txt (WordPress) itself allows general agents, Crawl-delay 10.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

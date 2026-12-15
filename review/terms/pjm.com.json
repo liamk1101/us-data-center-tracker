@@ -1,0 +1,12 @@
+{
+ "domain": "pjm.com",
+ "publisher": "PJM Interconnection",
+ "tier": 1,
+ "kind": "grid_operator",
+ "automated_access": "allowed",
+ "terms_url": "https://www.pjm.com/about-pjm/legal.aspx",
+ "evidence": "Legal and Privacy notice: no clause on robots, scraping, automated access or AI found; says access 'does not confer any license or ownership interest'. robots.txt blocks only admin paths.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

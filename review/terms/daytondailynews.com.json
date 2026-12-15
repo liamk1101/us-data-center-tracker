@@ -1,0 +1,12 @@
+{
+ "domain": "daytondailynews.com",
+ "publisher": "Dayton Daily News (Cox First Media)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.daytondailynews.com/robots.txt",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers; terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

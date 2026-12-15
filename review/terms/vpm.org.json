@@ -1,0 +1,12 @@
+{
+ "domain": "vpm.org",
+ "publisher": "VPM (Virginia Public Media)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.vpm.org/terms-of-use",
+ "evidence": "robots.txt disallows our fetcher (terms page itself refused by robots.txt); not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

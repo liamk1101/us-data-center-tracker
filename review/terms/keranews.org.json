@@ -1,0 +1,12 @@
+{
+ "domain": "keranews.org",
+ "publisher": "KERA News (NPR for North Texas)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.keranews.org/terms-of-use",
+ "evidence": "robots.txt disallows the terms page and articles to our crawler; terms could not be read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

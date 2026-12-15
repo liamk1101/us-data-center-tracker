@@ -1,0 +1,12 @@
+{
+ "domain": "azfamily.com",
+ "publisher": "Arizona's Family (KTVK/KPHO, Gray Media)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.azfamily.com/terms-of-service/",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. Checked 2026-12-14.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

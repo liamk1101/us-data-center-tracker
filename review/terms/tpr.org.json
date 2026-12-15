@@ -1,0 +1,12 @@
+{
+ "domain": "tpr.org",
+ "publisher": "Texas Public Radio",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.tpr.org/privacy-policy",
+ "evidence": "No terms of use page found (/terms-of-use and /terms-of-service return 404); privacy policy has no clause on automated access.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

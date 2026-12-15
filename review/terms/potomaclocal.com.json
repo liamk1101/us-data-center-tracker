@@ -1,0 +1,12 @@
+{
+ "domain": "potomaclocal.com",
+ "publisher": "Potomac Local News (Potomac Local Media LLC / Local News Now LLC)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.potomaclocal.com/terms/",
+ "evidence": "Use license: 'personal, non-commercial transitory viewing only'; may not 'use the materials for any commercial purpose'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "triblive.com",
+ "publisher": "TribLive (Trib Total Media)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.triblive.com/terms-of-use",
+ "evidence": "Terms page serves only a state privacy-consent interstitial to automated requests; terms text not readable, not bypassed.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

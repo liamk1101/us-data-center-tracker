@@ -1,0 +1,12 @@
+{
+ "domain": "coreweave.com",
+ "publisher": "CoreWeave",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://www.coreweave.com/terms-of-use",
+ "evidence": "No terms page found at common paths (terms-of-use, terms, terms-of-service, legal, privacy-policy, terms-and-conditions all 404); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

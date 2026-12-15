@@ -1,12 +1,12 @@
 # Data QA report
 
-Generated 2026-12-14 23:56 UTC. 1131 records, 17 cited sources.
+Generated 2026-12-15 02:45 UTC. 1280 records, 194 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
-- Records flagged for human review (possible duplicates): **0**
-- Fields where sources differ: **8**
+- Records flagged for human review (possible duplicates): **3**
+- Fields where sources differ: **21**
 - Facts waiting for human confirmation (`python -m tracker review`): **1**
 - Proposed changes rejected by the gate (`review/rejected.json`): **2**
 - Records held back (no usable location or incomplete): **16**
@@ -15,92 +15,125 @@ Generated 2026-12-14 23:56 UTC. 1131 records, 17 cited sources.
 
 | Status | Records |
 |---|---|
-| operating | 1090 |
-| planned | 6 |
-| stopped | 4 |
-| under_construction | 31 |
+| operating | 1096 |
+| planned | 129 |
+| stopped | 7 |
+| under_construction | 48 |
 
 ## Records by origin
 
 | Datasets | Records |
 |---|---|
 | epoch | 48 |
-| epoch + osm + pnnl | 5 |
-| epoch + pnnl | 13 |
-| new | 4 |
-| osm | 25 |
-| osm + pnnl | 293 |
-| pnnl | 743 |
+| epoch + osm + pnnl | 9 |
+| epoch + pnnl | 9 |
+| new | 140 |
+| osm | 38 |
+| osm + pnnl | 511 |
+| pnnl | 525 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
-| county | 1 |
-| exact | 969 |
-| municipality | 30 |
-| street | 131 |
+| county | 54 |
+| exact | 982 |
+| municipality | 84 |
+| street | 160 |
 
-Approximate locations (hollow dots): 33
+Approximate locations (hollow dots): 140
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 37
-- With a disclosed cost: 0
+- Pipeline records (planned + under construction): 177
+- With a disclosed cost: 56
 - With a third-party cost estimate: 0
-- With MW: 0
+- With MW: 12
+
+## Pipeline coverage by state
+
+Pipeline = planned + under construction. *Researched* = has at least one fact from a cited document (not only datasets). *Any date* = announced, application, approval, construction start or end (actual or expected). *Completion* = a construction end date (actual or expected).
+
+| State | Pipeline | Researched | With cost | With MW | Any date | Completion | Stopped |
+|---|---|---|---|---|---|---|---|
+| VA | 55 | 36 (65%) | 2 (4%) | 0 (0%) | 17 (31%) | 0 (0%) | 3 |
+| TX | 50 | 44 (88%) | 41 (82%) | 1 (2%) | 41 (82%) | 31 (62%) | 1 |
+| GA | 29 | 26 (90%) | 3 (10%) | 2 (7%) | 4 (14%) | 2 (7%) | 0 |
+| PA | 16 | 16 (100%) | 4 (25%) | 6 (38%) | 6 (38%) | 1 (6%) | 0 |
+| OH | 13 | 10 (77%) | 5 (38%) | 2 (15%) | 5 (38%) | 0 (0%) | 0 |
+| AZ | 7 | 7 (100%) | 1 (14%) | 1 (14%) | 4 (57%) | 1 (14%) | 0 |
+| IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
+| IL | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| IN | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| LA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| OK | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| UT | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| CO | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| MA | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| MI | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 ## Field fill rates
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1131 | 100% |
-| lon | 1131 | 100% |
-| location_precision | 1131 | 100% |
-| state | 1131 | 100% |
-| status | 1131 | 100% |
-| status_as_of | 1127 | 100% |
-| county | 1100 | 97% |
-| county_fips | 1100 | 97% |
-| name | 932 | 82% |
-| buildings | 880 | 78% |
-| status_detail | 813 | 72% |
-| operator | 642 | 57% |
-| address | 253 | 22% |
-| municipality | 228 | 20% |
-| aliases | 193 | 17% |
-| owner | 70 | 6% |
-| mw_facility | 55 | 5% |
-| cost_estimate_usd | 54 | 5% |
-| cost_estimate_by | 54 | 5% |
-| mw_basis | 54 | 5% |
-| construction_start_date | 51 | 5% |
-| end_user | 22 | 2% |
-| stage | 12 | 1% |
-| zoning_path | 3 | 0% |
-| developer | 2 | 0% |
-| cost_disclosed_usd | 2 | 0% |
-| cost_basis | 2 | 0% |
-| acres | 2 | 0% |
-| decision_date | 2 | 0% |
-| officials_opposed | 2 | 0% |
-| announced_date | 1 | 0% |
-| approval_date | 1 | 0% |
-| site_control | 1 | 0% |
+| lat | 1280 | 100% |
+| lon | 1280 | 100% |
+| state | 1280 | 100% |
+| status | 1280 | 100% |
+| county | 1240 | 97% |
+| county_fips | 1236 | 97% |
+| status_as_of | 1140 | 89% |
+| name | 1073 | 84% |
+| buildings | 908 | 71% |
+| operator | 671 | 52% |
+| status_detail | 658 | 51% |
+| address | 449 | 35% |
+| municipality | 439 | 34% |
+| aliases | 230 | 18% |
+| owner | 115 | 9% |
+| stage | 84 | 7% |
+| developer | 80 | 6% |
+| construction_start_date | 76 | 6% |
+| mw_facility | 66 | 5% |
+| mw_basis | 65 | 5% |
+| cost_disclosed_usd | 60 | 5% |
+| cost_basis | 60 | 5% |
+| acres | 58 | 5% |
+| cost_estimate_usd | 54 | 4% |
+| cost_estimate_by | 54 | 4% |
+| sq_ft | 49 | 4% |
+| zoning_path | 36 | 3% |
+| construction_end_date | 35 | 3% |
+| permits | 33 | 3% |
+| end_user | 31 | 2% |
+| approval_date | 18 | 1% |
+| utility | 15 | 1% |
+| application_date | 14 | 1% |
+| announced_date | 10 | 1% |
+| decision_date | 5 | 0% |
+| site_control | 5 | 0% |
+| officials_opposed | 4 | 0% |
+| litigation | 3 | 0% |
+| iso_rto | 2 | 0% |
+| energization_status | 2 | 0% |
+| cost_announced_date | 2 | 0% |
+| opposition_groups | 1 | 0% |
+| mw_it | 1 | 0% |
 
 ## Records by state
 
 | State | Records |
 |---|---|
-| TX | 179 |
-| VA | 160 |
+| TX | 220 |
+| VA | 198 |
 | CA | 83 |
-| AZ | 53 |
+| GA | 72 |
+| AZ | 61 |
+| OH | 58 |
 | NJ | 49 |
+| IL | 48 |
 | OR | 48 |
-| IL | 46 |
-| OH | 44 |
-| GA | 43 |
+| PA | 31 |
 | WA | 31 |
 | NY | 28 |
 | CO | 25 |
@@ -108,12 +141,11 @@ Approximate locations (hollow dots): 33
 | MO | 19 |
 | NC | 19 |
 | IA | 18 |
+| IN | 18 |
 | NV | 17 |
 | FL | 16 |
-| IN | 16 |
 | MN | 16 |
 | NE | 16 |
-| PA | 16 |
 | UT | 16 |
 | WI | 15 |
 | NM | 14 |
@@ -140,6 +172,38 @@ Approximate locations (hollow dots): 33
 | DC | 1 |
 | VT | 1 |
 
+## Possible duplicates (research records near another record of the same company)
+
+Merging is done by a person only (`python -m tracker review`); these are not changed automatically.
+
+| Research record | Name | Other record | Other name | Distance | Why |
+|---|---|---|---|---|---|
+| dc-223lqnsjyx | Serverfarm CTX2 | dc-7bvfqo3e35 | (unnamed) | 245 m | nearby |
+| dc-3n6ekr2c2z | Haskell County Journey | dc-54mg7jhcjv | THM campus | 0 m | same company; both points approximate |
+| dc-5ftqordmr5 | Stafford Technology Campus | dc-r3mauplpql | Centreport Gateway | 0 m | same company; both points approximate |
+| dc-7ewqpxo264 | Simms Farm | dc-cscw6ze2vp | Eskimo Hill Technology Center | 0 m | same company; both points approximate |
+| dc-7ewqpxo264 | Simms Farm | dc-cyomm7dr2t | Forest Lane Data Center | 0 m | same company; both points approximate |
+| dc-7ewqpxo264 | Simms Farm | dc-ox6o6guv42 | Sisson South | 0 m | same company; both points approximate |
+| dc-7g3yd52pwk | Equinix Atlanta Data Center | dc-ypenqn4vtl | Equinix AT06-AT07 Henderson Farms | 0 m | same company; both points approximate |
+| dc-7ukxd77kva | Amazon Data Services, Inc ATL088 Campus | dc-525aj2ah7y | Amazon Web Services | 714 m | same company |
+| dc-7ukxd77kva | Amazon Data Services, Inc ATL088 Campus | dc-awkcn6bdh2 | (unnamed) | 366 m | same company |
+| dc-7ukxd77kva | Amazon Data Services, Inc ATL088 Campus | dc-ky3vxt2o5d | Atlanta, GA | 358 m | nearby |
+| dc-atett4sdd4 | Lancium Abilene Clean Campus IX | dc-cf3dcdbdk6 | (unnamed) | 478 m | nearby |
+| dc-cln5glgj52 | Project Boson | dc-qw4ikwm4wc | Project Gravity | 0 m | same company; both points approximate |
+| dc-cscw6ze2vp | Eskimo Hill Technology Center | dc-cyomm7dr2t | Forest Lane Data Center | 0 m | same company; both points approximate |
+| dc-cscw6ze2vp | Eskimo Hill Technology Center | dc-ox6o6guv42 | Sisson South | 0 m | same company; both points approximate |
+| dc-cyomm7dr2t | Forest Lane Data Center | dc-ox6o6guv42 | Sisson South | 0 m | same company; both points approximate |
+| dc-ebysvzxnzs | EDCAUS15 | dc-jkinoefvh5 | ECX AUSTIN DFW33220N | 344 m | nearby |
+| dc-glkynbcqtn | Old Bermuda Data Center | dc-kt6kboesrs | Peanut LLC | 276 m | nearby |
+| dc-gyxotzwoq2 | DFW20A | dc-qre3vmgdju | CyrusOne Data Center Campus | 275 m | nearby |
+| dc-hngv4z6ovi | SAT89/90 Data Center | dc-yjktqtcyen | Microsoft SAT82 Data Center | 847 m | same company |
+| dc-ibn5vhlxhj | 5C Data Center | dc-cku7mgg56s | LexisNexus Springfield | 250 m | nearby |
+| dc-lxoha3oe7b | Vantage Data Centers TX22 | dc-vecttiz2ao | Vantage Data Centers TX21 | 623 m | same company |
+| dc-mogzqv7ayv | Lake Anna Technology Campus | dc-odgpyjhpdl | North Creek Technology Campus | 0 m | same company; both points approximate |
+| dc-ntxv3o33sw | Cranes Corner Data Center | dc-ozajhvumje | Enon Road Tech Park | 0 m | same company; both points approximate |
+| dc-qm22wwsmni | Bridgefield Tech Center | dc-ricbdkjtal | Amazon IAD-114 | 1,752 m | same company |
+| dc-ths7b6m4mf | Lavender Hill | dc-z6seoq4shm | (unnamed) | 338 m | same company |
+
 ## Sources differ
 
 | Id | Name | Field |
@@ -147,11 +211,32 @@ Approximate locations (hollow dots): 33
 | dc-3zzuzgqufg | PowerHouse Pacific Building 1 | status |
 | dc-5dw77p7up3 | Holt Economic Opportunity Park | mw_facility |
 | dc-5gegwhgror | NTT Ashburn Campus | status |
+| dc-62pjdrpub6 | None | developer |
 | dc-77f2ywfrsu | CloudHQ LC11 | status |
+| dc-7trnik5y4f | AWS Berwick | acres |
+| dc-7trnik5y4f | AWS Berwick | mw_basis |
+| dc-7trnik5y4f | AWS Berwick | mw_facility |
+| dc-7trnik5y4f | AWS Berwick | municipality |
 | dc-aid55z6xag | Meta Bowling Green | status |
 | dc-e2okidnbkf | Cologix ASH1 | status |
+| dc-jcbtgje6ri | Atlanta West | address |
+| dc-lot4aonhev | CoreWeave Lancaster Greenfield site | status_detail |
+| dc-lv5mdbbkqr | Pennsylvania Digital 1 (PAX-1) | status |
 | dc-lvrgabkgtl | PowerHouse Pacific Building 3 | status |
+| dc-o5z6qe6gck | None | developer |
 | dc-rno2minuo7 | PowerHouse Pacific Building 2 | status |
+| dc-usdevhlfzw | Coreweave Helios | owner |
+| dc-v6sotky2mx | Project Galaxy | developer |
+| dc-wy5i6rfqcf | CyrusOne Data Centre Campus | address |
+| dc-yax54fn3th | Kline Township Data Center Development | acres |
+
+## Flagged for review
+
+| Id | Name | Flags |
+|---|---|---|
+| dc-4jibaakaip | Anthropic-Amazon New Carlisle | possible_duplicate:dc-e44ffno6ul; possible_duplicate:dc-rhauukol6n |
+| dc-e44ffno6ul | Project Ranier AWS Data Center | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-rhauukol6n |
+| dc-rhauukol6n | None | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-e44ffno6ul |
 
 ## Held back
 

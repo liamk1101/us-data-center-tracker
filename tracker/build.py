@@ -15,7 +15,7 @@ from tracker.ingest import epoch, osm_features, pnnl_atlas
 from tracker.models import ChangeLogEntry, Project, Source, fact_fields
 from tracker.publish import site
 from tracker.resolve import campus
-from tracker.store import (CHANGE_LOG, PROJECTS, SourceRegistry, load_registry, read_jsonl, save_registry,
+from tracker.store import (CHANGE_LOG, PROJECTS, RESEARCH_FACTS, SourceRegistry, load_registry, read_jsonl, save_registry,
                            write_jsonl)
 
 BOUNDARY_SOURCE = Source(
@@ -30,6 +30,11 @@ def provenance_gaps(p: Project) -> list[str]:
     return [k for k in fact_fields(p) if not p.field_sources.get(k)]
 
 
+# Not logged: coordinates (re-derived each build) and the date a status was last observed, which moves
+# forward whenever a dataset is refreshed even though nothing about the project changed.
+NOT_LOGGED = {"lat", "lon", "status_as_of"}
+
+
 def diff_changes(old: dict[str, dict], new: list[Project], when: datetime) -> list[ChangeLogEntry]:
     """Field-level changes between the previous build and this one (applied_by = pipeline)."""
     out = []
@@ -41,12 +46,15 @@ def diff_changes(old: dict[str, dict], new: list[Project], when: datetime) -> li
                                       source_id=(p.field_sources.get("status") or [None])[0], applied_by="pipeline"))
             continue
         for k in fact_fields(p):
-            if k in ("lat", "lon"):
+            if k in NOT_LOGGED:
                 continue
             if prev.get(k) != cur.get(k):
                 out.append(ChangeLogEntry(date=when, project_id=p.id, field=k, old=prev.get(k), new=cur.get(k),
                                           source_id=(p.field_sources.get(k) or [None])[0], applied_by="pipeline"))
     return out
+
+
+OSM_SEEN = MASTER / "osm_states_loaded.json"
 
 
 def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict:
@@ -113,11 +121,23 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
     changes = read_jsonl(CHANGE_LOG, ChangeLogEntry)
     new_changes = diff_changes(old, projects, now)
     research_ids = {p.id for p in projects if any(k.startswith("new:") for k in p.dataset_keys)}
+    fact_by = {f["source_id"]: f["applied_by"] for f in read_jsonl(RESEARCH_FACTS)}
     for c in new_changes:
-        if c.project_id in research_ids:
+        if c.source_id in fact_by:
+            c.applied_by = fact_by[c.source_id]
+        elif c.project_id in research_ids:
             c.applied_by = "research_run"
     if baseline or first_build:   # bulk dataset loads are not news; research findings still are
-        new_changes = [c for c in new_changes if c.project_id in research_ids]
+        new_changes = [c for c in new_changes if c.applied_by != "pipeline"]
+    # The first load of a state's OpenStreetMap extract is a bulk load too: its pipeline changes in that
+    # state are not logged as news. Later changes from the same extract are.
+    osm_now = osm_features.loaded_states()
+    seen = set(json.loads(OSM_SEEN.read_text())) if OSM_SEEN.exists() else set(osm_now)
+    first_load = osm_now - seen
+    if first_load:
+        state_of = {p.id: p.state for p in projects}
+        new_changes = [c for c in new_changes if c.applied_by != "pipeline" or state_of.get(c.project_id) not in first_load]
+    OSM_SEEN.write_text(json.dumps(sorted(osm_now | seen)), encoding="utf-8")
     if new_changes:
         changes += new_changes
         write_jsonl(CHANGE_LOG, changes, key=lambda c: (c.date.isoformat(), c.project_id, c.field))

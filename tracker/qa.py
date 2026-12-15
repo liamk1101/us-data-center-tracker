@@ -66,11 +66,22 @@ def run() -> str:
         f"- With a disclosed cost: {sum(1 for p in pipe if p.cost_disclosed_usd is not None)}",
         f"- With a third-party cost estimate: {sum(1 for p in pipe if p.cost_estimate_usd is not None)}",
         f"- With MW: {sum(1 for p in pipe if (p.mw_facility or p.mw_it) is not None)}", "",
+        "## Pipeline coverage by state", "",
+        "Pipeline = planned + under construction. *Researched* = has at least one fact from a cited document "
+        "(not only datasets). *Any date* = announced, application, approval, construction start or end "
+        "(actual or expected). *Completion* = a construction end date (actual or expected).", "",
+        table(coverage_by_state(projects), ["State", "Pipeline", "Researched", "With cost", "With MW", "Any date",
+                                            "Completion", "Stopped"]), "",
         "## Field fill rates", "",
         table([(k, v, f"{v / max(1, len(projects)):.0%}") for k, v in sorted(fields.items(), key=lambda kv: -kv[1])],
               ["Field", "Records", "Share"]), "",
         "## Records by state", "", table(sorted(by_state.items(), key=lambda kv: (-kv[1], str(kv[0]))), ["State", "Records"]), "",
     ]
+    dups = possible_duplicates(projects)
+    if dups:
+        lines += ["## Possible duplicates (research records near another record of the same company)", "",
+                  "Merging is done by a person only (`python -m tracker review`); these are not changed automatically.", "",
+                  table(dups, ["Research record", "Name", "Other record", "Other name", "Distance", "Why"]), ""]
     if conflicts:
         lines += ["## Sources differ", "", table(conflicts, ["Id", "Name", "Field"]), ""]
     if flagged:
@@ -88,3 +99,73 @@ def run() -> str:
     text = "\n".join(lines)
     OUT.write_text(text, encoding="utf-8")
     return text
+
+
+DATE_COVERAGE = ("announced_date", "application_date", "approval_date", "construction_start_date", "construction_end_date")
+
+
+def coverage_by_state(projects) -> list[tuple]:
+    """Phase 2 report: per state, pipeline records and the share with cost, MW and dates."""
+    from collections import defaultdict
+    groups = defaultdict(list)
+    stopped = defaultdict(int)
+    for p in projects:
+        if p.status in ("planned", "under_construction"):
+            groups[p.state].append(p)
+        elif p.status == "stopped":
+            stopped[p.state] += 1
+    pct = lambda n, d: f"{n} ({n / d:.0%})" if d else "0"
+    rows = []
+    for st in sorted(set(groups) | set(stopped), key=lambda s: (-len(groups.get(s, [])), s)):
+        g = groups.get(st, [])
+        n = len(g)
+        researched = sum(1 for p in g if any(k.startswith("new:") for k in p.dataset_keys)
+                         or any(s.startswith("src-") and not s.startswith(("src-osm", "src-pnnl", "src-epoch", "src-census"))
+                                for s in p.sources))
+        rows.append((st, n, pct(researched, n), pct(sum(1 for p in g if p.cost_disclosed_usd is not None), n),
+                     pct(sum(1 for p in g if (p.mw_facility or p.mw_it) is not None), n),
+                     pct(sum(1 for p in g if any(getattr(p, f) for f in DATE_COVERAGE)), n),
+                     pct(sum(1 for p in g if p.construction_end_date), n), stopped.get(st, 0)))
+    return rows
+
+
+_CO_NOISE = {"inc", "llc", "lp", "corp", "corporation", "company", "co", "the", "data", "center", "centers", "datacenter",
+             "datacenters", "services", "service", "management", "holdings", "group", "web", "dc", "us", "usa", "of"}
+
+
+def company_key(name: str | None) -> str | None:
+    """First significant word of a company name: "Amazon Data Services, Inc." -> "amazon"."""
+    import re
+    words = [w for w in re.findall(r"[a-z0-9]+", (name or "").lower()) if w not in _CO_NOISE]
+    return words[0] if words else None
+
+
+def possible_duplicates(projects, km: float = 2.0) -> list[tuple]:
+    """Records created by research that sit within `km` of another record whose developer, operator or owner
+    shares a company name, or within 0.5 km of any record."""
+    import math
+
+    def dist(a, b):
+        la1, lo1, la2, lo2 = map(math.radians, (a.lat, a.lon, b.lat, b.lon))
+        h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+        return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+    def cos(p):
+        return {k for k in (company_key(p.developer), company_key(p.operator), company_key(p.owner)) if k}
+
+    new = [p for p in projects if p.lat is not None and p.dataset_keys and all(k.startswith("new:") for k in p.dataset_keys)]
+    out, seen = [], set()
+    for a in new:
+        for b in projects:
+            if b.id == a.id or b.lat is None or frozenset((a.id, b.id)) in seen:
+                continue
+            d = dist(a, b)
+            same_co = bool(cos(a) & cos(b))
+            both_approx = a.location_approximate and b.location_approximate
+            # Two approximate points at the same town or county center say nothing unless the company matches.
+            if (same_co and d <= km) or (d <= 0.5 and not both_approx):
+                seen.add(frozenset((a.id, b.id)))
+                why = ("same company" if same_co else "nearby") + ("; both points approximate"
+                                                                   if a.location_approximate and b.location_approximate else "")
+                out.append((a.id, a.name or "(unnamed)", b.id, b.name or "(unnamed)", f"{d * 1000:,.0f} m", why))
+    return sorted(out)

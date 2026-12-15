@@ -40,3 +40,7 @@ Thumbs.db
 
 # Research working files: may repeat internal seed notes. Verified facts live in data/master.
 review/seed/*.json
+
+# Phase 2 research working files (leads and drafts). Verified facts live in data/master.
+review/phase2/
+

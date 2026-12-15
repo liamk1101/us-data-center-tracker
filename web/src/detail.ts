@@ -3,6 +3,7 @@ import {
   displayName,
   esc,
   fmtDate,
+  fmtDateP,
   fmtInt,
   fmtMW,
   fmtNum,
@@ -58,7 +59,7 @@ class Cite {
   label(sid: string): string {
     const s = this.sources[sid];
     if (!s) return sid;
-    return [s.publisher, s.title, s.pub_date ? fmtDate(s.pub_date) : null].filter(Boolean).join(' — ');
+    return [s.publisher, s.title, s.pub_date ? fmtDateP(s.pub_date, s.pub_date_precision) : null].filter(Boolean).join(' — ');
   }
   sup(ids: string[] | undefined | null): string {
     if (!ids || !ids.length) return '';
@@ -114,9 +115,11 @@ function val<T>(v: T | null | undefined, f: (x: T) => string, c: Cite, field: st
 function dateVal(p: Project, field: string, c: Cite): string | null {
   const v = (p as unknown as Record<string, string | null | undefined>)[field];
   if (!v) return null;
-  const exp = (p as unknown as Record<string, boolean | null | undefined>)[`${field}_is_expected`];
+  const rec = p as unknown as Record<string, string | boolean | null | undefined>;
+  const exp = rec[`${field}_is_expected`];
+  const prec = rec[`${field}_precision`] as string | null | undefined;
   const tag = exp === true ? '<span class="tag tag-expected">expected</span>' : exp === false ? '<span class="tag">actual</span>' : '';
-  return `${fmtDate(v)} ${tag}${c.field(field)}${conflictNote(p, field, c)}`;
+  return `${fmtDateP(v, prec)} ${tag}${c.field(field)}${conflictNote(p, field, c)}`;
 }
 
 function mwBasis(p: Project, c: Cite): string {
@@ -185,7 +188,7 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
         : `<span class="muted">${NOT_DISCLOSED}</span>`
     ),
     row('Cost basis', val(p.cost_basis, esc, c, 'cost_basis', p)),
-    row('Cost announced', val(p.cost_announced_date, fmtDate, c, 'cost_announced_date', p)),
+    row('Cost announced', val(p.cost_announced_date, (x) => fmtDateP(x, p.cost_announced_date_precision), c, 'cost_announced_date', p)),
     row(
       'Third-party estimate',
       p.cost_estimate_usd != null
@@ -260,7 +263,7 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
   let riskBody: string;
   if (p.status === 'operating') riskBody = `<p class="muted">n/a — the risk indicator applies only to planned and under-construction projects.</p>`;
   else if (p.status === 'stopped')
-    riskBody = `<p>Outcome: <strong>${esc(p.status_detail || 'Stopped')}</strong>${p.decision_date ? ` (${fmtDate(p.decision_date)})` : ''}.</p>`;
+    riskBody = `<p>Outcome: <strong>${esc(p.status_detail || 'Stopped')}</strong>${p.decision_date ? ` (${fmtDateP(p.decision_date, p.decision_date_precision)})` : ''}.</p>`;
   else if (p.risk_score == null) riskBody = `<p class="muted">Risk scoring arrives in Phase 3.</p>`;
   else {
     const comps = [...(p.risk_components ?? [])].sort((a, b) => b.points - a.points);
@@ -302,7 +305,7 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
       if (!s) return `<li value="${i + 1}"><span class="muted">${esc(sid)} (source record missing)</span></li>`;
       const loc = p.source_locators?.[sid];
       return `<li value="${i + 1}"><a href="${esc(loc ?? s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>
-        <div class="src-meta">${esc(s.publisher)} · ${s.pub_date ? `published ${fmtDate(s.pub_date)}` : 'publication date not stated'} · retrieved ${fmtDate(s.retrieved_at)} · Tier ${s.tier}${s.license ? ` · ${esc(s.license)}` : ''}${loc ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">dataset</a>` : ''}</div></li>`;
+        <div class="src-meta">${esc(s.publisher)} · ${s.pub_date ? `published ${fmtDateP(s.pub_date, s.pub_date_precision)}` : 'publication date not stated'} · retrieved ${fmtDate(s.retrieved_at)} · Tier ${s.tier}${s.license ? ` · ${esc(s.license)}` : ''}${loc ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">dataset</a>` : ''}</div></li>`;
     })
     .join('');
   const sourcesHtml = `<section class="detail-section"><h3>Sources</h3>${srcList ? `<ol class="sources">${srcList}</ol>` : '<p class="muted">No sources.</p>'}</section>`;
@@ -332,7 +335,12 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
 
 function timelineItem(x: ChangeEntry, c: Cite): string {
   const fmt = (v: unknown) => (v == null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v));
-  const what = x.old == null ? `${esc(humanize(x.field))} set to ${esc(fmt(x.new))}` : `${esc(humanize(x.field))}: ${esc(fmt(x.old))} → ${esc(fmt(x.new))}`;
+  const what =
+    x.field === '(record)'
+      ? `Record ${esc(fmt(x.new))}`
+      : x.old == null
+        ? `${esc(humanize(x.field))} set to ${esc(fmt(x.new))}`
+        : `${esc(humanize(x.field))}: ${esc(fmt(x.old))} → ${esc(fmt(x.new))}`;
   return `<li><span class="tl-date">${fmtDate(x.date)}</span> ${what}${x.source_id ? c.sup([x.source_id]) : ''} <span class="muted">(${esc(humanize(x.applied_by))})</span></li>`;
 }
 

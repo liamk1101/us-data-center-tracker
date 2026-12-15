@@ -1,0 +1,12 @@
+{
+ "domain": "cyrusone.com",
+ "publisher": "CyrusOne",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://www.cyrusone.com/legal",
+ "evidence": "Legal page lists corporate policies, vendor terms, privacy and DMCA policies but no website terms of use (/terms-of-use 404); robots.txt disallows only preview and preference paths.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

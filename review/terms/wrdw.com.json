@@ -1,0 +1,12 @@
+{
+ "domain": "wrdw.com",
+ "publisher": "WRDW News 12",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://wrdw.com/",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (fetch of terms page refused); terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

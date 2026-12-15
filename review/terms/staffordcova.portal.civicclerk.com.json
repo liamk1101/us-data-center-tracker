@@ -1,0 +1,12 @@
+{
+ "domain": "staffordcova.portal.civicclerk.com",
+ "publisher": "Stafford County, Virginia (CivicClerk meeting portal)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://staffordcova.portal.civicclerk.com/robots.txt",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (robots.txt itself refused); terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

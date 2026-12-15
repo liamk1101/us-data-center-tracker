@@ -21,6 +21,11 @@ ZoningPath = Literal["by_right", "rezoning", "conditional_use", "annexation", "u
 SiteControl = Literal["owned", "under_contract", "unknown"]
 Tier = Literal[1, 2, 3]
 AppliedBy = Literal["pipeline", "research_run", "human"]
+DatePrecision = Literal["day", "month", "year"]
+# A date stated only as a month or a year ("completion expected in 2028") is stored as the first day
+# of that period with `<field>_precision` set, and shown as "2028" or "Mar 2028". No day is invented.
+DATED_FIELDS = ("announced_date", "application_date", "approval_date", "construction_start_date",
+                "construction_end_date", "decision_date", "cost_announced_date")
 
 # Fields that are bookkeeping, not facts: they need no source.
 NON_FACT_FIELDS = {
@@ -40,6 +45,7 @@ class Source(Strict):
     publisher: str
     title: str
     pub_date: date | None = None          # None only when the publisher states no date
+    pub_date_precision: DatePrecision | None = None   # set when the publisher gives only a month or year
     retrieved_at: datetime
     tier: Tier
     license: str | None = None
@@ -121,6 +127,7 @@ class Project(Strict):
     cost_disclosed_usd: float | None = None
     cost_basis: str | None = None
     cost_announced_date: date | None = None
+    cost_announced_date_precision: DatePrecision | None = None
     cost_estimate_usd: float | None = None
     cost_estimate_by: str | None = None
     mw_it: float | None = None
@@ -132,15 +139,21 @@ class Project(Strict):
     # Dates (each with an expected flag)
     announced_date: date | None = None
     announced_date_is_expected: bool | None = None
+    announced_date_precision: DatePrecision | None = None
     application_date: date | None = None
     application_date_is_expected: bool | None = None
+    application_date_precision: DatePrecision | None = None
     approval_date: date | None = None
     approval_date_is_expected: bool | None = None
+    approval_date_precision: DatePrecision | None = None
     construction_start_date: date | None = None
     construction_start_date_is_expected: bool | None = None
+    construction_start_date_precision: DatePrecision | None = None
     construction_end_date: date | None = None
     construction_end_date_is_expected: bool | None = None
+    construction_end_date_precision: DatePrecision | None = None
     decision_date: date | None = None              # denial / withdrawal / cancellation date for stopped
+    decision_date_precision: DatePrecision | None = None
     # Approvals and power
     zoning_path: ZoningPath | None = None
     permits: list[Permit] = Field(default_factory=list)
@@ -169,14 +182,14 @@ class Project(Strict):
     conflicts: list[Conflict] = Field(default_factory=list)
     dataset_keys: list[str] = Field(default_factory=list)           # e.g. "osm:way/123", "epoch:Colossus 2"
     review_flags: list[str] = Field(default_factory=list)           # e.g. "possible_duplicate:dc-xxxx"
-    last_verified: date | None = None
+    last_verified: datetime | None = None   # when a research run last accepted a fact (UTC)
 
 
 def fact_fields(p: Project) -> dict[str, object]:
     """Non-null fact fields of a project (the ones that need a source)."""
     out = {}
     for k, v in p.model_dump().items():
-        if k in NON_FACT_FIELDS or k.endswith("_is_expected") or k == "end_user_disclosed":
+        if k in NON_FACT_FIELDS or k.endswith(("_is_expected", "_precision")) or k == "end_user_disclosed":
             continue
         if v is None or v == [] or v == {}:
             continue

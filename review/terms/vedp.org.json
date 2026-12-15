@@ -1,0 +1,12 @@
+{
+ "domain": "vedp.org",
+ "publisher": "Virginia Economic Development Partnership",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://www.vedp.org/privacy-policy",
+ "evidence": "Terms/privacy pages return HTTP 403 to automated requests; terms could not be read (not bypassed).",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

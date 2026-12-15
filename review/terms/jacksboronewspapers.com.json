@@ -1,0 +1,12 @@
+{
+ "domain": "jacksboronewspapers.com",
+ "publisher": "Jacksboro Herald-Gazette",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.jacksboronewspapers.com/terms-of-service",
+ "evidence": "No terms of use found (/terms-of-service, /terms-of-use, /terms return 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

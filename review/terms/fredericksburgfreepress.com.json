@@ -1,0 +1,12 @@
+{
+ "domain": "fredericksburgfreepress.com",
+ "publisher": "Fredericksburg Free Press",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.fredericksburgfreepress.com/terms-of-use/",
+ "evidence": "No terms of use or privacy page found (terms, terms-of-use, terms-of-service, privacy-policy all 404); not confirmed.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

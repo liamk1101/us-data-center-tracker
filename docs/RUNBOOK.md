@@ -13,6 +13,11 @@ Set up once: `python -m venv .venv`, then `.venv\Scripts\pip install -e .` (Wind
 | Refresh OpenStreetMap | `python -m tracker.ingest.osm_geofabrik` (all states, priority order, skips unchanged extracts) or name states: `... texas virginia` |
 | Submit researched facts | `python -m tracker propose FILE.json` (use `--no-fetch` for a dry run that stores nothing) |
 | Confirm queued facts | `python -m tracker review` (a person opens each URL, checks the excerpt, answers y/n) |
+| Read a page under the source rules | `python -m tracker fetch URL [--grep REGEX]` (research runs read pages only this way) |
+| Find existing records | `python -m tracker records --state TX --status planned,under_construction [--query words] [--near lat,lon,km]` |
+| Record a publisher's terms check | `python -m tracker terms DOMAIN --publisher ... --tier 1|3 --kind ... --access ... --evidence ...` |
+
+**Terms findings.** A research run's terms checks are written to `review/terms/<domain>.json`. `fetch` honors them so research can proceed, but the gate does not. Review each finding (its evidence and robots.txt result), then copy accepted ones into `config/sources_allowlist.yaml` with the evidence in `notes`, and into `docs/SOURCES.md`. Only then do facts from that publisher pass the gate.
 
 **Proposal format.** `{"changes": [{"target": "dc-xxxxxxxxxx" or "new:<key>", "field", "value", "url", "publisher", "title", "pub_date", "evidence_excerpt", "notes"}]}`. The excerpt must be verbatim, under 30 words, and contain every number and date in the value.
 

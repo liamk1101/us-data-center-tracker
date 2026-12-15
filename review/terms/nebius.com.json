@@ -1,0 +1,12 @@
+{
+ "domain": "nebius.com",
+ "publisher": "Nebius",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://docs.nebius.com/legal/privacy",
+ "evidence": "Website terms of use not found (terms-of-use, terms, legal 404); privacy-policy redirects to docs.nebius.com privacy notice, which has no website-use clause.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

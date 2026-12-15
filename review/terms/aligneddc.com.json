@@ -1,0 +1,12 @@
+{
+ "domain": "aligneddc.com",
+ "publisher": "Aligned Data Centers",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "barred",
+ "terms_url": "https://www.aligneddc.com/legal",
+ "evidence": "'limited license to use and access the Site solely for your own personal, noncommercial use.'",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import time
 import urllib.robotparser
 from pathlib import Path
@@ -13,8 +15,9 @@ from tracker.config import user_agent
 
 # Minimum seconds between requests to the same host. Hosts not listed use DEFAULT_DELAY.
 HOST_DELAY = {
-    "www.sec.gov": 0.2,
-    "data.sec.gov": 0.2,
+    "www.sec.gov": 0.25,      # SEC fair-access limit is 10 requests/second; this keeps us at 4
+    "data.sec.gov": 0.25,
+    "efts.sec.gov": 0.25,
     "api.gdeltproject.org": 5.0,
     "download.geofabrik.de": 1.0,
 }
@@ -33,13 +36,44 @@ def client(timeout: float = 60.0) -> httpx.Client:
     )
 
 
+_RATE_DIR = Path(__file__).resolve().parent.parent / "data" / "raw" / "ratelimit"
+_ROBOTS_DIR = Path(__file__).resolve().parent.parent / "data" / "raw" / "robots"    # cached one day
+
+
 def _wait(host: str) -> None:
+    """Per-host spacing shared by every process on this machine (parallel research runs and the daily
+    job), so running several at once never multiplies the request rate to one host."""
     delay = HOST_DELAY.get(host, DEFAULT_DELAY)
-    last = _last_request.get(host)
-    if last is not None:
-        remaining = delay - (time.monotonic() - last)
+    _RATE_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = _RATE_DIR / (host.replace(":", "_") + ".t")
+    lock = stamp.with_suffix(".lock")
+    deadline = time.time() + 120
+    while True:                                   # spin lock: O_EXCL create is atomic on every platform
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.close(fd)
+            break
+        except FileExistsError:
+            try:
+                if time.time() - lock.stat().st_mtime > 60:     # stale lock from a killed process
+                    lock.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.time() > deadline:
+                raise TimeoutError(f"rate-limit lock for {host} held too long")
+            time.sleep(0.05)
+    try:
+        try:
+            last = float(stamp.read_text())
+        except (FileNotFoundError, ValueError):
+            last = 0.0
+        remaining = delay - (time.time() - last)
         if remaining > 0:
             time.sleep(remaining)
+        stamp.write_text(repr(time.time()))
+    finally:
+        lock.unlink(missing_ok=True)
     _last_request[host] = time.monotonic()
 
 
@@ -49,17 +83,31 @@ def robots_allows(url: str, c: httpx.Client) -> bool:
     base = f"{p.scheme}://{p.netloc}"
     if base not in _robots:
         rp = urllib.robotparser.RobotFileParser()
-        try:
-            _wait(p.netloc)
-            r = c.get(base + "/robots.txt")
-            if r.status_code in (401, 403):
-                rp.disallow_all = True            # access to robots.txt refused: treat as disallowed
-            elif r.status_code >= 400:
-                rp = None
-            else:
-                rp.parse(r.text.splitlines())
-        except httpx.HTTPError:
+        cache = _ROBOTS_DIR / (base.replace("://", "_").replace(":", "_").replace("/", "_") + ".json")
+        hit = None
+        if cache.exists() and time.time() - cache.stat().st_mtime < 86400:
+            try:
+                hit = json.loads(cache.read_text(encoding="utf-8"))
+            except ValueError:
+                hit = None
+        if hit is None:
+            try:
+                _wait(p.netloc)
+                r = c.get(base + "/robots.txt")
+                hit = {"status": r.status_code, "text": r.text if r.status_code < 400 else ""}
+            except httpx.HTTPError:
+                hit = {"status": None, "text": ""}
+            if hit["status"] is not None:          # network errors are not cached
+                _ROBOTS_DIR.mkdir(parents=True, exist_ok=True)
+                tmp = cache.with_suffix(".tmp")
+                tmp.write_text(json.dumps(hit), encoding="utf-8")
+                tmp.replace(cache)
+        if hit["status"] in (401, 403):
+            rp.disallow_all = True                 # access to robots.txt refused: treat as disallowed
+        elif hit["status"] is None or hit["status"] >= 400:
             rp = None
+        else:
+            rp.parse(hit["text"].splitlines())
         _robots[base] = rp
     rp = _robots[base]
     if rp is None:
@@ -72,11 +120,19 @@ def robots_allows(url: str, c: httpx.Client) -> bool:
     return all(rp.can_fetch(a, url) for a in agents)
 
 
-def get(url: str, c: httpx.Client, **kw) -> httpx.Response:
-    if not robots_allows(url, c):
-        raise PermissionError(f"robots.txt disallows {url}")
-    _wait(urlparse(url).netloc)
-    return c.get(url, **kw)
+def get(url: str, c: httpx.Client, max_hops: int = 5, **kw) -> httpx.Response:
+    """GET with robots.txt checked on the first URL and on every redirect hop (a redirect to a host
+    whose robots.txt disallows us is never followed). The final URL is response.url."""
+    for _ in range(max_hops + 1):
+        if not robots_allows(url, c):
+            raise PermissionError(f"robots.txt disallows {url}")
+        _wait(urlparse(url).netloc)
+        r = c.get(url, follow_redirects=False, **kw)
+        if r.is_redirect and r.headers.get("location"):
+            url = str(r.url.join(r.headers["location"]))
+            continue
+        return r
+    raise httpx.TooManyRedirects(f"more than {max_hops} redirects from {url}")
 
 
 def download(url: str, dest: Path, c: httpx.Client) -> Path:

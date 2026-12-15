@@ -1,0 +1,12 @@
+{
+ "domain": "salemtwp.org",
+ "publisher": "Salem Township, Luzerne County, PA",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://www.salemtwp.org/terms-of-use",
+ "evidence": "No terms page found at common paths (terms-of-use, terms, privacy-policy, disclaimer, legal, terms-and-conditions all 404); homepage footer not readable without a terms finding.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

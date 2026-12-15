@@ -1,0 +1,12 @@
+{
+ "domain": "communityimpact.com",
+ "publisher": "Community Impact",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://communityimpact.com/terms-of-service/",
+ "evidence": "Terms of Service bar use that 'Scrapes, harvests, or collects data without our written consent'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

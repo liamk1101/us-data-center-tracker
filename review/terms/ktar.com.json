@@ -1,0 +1,12 @@
+{
+ "domain": "ktar.com",
+ "publisher": "KTAR News (Bonneville International)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://ktar.com/terms-of-use/",
+ "evidence": "Terms page returned HTTP 403 to automated requests (not bypassed); terms not read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

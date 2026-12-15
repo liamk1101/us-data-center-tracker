@@ -1,0 +1,12 @@
+{
+ "domain": "chooseclintoncountyoh.org",
+ "publisher": "Choose Clinton County (Clinton County, Ohio economic development)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://www.chooseclintoncountyoh.org/robots.txt",
+ "evidence": "No terms, privacy or disclaimer page found at common paths (404). robots.txt allows general agents with Crawl-delay 30.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -41,6 +41,15 @@ def source_for(manifest: dict) -> Source:
     )
 
 
+def loaded_states() -> set[str]:
+    """USPS codes of the state extracts present (the ones load() reads)."""
+    mpath = DIR / "_manifest.json"
+    if not mpath.exists():
+        return set()
+    manifest = json.loads(mpath.read_text())
+    return {_usps(slug) for slug, meta in manifest.items() if "error" not in meta and (DIR / f"{slug}.jsonl").exists()}
+
+
 def load() -> tuple[list[Feature], list[Source]]:
     mpath = DIR / "_manifest.json"
     if not mpath.exists():

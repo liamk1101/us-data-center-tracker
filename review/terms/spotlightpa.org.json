@@ -1,0 +1,12 @@
+{
+ "domain": "spotlightpa.org",
+ "publisher": "Spotlight PA",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.spotlightpa.org/terms-of-use",
+ "evidence": "No terms of use or privacy page found (terms-of-use, terms, terms-of-service, privacy-policy, privacy paths all HTTP 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

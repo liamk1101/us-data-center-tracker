@@ -1,0 +1,12 @@
+{
+ "domain": "destinyhosted.com",
+ "publisher": "Destiny Agenda hosting (agendas and minutes for Glendale, Chandler, Pinal County, Cochise County AZ and others)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://www.destinyhosted.com/robots.txt",
+ "evidence": "robots.txt disallows our User-Agent/Anthropic crawlers (fetch refused even the robots.txt path); no terms page read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

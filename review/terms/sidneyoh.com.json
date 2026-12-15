@@ -1,0 +1,12 @@
+{
+ "domain": "sidneyoh.com",
+ "publisher": "City of Sidney, Ohio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://sidneyoh.com/Disclaimer",
+ "evidence": "No clause on automated access found. Disclaimer and Privacy pages say only 'Please contact us'; copyright notice reserves rights. robots.txt (CivicPlus) allows DocumentCenter and pages, Crawl-delay 10.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

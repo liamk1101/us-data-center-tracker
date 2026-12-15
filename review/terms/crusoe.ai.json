@@ -1,0 +1,12 @@
+{
+ "domain": "crusoe.ai",
+ "publisher": "Crusoe",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://legal.crusoe.ai/",
+ "evidence": "Terms could not be read: www.crusoe.ai/legal redirects to legal.crusoe.ai, whose terms paths return HTTP 403 to automated requests (not bypassed); /terms and /terms-of-use on crusoe.ai return 404.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

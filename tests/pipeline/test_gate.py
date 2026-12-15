@@ -8,9 +8,10 @@ from tracker.verify import gate
 from tracker.verify import textmatch as tm
 
 
-def ch(field, value, excerpt, url="https://www.example-county.gov/agenda.pdf", pub=date(2026, 3, 4), target="new:x"):
+def ch(field, value, excerpt, url="https://www.example-county.gov/agenda.pdf", pub=date(2026, 3, 4), target="new:x",
+       expected=False):
     return gate.Change(id=f"c-{field}-{value}-{url}", target=target, field=field, value=value, url=url,
-                       publisher="Example County", title="Agenda", pub_date=pub, excerpt=excerpt)
+                       publisher="Example County", title="Agenda", pub_date=pub, excerpt=excerpt, expected=expected)
 
 
 class FakeResp:
@@ -57,7 +58,8 @@ def test_numbers_and_dates_must_be_in_excerpt():
 def test_gate_rejects_fabricated_excerpt(fake_page):
     url = "https://www.example-county.gov/minutes.html"
     fake_page[url] = "<html><body>The Board of Supervisors denied the rezoning request 5-0.</body></html>"
-    vd = gate.verify([ch("status", "stopped", "The Board approved the data center rezoning 5-0.", url=url)], client=object())[0]
+    # Plausible wording, but not what the page says.
+    vd = gate.verify([ch("status", "stopped", "The Board of Supervisors denied the data center rezoning 4-1.", url=url)], client=object())[0]
     assert not vd.ok and "not found on the source page" in vd.reason
 
 
@@ -123,3 +125,78 @@ def test_robots_disallowed_goes_to_human_queue(monkeypatch):
     monkeypatch.setattr(gate.net, "get", deny)
     vd = gate.verify([ch("name", "Project A", "Project A is a data center", url="https://www.example-county.gov/x")], client=object())[0]
     assert not vd.ok and vd.pending_human and "robots.txt" in vd.reason
+
+
+def test_month_and_year_dates_and_expected_flag():
+    today = date(2026, 12, 14)
+    ok = lambda c: gate.check_value(c, today)[0]
+    # Year-only and month-only dates need only what they state.
+    assert ok(ch("construction_end_date", "2028", "Completion is expected in 2028.", expected=True))
+    assert ok(ch("construction_start_date", "2027-03", "Construction is slated to begin in March 2027.", expected=True))
+    assert not ok(ch("construction_end_date", "2029", "Completion is expected in 2028.", expected=True))
+    # A future date must be marked expected, and an expected date needs forward-looking wording.
+    assert not ok(ch("construction_end_date", "2028", "Completion is expected in 2028."))
+    assert not ok(ch("construction_end_date", "2028", "The campus opened in 2028.", expected=True))
+    assert not ok(ch("decision_date", "2026-11-09", "Denied on Nov. 9, 2026.", expected=True))   # not expectable
+    assert gate.parse_date_value("2028") == (date(2028, 1, 1), "year")
+    assert gate.parse_date_value("2028-03") == (date(2028, 3, 1), "month")
+
+
+def test_enum_values_need_supporting_wording():
+    ok = lambda c: gate.check_value(c)[0]
+    assert ok(ch("status", "under_construction", "Crews broke ground on the first building in June."))
+    assert not ok(ch("status", "under_construction", "The council will hear the rezoning request in June."))
+    assert ok(ch("status", "planned", "The developer proposed a 300-acre campus."))
+    assert not ok(ch("status", "building", "The developer proposed a 300-acre campus."))
+    assert ok(ch("zoning_path", "rezoning", "The applicant seeks to rezone 300 acres to industrial."))
+    assert not ok(ch("zoning_path", "unknown", "The applicant seeks to rezone 300 acres."))
+    assert ok(ch("state", "TX", "a data center campus near Abilene, Texas"))
+    assert not ok(ch("state", "TX", "a data center campus near Abilene"))
+    assert not ok(ch("lat", 32.4, "32.4 degrees"))           # coordinates are never proposed
+
+
+def test_earlier_accepted_fact_corroborates(fake_page):
+    url = "https://www.example-county.gov/m.html"
+    fake_page[url] = "WVIA: council denied the project"
+    new = ch("status", "stopped", "council denied the project", url="https://www.wvia.org/news/x")
+    prior = gate.Verdict(change=ch("status", "stopped", "board denied it", url=url), ok=True, tier=1,
+                         domain="example-county.gov")
+    vd = gate.apply_corroboration([gate.Verdict(change=new, ok=True, tier=3, domain="wvia.org")], [prior])[0]
+    assert vd.ok
+    vd = gate.apply_corroboration([gate.Verdict(change=new, ok=True, tier=3, domain="wvia.org")], [])[0]
+    assert not vd.ok and vd.pending_human
+
+
+def test_fetch_rules_follow_the_allowlist(tmp_path, monkeypatch):
+    from tracker import lookup
+    monkeypatch.setattr(lookup, "TERMS_DIR", tmp_path)
+    assert not lookup._rules("https://programs.com/x", False)[0]                       # excluded
+    assert not lookup._rules("https://en.wikipedia.org/wiki/X", False)[0]              # banned
+    assert not lookup._rules("https://www.utilitydive.com/news/x", False)[0]           # barred
+    assert not lookup._rules("https://news.example-paper.com/story", False)[0]         # unlisted
+    assert lookup._rules("https://news.example-paper.com/terms-of-use", True)[0]       # its terms page only
+    assert not lookup._rules("https://news.example-paper.com/story", True)[0]
+    assert lookup._rules("https://www.loudoun.gov/agenda", False)[0]                   # Tier 1 suffix
+    (tmp_path / "example-paper.com.json").write_text('{"automated_access": "allowed", "tier": 3}')
+    assert lookup._rules("https://news.example-paper.com/story", False)[0]             # terms checked
+    (tmp_path / "example-paper.com.json").write_text('{"automated_access": "barred", "tier": 3}')
+    assert not lookup._rules("https://news.example-paper.com/story", False)[0]
+
+
+def test_list_values_are_checked_item_by_item():
+    ok = lambda c: gate.check_value(c)[0]
+    assert ok(ch("aliases", ["Project Flyer"], "the data center known as Project Flyer"))
+    assert not ok(ch("aliases", ["Project Flyer", "Project Galaxy"], "the data center known as Project Flyer"))
+    assert not ok(ch("developer", ["Panattoni"], "Panattoni is the developer"))
+
+
+def test_number_forms_seen_in_county_documents():
+    from tracker.verify import textmatch as tm
+    assert tm.number_in(680000, "about 0.68 million square feet")
+    assert tm.number_in(12.1, "zoned 12.10 acres")
+    assert tm.number_in(680000, "a total of 680,000, plus parking")
+    assert not tm.number_in(680, "a total of 680,000 sq ft")
+    assert tm.number_in(3e9, "a three billion dollar campus")
+    from datetime import date
+    assert tm.date_in(date(2025, 6, 9), "approved June 09, 2025")[0]
+    assert tm.date_in(date(2026, 10, 27), "this 27th day of October, 2026")[0]

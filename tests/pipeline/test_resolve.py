@@ -92,3 +92,26 @@ def test_newer_source_status_shown_and_conflict_kept():
     (c,) = [c for c in p.conflicts if c.field == "status"]
     assert [v.value for v in c.values] == ["under_construction", "operating"]
     assert c.displayed_source_id == "src-osm" and "most recent" in c.note
+
+
+def test_town_lookup_uses_county_and_refuses_ambiguity():
+    from tracker.geocode import place_point
+    hit = place_point("Orange Township", "OH", "Delaware County")
+    assert hit and 40.0 < hit[0] < 40.4                          # not Orange village near Cleveland
+    assert place_point("Orange Township", "OH") is None          # several Orange townships in Ohio
+    assert place_point("Union", "OH")[2] == "Union city"         # the one incorporated Union
+
+
+def test_possible_duplicates_lists_research_records_near_same_company():
+    from tracker.models import Project
+    from tracker.qa import company_key, possible_duplicates
+    assert company_key("Amazon Data Services, Inc.") == company_key("Amazon Web Services") == "amazon"
+    mk = lambda i, lat, lon, dev, keys, approx=False: Project(id=i, status="planned", state="OH", lat=lat, lon=lon, location_precision="street",
+                                                              developer=dev, dataset_keys=keys, location_approximate=approx)
+    ps = [mk("dc-new", 40.0, -83.0, "Amazon Data Services, Inc.", ["new:x"]),
+          mk("dc-old", 40.01, -83.0, "Amazon Web Services", ["pnnl:1"]),            # 1.1 km, same company
+          mk("dc-town", 40.0, -83.0, "Cologix", ["new:y"], approx=True),            # same point, other company
+          mk("dc-town2", 40.0, -83.0, "Google", ["osm:z"], approx=True)]
+    pairs = {(a, b) for a, _, b, *_ in possible_duplicates(ps)}
+    assert ("dc-new", "dc-old") in pairs
+    assert ("dc-town", "dc-town2") not in pairs

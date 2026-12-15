@@ -25,6 +25,8 @@ A record is a project or campus: one site with one operator. Building-level mapp
 - **Street**: an OpenStreetMap node, or a street address matched by the US Census Geocoder.
 - **Municipality**: the Census Gazetteer internal point of the named town, city or township. **County**: a point inside the named county. Both are approximate and drawn as hollow dots.
 
+Town names repeat within a state (Ohio alone has several Orange and Union townships). The lookup uses the type the source gives ("Orange Township" matches townships only) and the county the source names. A bare name matches the one incorporated city or village of that name if there is exactly one. If more than one place is still possible, the record is placed at the county instead, or held back if no county is given. We never pick one at random.
+
 Records whose location can't be determined at least to a municipality are held back from the map and listed in `data/master/held_back.json`. State and county are always taken from the Census 2025 cartographic boundary files at the record's point. The map covers the 50 states and DC; records in territories (for example, two Atlas facilities in Puerto Rico) are held back with that reason.
 
 ## Grouping into campuses
@@ -58,14 +60,23 @@ Every change the research run proposes passes through deterministic code (`track
 1. The source's domain must be on `config/sources_allowlist.yaml`. Excluded, banned, lead-only and unlisted domains are rejected. The tier comes from the allowlist, not from the proposal.
 2. For publishers that allow automated access, the gate fetches the page (or PDF) and confirms the quoted excerpt appears on it.
 3. Every number and date in the proposed value must appear in the excerpt. Excerpts must be under 30 words.
-4. A "stopped" status, a new cost figure, or a state-policy change needs a Tier 1 source or two independent Tier 2 or 3 sources.
-5. Publishers whose terms bar automated access, or whose terms haven't been checked, are never fetched. Their facts wait in `review/pending_human.json` until a person confirms them (`python -m tracker review`), unless a fetchable source in the same batch supports the same value.
+   - Status, stage, zoning path and site control must be supported by matching wording in the excerpt (for example "broke ground" for under construction, "denied" or "withdrew" for stopped).
+   - A state must be named in the excerpt.
+   - Coordinates are never proposed; they come only from geocoding a stated address, town or county.
+4. **Dates are kept at the precision the source gives.**
+   - A source that says only "2028" or "March 2028" gives a year or a month. The site shows it that way and never adds a day.
+   - A date the source gives as planned is marked expected and needs forward-looking wording ("expected", "slated", "will").
+   - A future date that is not marked expected is rejected.
+5. A "stopped" status, a new cost figure, or a state-policy change needs a Tier 1 source or two independent Tier 2 or 3 sources. Facts accepted in earlier runs count toward this.
+6. Publishers whose terms bar automated access, or whose terms haven't been checked, are never fetched. Their facts wait in `review/pending_human.json` until a person confirms them (`python -m tracker review`), unless a fetchable source supports the same value.
+
+Research runs read pages only through `python -m tracker fetch`. It applies the same allowlist and robots.txt rules, including on every redirect, so a page the gate may not fetch is never read during research either. A publisher's terms check made during research lets the run read that publisher. Its facts count only after a person reviews the check and adds the publisher to the allowlist.
 
 Rejected changes and their reasons are kept in `review/rejected.json`. Accepted facts are stored in `data/master/research_facts.jsonl`, and every applied change is recorded in the change log.
 
 ## Conflicting sources
 
-All values are kept. The site shows the most authoritative one (research documents over datasets, lower tier number first) with a "sources differ" note listing the others.
+All values are kept. The site shows the most authoritative one (research documents over datasets, lower tier number first) with a "sources differ" note listing the others. Between research documents of the same tier, the most recently dated one is shown; a document with no date of its own ranks after dated ones.
 
 For a record's **status** the order is:
 

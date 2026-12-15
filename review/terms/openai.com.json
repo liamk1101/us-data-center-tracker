@@ -1,0 +1,12 @@
+{
+ "domain": "openai.com",
+ "publisher": "OpenAI",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "barred",
+ "terms_url": "https://openai.com/policies/terms-of-use/",
+ "evidence": "Terms of Use cover OpenAI's websites ('Services') and bar users to 'Automatically or programmatically extract data or Output'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

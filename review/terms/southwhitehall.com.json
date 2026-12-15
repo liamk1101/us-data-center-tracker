@@ -1,0 +1,12 @@
+{
+ "domain": "southwhitehall.com",
+ "publisher": "South Whitehall Township, Lehigh County, PA",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://www.southwhitehall.com/terms-of-use",
+ "evidence": "robots.txt disallows our fetcher (terms-of-use, privacy-policy, disclaimer and document pages refused); terms could not be read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

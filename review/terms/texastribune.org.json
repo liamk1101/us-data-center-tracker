@@ -1,0 +1,12 @@
+{
+ "domain": "texastribune.org",
+ "publisher": "The Texas Tribune",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.texastribune.org/about/terms-of-service/",
+ "evidence": "Terms: 'The Service is for the personal use of Users only and may not be used in connection with any commercial endeavors'; bars 'any automated use of the system'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "signalohio.org",
+ "publisher": "Signal Ohio",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://signalohio.org/terms/",
+ "evidence": "Users agree not to 'Use any robot, spider, or other automatic device, process, or means to access the Website for any purpose'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

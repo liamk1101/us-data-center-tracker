@@ -1,0 +1,12 @@
+{
+ "domain": "gpb.org",
+ "publisher": "Georgia Public Broadcasting",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.gpb.org/terms-of-use",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (fetch of terms page and robots.txt refused); terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

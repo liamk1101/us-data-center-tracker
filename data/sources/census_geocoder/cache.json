@@ -1,5 +1,7 @@
 {
+ "addr-no-number:5536, 5748, and 5654 Hickory Ridge Rd, VA": null,
  "addr-no-number:Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County": null,
+ "addr-no-number:Botetourt Center at Greenfield, VA": null,
  "addr-no-number:Cheyenne, WY 82007, USA": {
   "approximate": true,
   "county": "Laramie County",
@@ -25,6 +27,19 @@
   "state": "AL"
  },
  "addr-no-number:College Road, Delhi Township, Delhi Charter Township, MI": null,
+ "addr-no-number:County Road 133, Burlington, TX 76519, Burlington, TX": {
+  "approximate": true,
+  "county": "Milam County",
+  "county_fips": "48331",
+  "lat": 31.004604,
+  "lon": -96.991485,
+  "matched": "Burlington CDP",
+  "municipality": "Burlington",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr-no-number:County Road 381, TX 78253, TX": null,
  "addr-no-number:East Elliot Road & S Sossaman Rd, Arizona 85212": {
   "approximate": true,
   "county": "Maricopa County",
@@ -98,6 +113,18 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "TX"
  },
+ "addr:10200 Hicks Field Rd, Fort Worth, TX 76179, Fort Worth, TX": {
+  "approximate": false,
+  "county": "Tarrant County",
+  "county_fips": "48439",
+  "lat": 32.909997736505,
+  "lon": -97.400823755526,
+  "matched": "10200 HICKS FIELD RD, FORT WORTH, TX, 76179",
+  "municipality": "Fort Worth",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
  "addr:1025 Jefferson Street NW, Atlanta, GA 30318": {
   "approximate": false,
   "county": "Fulton County",
@@ -110,6 +137,7 @@
   "source_id": "src-census-geocoder",
   "state": "GA"
  },
+ "addr:10357 Loop Road, Haskell, TX 79521, TX": null,
  "addr:10410 Bunge Ave, Council Bluffs, IA 51503": {
   "approximate": false,
   "county": "Pottawattamie County",
@@ -133,6 +161,30 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "OH"
+ },
+ "addr:10835 Hazelbrand Rd NE, Covington, GA 30014, Covington, GA": {
+  "approximate": true,
+  "county": "Newton County",
+  "county_fips": "13217",
+  "lat": 33.605439,
+  "lon": -83.846634,
+  "matched": "Covington city",
+  "municipality": "Covington",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "GA"
+ },
+ "addr:1100 Site Parkway, Hampton, GA 30228, Hampton, GA": {
+  "approximate": true,
+  "county": "Henry County",
+  "county_fips": "13151",
+  "lat": 33.377704,
+  "lon": -84.298974,
+  "matched": "Hampton city",
+  "municipality": "Hampton",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "GA"
  },
  "addr:1101 Beech Rd SW, New Albany, OH 43054": {
   "approximate": true,
@@ -158,6 +210,18 @@
   "source_id": "src-census-geocoder",
   "state": "NE"
  },
+ "addr:11145 Alcovy Road, Covington, GA 30054, Covington, GA": {
+  "approximate": true,
+  "county": "Newton County",
+  "county_fips": "13217",
+  "lat": 33.605439,
+  "lon": -83.846634,
+  "matched": "Covington city",
+  "municipality": "Covington",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "GA"
+ },
  "addr:1125 Electron Ave, Berwick, PA 18603": {
   "approximate": true,
   "county": "Columbia County",
@@ -170,6 +234,7 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "PA"
  },
+ "addr:11255 Hwy 142, Maxwell, TX 78656, Maxwell, TX": null,
  "addr:12356 Middleton Pike, Bowling Green, OH 43402": {
   "approximate": false,
   "county": "Wood County",
@@ -182,6 +247,7 @@
   "source_id": "src-census-geocoder",
   "state": "OH"
  },
+ "addr:1250 Battery Brooke Parkway, VA": null,
  "addr:1275 N Community Cir, Eagle Mountain, UT 84005": {
   "approximate": true,
   "county": "Utah County",
@@ -193,6 +259,30 @@
   "precision": "municipality",
   "source_id": "src-census-gazetteer-2025-places",
   "state": "UT"
+ },
+ "addr:128 Highway 20, Hampton, GA 30228, Hampton, GA": {
+  "approximate": true,
+  "county": "Henry County",
+  "county_fips": "13151",
+  "lat": 33.377704,
+  "lon": -84.298974,
+  "matched": "Hampton city",
+  "municipality": "Hampton",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "GA"
+ },
+ "addr:1300 Louis Henna Blvd., Round Rock, TX 78664, Round Rock, TX": {
+  "approximate": false,
+  "county": "Williamson County",
+  "county_fips": "48491",
+  "lat": 30.485758539754,
+  "lon": -97.650965215632,
+  "matched": "1300 LOUIS HENNA BLVD, ROUND ROCK, TX, 78664",
+  "municipality": "Round Rock",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
  },
  "addr:13001 Rollins Ford Road, Bristow, VA 20136": {
   "approximate": false,
@@ -207,6 +297,31 @@
   "state": "VA"
  },
  "addr:13360 Miller Rd NW": null,
+ "addr:1356 FM 488, Fairfield, TX 75840, Fairfield, TX": {
+  "approximate": false,
+  "county": "Freestone County",
+  "county_fips": "48161",
+  "lat": 31.885881171074,
+  "lon": -96.120426606059,
+  "matched": "1356 FM 488, FAIRFIELD, TX, 75840",
+  "municipality": "Fairfield",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:1362 Red Creek Rd, Haskell, TX 79521, TX": null,
+ "addr:1395 Bob White Road, Lockhart, TX 78644, Lockhart, TX": {
+  "approximate": true,
+  "county": "Caldwell County",
+  "county_fips": "48055",
+  "lat": 29.877809,
+  "lon": -97.682622,
+  "matched": "Lockhart city",
+  "municipality": "Lockhart",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
  "addr:1401 Meadowville Technology Parkway, Chester, VA": {
   "approximate": false,
   "county": "Chesterfield County",
@@ -226,6 +341,18 @@
   "lat": 33.876229285703,
   "lon": -101.851846241653,
   "matched": "1414 FM 54, ABERNATHY, TX, 79311",
+  "municipality": "Abernathy",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:1421 FM 54, Abernathy, TX 79311, TX": {
+  "approximate": false,
+  "county": "Hale County",
+  "county_fips": "48189",
+  "lat": 33.876078812574,
+  "lon": -101.841454596553,
+  "matched": "1421 FM 54, ABERNATHY, TX, 79311",
   "municipality": "Abernathy",
   "precision": "street",
   "source_id": "src-census-geocoder",
@@ -251,6 +378,18 @@
   "lon": -84.525446609061,
   "matched": "1435 STATE RTE 54, FAYETTEVILLE, GA, 30214",
   "municipality": "Fayetteville",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
+ },
+ "addr:1441 Rumble Road, Forsyth, GA 31029, Forsyth, GA": {
+  "approximate": false,
+  "county": "Monroe County",
+  "county_fips": "13207",
+  "lat": 32.993107244746,
+  "lon": -83.838707988658,
+  "matched": "1441 RUMBLE RD, FORSYTH, GA, 31029",
+  "municipality": "Forsyth",
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "GA"
@@ -316,6 +455,19 @@
   "source_id": "src-census-geocoder",
   "state": "NC"
  },
+ "addr:1551 Digital Drive, VA": null,
+ "addr:15555 Cutten Rd, Houston, TX 77070, Houston, TX": {
+  "approximate": false,
+  "county": "Harris County",
+  "county_fips": "48201",
+  "lat": 29.997194889667,
+  "lon": -95.562176955793,
+  "matched": "15555 CUTTEN RD, HOUSTON, TX, 77070",
+  "municipality": "Houston",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
  "addr:1626 County Line Road Ridgeland, Mississippi": {
   "approximate": false,
   "county": "Madison County",
@@ -327,6 +479,30 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "MS"
+ },
+ "addr:1726 Farmer Road, Conyers, GA 30012, Conyers, GA": {
+  "approximate": false,
+  "county": "Rockdale County",
+  "county_fips": "13247",
+  "lat": 33.688595274562,
+  "lon": -84.046011886051,
+  "matched": "1726 FARMER RD NW, CONYERS, GA, 30012",
+  "municipality": "Conyers",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
+ },
+ "addr:17420 Omicron Dr, San Antonio, TX 78245, San Antonio, TX": {
+  "approximate": true,
+  "county": "Bexar County",
+  "county_fips": "48029",
+  "lat": 29.462809,
+  "lon": -98.524635,
+  "matched": "San Antonio city",
+  "municipality": "San Antonio",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
  },
  "addr:175 Private Road 1604, Abilene, TX 79601, Shackelford County": {
   "approximate": true,
@@ -340,6 +516,7 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "TX"
  },
+ "addr:1750 Powerplant Rd., Center Township, PA": null,
  "addr:1772-2396 145th St, Rosemount, MN 55068, USA": {
   "approximate": false,
   "county": "Dakota County",
@@ -351,6 +528,54 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "MN"
+ },
+ "addr:1931 Old Bermuda Hundred Road, VA": {
+  "approximate": false,
+  "county": "Chesterfield County",
+  "county_fips": "51041",
+  "lat": 37.341960702158,
+  "lon": -77.394950694794,
+  "matched": "1931 OLD BERMUDA HUNDRED RD, CHESTER, VA, 23836",
+  "municipality": "Chester",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "VA"
+ },
+ "addr:200 Clark Street, Sharon, PA": {
+  "approximate": false,
+  "county": "Mercer County",
+  "county_fips": "42085",
+  "lat": 41.244190005079,
+  "lon": -80.505327853477,
+  "matched": "200 CLARK ST, SHARON, PA, 16146",
+  "municipality": "Sharon",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "PA"
+ },
+ "addr:2075 Jason Industrial Parkway, Winston, GA 30187, Winston, GA": {
+  "approximate": false,
+  "county": "Douglas County",
+  "county_fips": "13097",
+  "lat": 33.740770428704,
+  "lon": -84.816127128251,
+  "matched": "2075 JASON INDUSTRIAL PKWY, WINSTON, GA, 30187",
+  "municipality": "Winston",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
+ },
+ "addr:2100 Bermuda Hundred Road, VA": {
+  "approximate": false,
+  "county": "Chesterfield County",
+  "county_fips": "51041",
+  "lat": 37.341878667653,
+  "lon": -77.398074429607,
+  "matched": "2100 OLD BERMUDA HUNDRED RD, CHESTER, VA, 23836",
+  "municipality": "Chester",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "VA"
  },
  "addr:216 Greenfield Rd, Lancaster, PA": {
   "approximate": false,
@@ -364,6 +589,18 @@
   "source_id": "src-census-geocoder",
   "state": "PA"
  },
+ "addr:2200 State HWY 211, San Antonio, TX 78245, San Antonio, TX": {
+  "approximate": false,
+  "county": "Bexar County",
+  "county_fips": "48029",
+  "lat": 29.408167119953,
+  "lon": -98.779599662751,
+  "matched": "2200 STATE HWY 211, SAN ANTONIO, TX, 78245",
+  "municipality": "San Antonio",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
  "addr:2205 Industrial South Rd, Dalton, GA, 30721": {
   "approximate": false,
   "county": "Whitfield County",
@@ -375,6 +612,18 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "GA"
+ },
+ "addr:2230 Eberhardt Rd, Temple, TX 76504, Temple, TX": {
+  "approximate": true,
+  "county": "Bell County",
+  "county_fips": "48027",
+  "lat": 31.104936,
+  "lon": -97.388512,
+  "matched": "Temple city",
+  "municipality": "Temple",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
  },
  "addr:2300 Hallock Young Rd, Warren, OH 44481": {
   "approximate": false,
@@ -400,6 +649,54 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "TX"
  },
+ "addr:2341 Echo Road, Lithia Springs, GA 30122, Lithia Springs, GA": {
+  "approximate": false,
+  "county": "Douglas County",
+  "county_fips": "13097",
+  "lat": 33.741460772721,
+  "lon": -84.600317681086,
+  "matched": "2341 ECHO RD, LITHIA SPRINGS, GA, 30122",
+  "municipality": "Lithia Springs",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
+ },
+ "addr:2388 W. Millcreek Road, Sidney, OH": {
+  "approximate": false,
+  "county": "Shelby County",
+  "county_fips": "39149",
+  "lat": 40.265871016688,
+  "lon": -84.191725110653,
+  "matched": "2388 W MILLCREEK RD, SIDNEY, OH, 45365",
+  "municipality": "Sidney",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "OH"
+ },
+ "addr:2401 Innovation Boulevard, Hutto, TX 78623, Hutto, TX": {
+  "approximate": true,
+  "county": "Williamson County",
+  "county_fips": "48491",
+  "lat": 30.540966,
+  "lon": -97.543009,
+  "matched": "Hutto city",
+  "municipality": "Hutto",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr:27751 FM 106, Harlingen, TX 78550, Harlingen, TX": {
+  "approximate": true,
+  "county": "Cameron County",
+  "county_fips": "48061",
+  "lat": 26.191204,
+  "lon": -97.697383,
+  "matched": "Harlingen city",
+  "municipality": "Harlingen",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
  "addr:2950 S. Litchfield Road": {
   "approximate": false,
   "county": "Maricopa County",
@@ -411,6 +708,18 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "AZ"
+ },
+ "addr:2995 US HWY 90 W, Castroville, TX 78009, Castroville, TX": {
+  "approximate": false,
+  "county": "Medina County",
+  "county_fips": "48325",
+  "lat": 29.355466240515,
+  "lon": -98.858673120407,
+  "matched": "2995 US HWY 90, CASTROVILLE, TX, 78009",
+  "municipality": "Castroville",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
  },
  "addr:3231 Riverport Rd, Memphis, TN 38109": {
   "approximate": true,
@@ -484,6 +793,30 @@
   "source_id": "src-census-geocoder",
   "state": "TX"
  },
+ "addr:3580 FM 471 N, Castroville, TX 78009, Castroville, TX": {
+  "approximate": true,
+  "county": "Medina County",
+  "county_fips": "48325",
+  "lat": 29.362271,
+  "lon": -98.854753,
+  "matched": "Castroville city",
+  "municipality": "Castroville",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr:3721 Stonecroft Boulevard, Chantilly, VA": {
+  "approximate": false,
+  "county": "Fairfax County",
+  "county_fips": "51059",
+  "lat": 38.913562853305,
+  "lon": -77.457135624955,
+  "matched": "3721 STONECROFT BLVD, CHANTILLY, VA, 20151",
+  "municipality": "Chantilly",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "VA"
+ },
  "addr:3963 S Lincoln Ave, Vineland, New Jersey": {
   "approximate": false,
   "county": "Cumberland County",
@@ -495,6 +828,30 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "NJ"
+ },
+ "addr:411 Pegasus Parkway, LaGrange, GA 30240, LaGrange, GA": {
+  "approximate": true,
+  "county": "Troup County",
+  "county_fips": "13285",
+  "lat": 33.02698,
+  "lon": -85.038261,
+  "matched": "LaGrange city",
+  "municipality": "LaGrange",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "GA"
+ },
+ "addr:4201 Moseley Road, VA": {
+  "approximate": false,
+  "county": "Chesterfield County",
+  "county_fips": "51041",
+  "lat": 37.445448466092,
+  "lon": -77.777803884936,
+  "matched": "4201 MOSELEY RD, MOSELEY, VA, 23120",
+  "municipality": "Moseley",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "VA"
  },
  "addr:4250 Messenger Lp, Los Lunas, NM 87031": {
   "approximate": true,
@@ -520,7 +877,43 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "VA"
  },
+ "addr:4350 E Tanners Church Road, Ellenwood, GA 30294, Ellenwood, GA": {
+  "approximate": false,
+  "county": "Clayton County",
+  "county_fips": "13063",
+  "lat": 33.637481554962,
+  "lon": -84.309443898697,
+  "matched": "4350 TANNERS CHURCH RD, ELLENWOOD, GA, 30294",
+  "municipality": "Ellenwood",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
+ },
  "addr:4581 Webb St, Pryor, OK 74361": null,
+ "addr:4628 Four Corners Rd, Quanah, TX 79252, Quanah, TX": {
+  "approximate": true,
+  "county": "Hardeman County",
+  "county_fips": "48197",
+  "lat": 34.295366,
+  "lon": -99.742889,
+  "matched": "Quanah city",
+  "municipality": "Quanah",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr:4650 FM 1694, Robstown, TX 78380, Robstown, TX": {
+  "approximate": true,
+  "county": "Nueces County",
+  "county_fips": "48355",
+  "lat": 27.793971,
+  "lon": -97.669163,
+  "matched": "Robstown city",
+  "municipality": "Robstown",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
  "addr:4755 NE Huffman St, Hillsboro, OR 97124": {
   "approximate": false,
   "county": "Washington County",
@@ -532,6 +925,18 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "OR"
+ },
+ "addr:4780 Stonewall Tell Road, Union City, GA 30349, Union City, GA": {
+  "approximate": false,
+  "county": "Fulton County",
+  "county_fips": "13121",
+  "lat": 33.624749240577,
+  "lon": -84.562316664746,
+  "matched": "4780 STONEWALL TELL RD, ATLANTA, GA, 30349",
+  "municipality": "Atlanta",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
  },
  "addr:4800 90th St, Mount Pleasant, WI 53403": {
   "approximate": false,
@@ -545,6 +950,7 @@
   "source_id": "src-census-geocoder",
   "state": "WI"
  },
+ "addr:4801 Betka Rd, Hockley, TX 77447, Hockley, TX": null,
  "addr:500 8th St, Jeffersonville, IN 47130, USA": {
   "approximate": false,
   "county": "Clark County",
@@ -568,6 +974,30 @@
   "precision": "municipality",
   "source_id": "src-census-gazetteer-2025-places",
   "state": "OH"
+ },
+ "addr:5207 Rogers Road, San Antonio, TX 78251, San Antonio, TX": {
+  "approximate": false,
+  "county": "Bexar County",
+  "county_fips": "48029",
+  "lat": 29.483018531245,
+  "lon": -98.700438890366,
+  "matched": "5207 ROGERS RD, SAN ANTONIO, TX, 78251",
+  "municipality": "San Antonio",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:525 B CO RD 23, Childress, TX 79201, Childress, TX": {
+  "approximate": true,
+  "county": "Childress County",
+  "county_fips": "48075",
+  "lat": 34.435452,
+  "lon": -100.282382,
+  "matched": "Childress city",
+  "municipality": "Childress",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
  },
  "addr:5400 Prosperity Dr NW, Toney, AL": null,
  "addr:5420 Tulane Rd, Memphis, TN 38109": {
@@ -618,6 +1048,18 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "TX"
  },
+ "addr:5630 Morris Rd., VA": {
+  "approximate": false,
+  "county": "Spotsylvania County",
+  "county_fips": "51177",
+  "lat": 38.134141681332,
+  "lon": -77.527423737346,
+  "matched": "5630 MORRIS RD, SPOTSYLVANIA, VA, 22551",
+  "municipality": "Spotsylvania",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "VA"
+ },
  "addr:5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404": {
   "approximate": false,
   "county": "Linn County",
@@ -642,6 +1084,19 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "IA"
  },
+ "addr:600 Ben Fairless Drive, Falls Township, PA": null,
+ "addr:6000 TX-18, Fort Stockton, TX 79735, Fort Stockton, TX": {
+  "approximate": true,
+  "county": "Pecos County",
+  "county_fips": "48371",
+  "lat": 30.892574,
+  "lon": -102.88421,
+  "matched": "Fort Stockton city",
+  "municipality": "Fort Stockton",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
  "addr:6000 Technology Blvd, Sandston, VA 23150": {
   "approximate": true,
   "county": "Henrico County",
@@ -653,6 +1108,18 @@
   "precision": "municipality",
   "source_id": "src-census-gazetteer-2025-places",
   "state": "VA"
+ },
+ "addr:601 Benjamin Drive, Springfield, OH": {
+  "approximate": false,
+  "county": "Clark County",
+  "county_fips": "39023",
+  "lat": 39.912527174731,
+  "lon": -83.720845593099,
+  "matched": "601 BENJAMIN DR, SPRINGFIELD, OH, 45502",
+  "municipality": "Springfield",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "OH"
  },
  "addr:601 Kuna Mora Rd,  Kuna ID 83634": {
   "approximate": false,
@@ -690,6 +1157,18 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "VA"
  },
+ "addr:617 FM 2404, Abilene, TX 79601, Abilene, TX": {
+  "approximate": false,
+  "county": "Taylor County",
+  "county_fips": "48441",
+  "lat": 32.509551347054,
+  "lon": -99.774791931901,
+  "matched": "617 FM 2404, ABILENE, TX, 79601",
+  "municipality": "Abilene",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
  "addr:6200 76th Ave SW, Fairfax, IA 52228": {
   "approximate": false,
   "county": "Linn County",
@@ -701,6 +1180,18 @@
   "precision": "street",
   "source_id": "src-census-geocoder",
   "state": "IA"
+ },
+ "addr:6402 FM 535, Cedar Creek, TX 78602, Cedar Creek, TX": {
+  "approximate": false,
+  "county": "Bastrop County",
+  "county_fips": "48021",
+  "lat": 30.138703060682,
+  "lon": -97.56157913726,
+  "matched": "6402 FM 535, CEDAR CREEK, TX, 78612",
+  "municipality": "Cedar Creek",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
  },
  "addr:652 E Hyperscale Way, Eagle Mountain, UT 84013": {
   "approximate": true,
@@ -714,6 +1205,91 @@
   "source_id": "src-census-gazetteer-2025-places",
   "state": "UT"
  },
+ "addr:6543 FM 535, Cedar Creek, TX 78612, Cedar Creek, TX": {
+  "approximate": false,
+  "county": "Bastrop County",
+  "county_fips": "48021",
+  "lat": 30.047563922429,
+  "lon": -97.507013536285,
+  "matched": "535 S CEDAR CREEK DR, CEDAR CREEK, TX, 78612",
+  "municipality": "Cedar Creek",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:6682 FM 535, Cedar Creek, TX 78602, Cedar Creek, TX": {
+  "approximate": true,
+  "county": "Bastrop County",
+  "county_fips": "48021",
+  "lat": 30.082341,
+  "lon": -97.51112,
+  "matched": "Cedar Creek CDP",
+  "municipality": "Cedar Creek",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr:6752 FM 535, Cedar Creek, TX 78612, Cedar Creek, TX": {
+  "approximate": false,
+  "county": "Bastrop County",
+  "county_fips": "48021",
+  "lat": 30.139440297927,
+  "lon": -97.56505266156,
+  "matched": "6752 FM 535, CEDAR CREEK, TX, 78612",
+  "municipality": "Cedar Creek",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:6980 FM 709, Corsicana, TX 75110, Corsicana, TX": {
+  "approximate": false,
+  "county": "Navarro County",
+  "county_fips": "48349",
+  "lat": 31.964533699712,
+  "lon": -96.511190314107,
+  "matched": "6980 FM 709 S, CORSICANA, TX, 75110",
+  "municipality": "Corsicana",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:700 Innovation Parkway, Appling, GA 30802, Appling, GA": {
+  "approximate": true,
+  "county": "Columbia County",
+  "county_fips": "13073",
+  "lat": 33.570969,
+  "lon": -82.310141,
+  "matched": "Appling CDP",
+  "municipality": "Appling",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "GA"
+ },
+ "addr:7001 Stan Roberts Sr, El Paso, TX 79934, El Paso, TX": {
+  "approximate": true,
+  "county": "El Paso County",
+  "county_fips": "48141",
+  "lat": 31.84778,
+  "lon": -106.431106,
+  "matched": "El Paso city",
+  "municipality": "El Paso",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr:745 Brantley Blvd, Douglas, GA 31535, Douglas, GA": {
+  "approximate": false,
+  "county": "Coffee County",
+  "county_fips": "13069",
+  "lat": 31.482484857409,
+  "lon": -82.839924491028,
+  "matched": "745 BRANTLEY BLVD, DOUGLAS, GA, 31535",
+  "municipality": "Douglas",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "GA"
+ },
+ "addr:750 Watkins Centre Parkway, VA": null,
  "addr:7601 State Hwy 105, Trenton, SC 29847, USA": {
   "approximate": true,
   "county": "Edgefield County",
@@ -746,6 +1322,31 @@
   "lon": -97.141346,
   "matched": "Denton city",
   "municipality": "Denton",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "TX"
+ },
+ "addr:881 Miller Road, Midlothian, TX 76065, Midlothian, TX": {
+  "approximate": false,
+  "county": "Ellis County",
+  "county_fips": "48139",
+  "lat": 32.479268460198,
+  "lon": -97.056565767243,
+  "matched": "881 MILLER RD, MIDLOTHIAN, TX, 76065",
+  "municipality": "Midlothian",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:8810 Co. Rd. 21, Miami, TX 79059, TX": null,
+ "addr:951 CO ROAD 204, Colorado City, TX 79512, Colorado City, TX": {
+  "approximate": true,
+  "county": "Mitchell County",
+  "county_fips": "48335",
+  "lat": 32.399486,
+  "lon": -100.858304,
+  "matched": "Colorado City city",
+  "municipality": "Colorado City",
   "precision": "municipality",
   "source_id": "src-census-gazetteer-2025-places",
   "state": "TX"
@@ -784,6 +1385,18 @@
   "municipality": "Afton",
   "precision": "street",
   "source_id": "src-census-geocoder",
+  "state": "TX"
+ },
+ "addr:9999 Chapin School Road, Fort Worth, TX 76126, Fort Worth, TX": {
+  "approximate": true,
+  "county": "Tarrant County",
+  "county_fips": "48439",
+  "lat": 32.781954,
+  "lon": -97.348573,
+  "matched": "Fort Worth city",
+  "municipality": "Fort Worth",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
   "state": "TX"
  },
  "addr:Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County": null,

@@ -1,0 +1,12 @@
+{
+ "domain": "georgiapower.com",
+ "publisher": "Georgia Power",
+ "tier": 1,
+ "kind": "utility",
+ "automated_access": "unknown",
+ "terms_url": "https://www.georgiapower.com/",
+ "evidence": "No site terms of use found: /terms-of-use.html, /legal.html, /legal/terms-of-use.html, /privacy.html and /terms-of-service.html return 404; robots.txt blocks only specific paths.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

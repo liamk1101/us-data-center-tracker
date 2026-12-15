@@ -1,0 +1,12 @@
+{
+ "domain": "kjzz.org",
+ "publisher": "KJZZ (Rio Salado College / Maricopa Community Colleges public radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.kjzz.org/privacy-policy",
+ "evidence": "No terms of use found (terms-of-use and terms-of-service paths 404); privacy policy has no automated-access clause.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

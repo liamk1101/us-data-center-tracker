@@ -1,0 +1,12 @@
+{
+ "domain": "effinghamcounty.org",
+ "publisher": "Effingham County, Georgia",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.effinghamcounty.org/copyright",
+ "evidence": "No clause on automated access found: CivicPlus Copyright Notices page has only a copyright line; no Terms, Disclaimer or Privacy page (404/500). robots.txt blocks only specific endpoints.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

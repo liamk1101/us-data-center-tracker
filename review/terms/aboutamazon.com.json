@@ -1,0 +1,12 @@
+{
+ "domain": "aboutamazon.com",
+ "publisher": "Amazon (About Amazon newsroom)",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://www.aboutamazon.com/terms-of-use",
+ "evidence": "No terms page found at common paths (terms, terms-of-use, conditions-of-use, legal, privacy all 404); footer link not readable. robots.txt sets only Crawl-delay 10.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

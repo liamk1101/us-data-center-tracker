@@ -1,0 +1,12 @@
+{
+ "domain": "eenews.net",
+ "publisher": "E&E News (POLITICO)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.eenews.net/terms-of-service/",
+ "evidence": "Terms page returns HTTP 403 to automated requests (not bypassed); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

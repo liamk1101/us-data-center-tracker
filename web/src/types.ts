@@ -53,6 +53,8 @@ export interface Project {
   stage?: string | null;
   status_as_of?: string | null;
   decision_date?: string | null;
+  decision_date_precision?: 'day' | 'month' | 'year' | null;
+  cost_announced_date_precision?: 'day' | 'month' | 'year' | null;
   cost_disclosed_usd?: number | null;
   cost_basis?: string | null;
   cost_announced_date?: string | null;
@@ -106,6 +108,7 @@ export interface Source {
   publisher: string;
   title: string;
   pub_date?: string | null;
+  pub_date_precision?: 'day' | 'month' | 'year' | null;
   retrieved_at: string;
   tier: 1 | 2 | 3;
   license?: string | null;

@@ -1,0 +1,12 @@
+{
+ "domain": "datacenters.google",
+ "publisher": "Google (Data Centers site)",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "allowed",
+ "terms_url": "https://policies.google.com/terms",
+ "evidence": "Google Terms of Service bar 'using automated means to access content ... in violation of the machine-readable instructions on our web pages (for example, robots.txt'; no blanket bar. Company's own site.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

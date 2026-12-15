@@ -1,0 +1,12 @@
+{
+ "domain": "washingtontimes.com",
+ "publisher": "The Washington Times",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.washingtontimes.com/terms-of-service/",
+ "evidence": "Terms page returns HTTP 403 to automated requests (not bypassed); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

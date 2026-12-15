@@ -1,0 +1,12 @@
+{
+ "domain": "sanantonioreport.org",
+ "publisher": "San Antonio Report",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://sanantonioreport.org/terms-of-service/",
+ "evidence": "Terms of Service: 'The Application is for your personal and noncommercial use.'",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

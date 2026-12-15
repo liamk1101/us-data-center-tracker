@@ -1,0 +1,12 @@
+{
+ "domain": "greggtwp.org",
+ "publisher": "Gregg Township, Union County, PA",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://www.greggtwp.org/terms-of-use",
+ "evidence": "No terms page found at common paths (terms-of-use, privacy-policy, terms, disclaimer, legal all 404); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

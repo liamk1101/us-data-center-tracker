@@ -1,0 +1,12 @@
+{
+ "domain": "whro.org",
+ "publisher": "WHRO Public Media",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.whro.org/terms-of-use",
+ "evidence": "expressly prohibited from using automated means ... to for any purpose monitor, copy, download or otherwise access data or content; license for personal and non-commercial use.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

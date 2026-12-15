@@ -1,0 +1,12 @@
+{
+ "domain": "cipherdigital.com",
+ "publisher": "Cipher Digital (formerly Cipher Mining)",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "barred",
+ "terms_url": "https://www.cipherdigital.com/terms-of-use",
+ "evidence": "robots.txt disallows our crawler from the terms page; terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

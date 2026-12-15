@@ -1,0 +1,12 @@
+{
+ "domain": "jobsohio.com",
+ "publisher": "JobsOhio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://www.jobsohio.com/terms-conditions",
+ "evidence": "'You may access and display Material and all other content displayed on this Site for non-commercial, personal use only.'",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

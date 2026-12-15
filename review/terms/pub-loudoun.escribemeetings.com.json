@@ -1,0 +1,12 @@
+{
+ "domain": "pub-loudoun.escribemeetings.com",
+ "publisher": "Loudoun County, Virginia (eSCRIBE meeting portal)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.loudoun.gov/904/Privacy-Practices-Security-Policy",
+ "evidence": "No clause on automated access found: Loudoun's Privacy Policy/Copyright Notices page has none; the eSCRIBE portal has no terms page or robots.txt (both 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

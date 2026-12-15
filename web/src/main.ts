@@ -593,7 +593,7 @@ class App {
         const v = (x: unknown) => (x == null || x === '' ? '—' : typeof x === 'object' ? JSON.stringify(x) : String(x));
         return `<li><span class="tl-date">${fmtDate(c.date)}</span>
           ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>` : esc(c.project_id)}
-          — ${esc(humanize(c.field))}: ${c.old == null ? '' : `${esc(v(c.old))} → `}${esc(v(c.new))}
+          — ${c.field === '(record)' ? `record ${esc(v(c.new))}` : `${esc(humanize(c.field))}: ${c.old == null ? '' : `${esc(v(c.old))} → `}${esc(v(c.new))}`}
           ${src ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener" class="small">source</a>` : ''}
           <span class="muted small">(${esc(humanize(c.applied_by))})</span></li>`;
       })

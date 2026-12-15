@@ -16,9 +16,9 @@ from datetime import date, datetime, timezone
 
 from tracker import geo, geocode, net
 from tracker.config import REVIEW
-from tracker.models import Conflict, ConflictValue, Litigation, Project, Source
+from tracker.models import DATED_FIELDS, Conflict, ConflictValue, Litigation, Permit, Project, Source
 from tracker.store import RESEARCH_FACTS, SourceRegistry, read_jsonl, stable_id, write_jsonl
-from tracker.verify.gate import Change, Verdict, host_of
+from tracker.verify.gate import Change, Verdict, host_of, parse_date_value
 
 PENDING = REVIEW / "pending_human.json"
 REJECTED = REVIEW / "rejected.json"
@@ -45,6 +45,13 @@ def _date(v):
     return date.fromisoformat(str(v)[:10])
 
 
+def _pub_str(ch: Change) -> str | None:
+    if not ch.pub_date:
+        return None
+    return {"year": f"{ch.pub_date.year}", "month": ch.pub_date.isoformat()[:7]}.get(ch.pub_date_precision,
+                                                                                    ch.pub_date.isoformat())
+
+
 def changes_from_research(doc: dict) -> list[Change]:
     """Adapter for review/seed/appendix_a_research.json (research agent output)."""
     out = []
@@ -61,22 +68,42 @@ def changes_from_research(doc: dict) -> list[Change]:
 
 
 def changes_from_file(doc: dict) -> list[Change]:
-    """Generic propose format: {"changes": [{target, field, value, url, publisher, title, pub_date, evidence_excerpt, notes}]}"""
+    """Generic propose format: {"changes": [{target, field, value, url, publisher, title, pub_date,
+    evidence_excerpt, notes, expected}]}. `expected: true` marks a date the source gives as planned."""
     out = []
     for c in doc.get("changes", []):
+        exp = bool(c.get("expected"))
+        pub, pub_prec = (parse_date_value(c["pub_date"]) if c.get("pub_date") not in (None, "", "null") else (None, "day"))
+        cid = change_id(c["target"], c["field"], c.get("value"), c["url"]) + ("e" if exp else "")
         out.append(Change(
-            id=change_id(c["target"], c["field"], c.get("value"), c["url"]), target=c["target"], field=c["field"],
+            id=cid, target=c["target"], field=c["field"],
             value=c.get("value"), url=c["url"], publisher=c.get("publisher") or host_of(c["url"]),
-            title=c.get("title") or "", pub_date=_date(c.get("pub_date")),
-            excerpt=c.get("evidence_excerpt") or "", notes=c.get("notes") or "",
+            title=c.get("title") or "", pub_date=pub, pub_date_precision=pub_prec,
+            excerpt=c.get("evidence_excerpt") or "", notes=c.get("notes") or "", expected=exp,
         ))
+    return out
+
+
+def prior_verdicts(reg: SourceRegistry | None = None) -> list[Verdict]:
+    """Facts accepted in earlier runs, as passing Verdicts, so they can corroborate new proposals."""
+    reg = reg or SourceRegistry()
+    out = []
+    for f in read_jsonl(RESEARCH_FACTS):
+        src = reg.by_id.get(f["source_id"])
+        if not src:
+            continue
+        ch = Change(id=f["id"], target=f["target"], field=f["field"], value=f["value"], url=src.url,
+                    publisher=src.publisher, title=src.title, pub_date=src.pub_date,
+                    excerpt=src.evidence_excerpt or "", expected=bool(f.get("expected")))
+        out.append(Verdict(change=ch, ok=True, tier=src.tier, domain=host_of(src.url)))
     return out
 
 
 def source_from_change(ch: Change, tier: int, retrieved: datetime) -> Source:
     return Source(
         id=source_id_for(ch.url, ch.pub_date), url=ch.url, publisher=ch.publisher, title=ch.title or ch.publisher,
-        pub_date=ch.pub_date, retrieved_at=retrieved, tier=tier, license=None,
+        pub_date=ch.pub_date, pub_date_precision=None if ch.pub_date_precision == "day" else ch.pub_date_precision,
+        retrieved_at=retrieved, tier=tier, license=None,
         evidence_excerpt=ch.excerpt, kind="document",
     )
 
@@ -93,15 +120,16 @@ def record_verdicts(verdicts: list[Verdict], applied_by: str = "research_run") -
     for vd in verdicts:
         ch = vd.change
         base = {"id": ch.id, "target": ch.target, "field": ch.field, "value": ch.value, "url": ch.url,
-                "publisher": ch.publisher, "title": ch.title, "pub_date": ch.pub_date.isoformat() if ch.pub_date else None,
-                "evidence_excerpt": ch.excerpt, "notes": "; ".join([ch.notes] + vd.notes).strip("; ")}
+                "publisher": ch.publisher, "title": ch.title, "pub_date": _pub_str(ch),
+                "evidence_excerpt": ch.excerpt, "notes": "; ".join([ch.notes] + vd.notes).strip("; "),
+                **({"expected": True} if ch.expected else {})}
         if vd.ok:
             src = source_from_change(ch, vd.tier, now)
             reg.add(src)
             if ch.id not in facts:
                 facts[ch.id] = {"id": ch.id, "target": ch.target, "field": ch.field, "value": ch.value,
                                 "source_id": src.id, "applied_by": applied_by, "applied_at": now.isoformat(),
-                                "notes": base["notes"]}
+                                "notes": base["notes"], **({"expected": True} if ch.expected else {})}
             pending.pop(ch.id, None)
             rejected.pop(ch.id, None)
             counts["accepted"] += 1
@@ -126,7 +154,9 @@ def record_verdicts(verdicts: list[Verdict], applied_by: str = "research_run") -
 # ---------------------------------------------------------------- overlay onto projects
 
 def _coerce(field: str, v):
-    if field in EXPECTED_FLAG or field in ("decision_date", "cost_announced_date", "status_as_of"):
+    if field in DATED_FIELDS:
+        return parse_date_value(v)[0]
+    if field == "status_as_of":
         return _date(v)
     if field in ("cost_disclosed_usd", "mw_it", "mw_facility", "sq_ft", "acres"):
         return float(v)
@@ -147,7 +177,7 @@ def _locate(vals: dict, srcs: dict, reg: SourceRegistry, client) -> dict | None:
             return {"lat": g.lat, "lon": g.lon, "precision": "street", "approx": g.approximate,
                     "src": srcs["address"] + [g.source_id]}
     if vals.get("municipality"):
-        hit = geocode.place_point(vals["municipality"], st)
+        hit = geocode.place_point(vals["municipality"], st, vals.get("county"))
         if hit:
             return {"lat": hit[0], "lon": hit[1], "precision": "municipality", "approx": True,
                     "src": srcs["municipality"] + [hit[3]]}
@@ -157,6 +187,35 @@ def _locate(vals: dict, srcs: dict, reg: SourceRegistry, client) -> dict | None:
             return {"lat": hit[0], "lon": hit[1], "precision": "county", "approx": True,
                     "src": srcs["county"] + [geo.SOURCE_COUNTIES]}
     return None
+
+
+def preview_locations(changes: list[Change], network: bool = False) -> list[str]:
+    """For each new record in a proposal file: will it get a location, and at what precision?"""
+    from tracker.store import SourceRegistry as _Reg
+    vals: dict[str, dict] = defaultdict(dict)
+    for ch in changes:
+        if ch.target.startswith("new:") and ch.field in ("status", "state", "address", "municipality", "county"):
+            vals[ch.target].setdefault(ch.field, ch.value)
+    out = []
+    client = net.client() if network else None
+    try:
+        for target, v in sorted(vals.items()):
+            missing = [k for k in ("status", "state") if k not in v]
+            if missing:
+                out.append(f"LOCATION  {target}: missing {missing}; the record would be held back")
+                continue
+            if v.get("address") and not network:
+                out.append(f"LOCATION  {target}: address given (geocoded at build; run --verify-only to check)")
+                continue
+            srcs = {k: ["preview"] for k in v}
+            loc = _locate(v if network else {k: x for k, x in v.items() if k != "address"}, srcs, _Reg(), client)
+            out.append(f"LOCATION  {target}: " + (f"{loc['precision']}{' (approximate)' if loc['approx'] else ''}"
+                                                 if loc else "NOT FOUND: give a municipality or county the "
+                                                             "Census files know, or an address with a street number"))
+    finally:
+        if client:
+            client.close()
+    return out
 
 
 GEO_SOURCES = {
@@ -182,13 +241,21 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
     with net.client() as client:
         for target, fs in sorted(by_target.items()):
             vals, srcs, multi = {}, defaultdict(list), defaultdict(list)
-            for f in sorted(fs, key=lambda f: (reg.by_id[f["source_id"]].tier, f["id"])):
+            # Most authoritative tier first; within a tier, the most recent dated source; undated sources last.
+            def _rank(f):
+                src = reg.by_id[f["source_id"]]
+                return (src.tier, -(src.pub_date.toordinal() if src.pub_date else 0), f["id"])
+            for f in sorted(fs, key=_rank):
                 fld, v = f["field"], _coerce(f["field"], f["value"])
+                if fld == "permits":
+                    vals.setdefault("permits", True)
+                    continue
                 multi[fld].append((v, f["source_id"]))
                 if fld in LIST_FIELDS:
                     vals.setdefault(fld, [])
-                    if v not in vals[fld]:
-                        vals[fld].append(v)
+                    for x in (v if isinstance(v, list) else [v]):
+                        if x not in vals[fld]:
+                            vals[fld].append(x)
                     srcs[fld].append(f["source_id"])
                 elif fld not in vals:
                     vals[fld] = v
@@ -199,8 +266,12 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
             for fld, items in multi.items():
                 distinct = {str(v) for v, _ in items}
                 if fld not in LIST_FIELDS and len(distinct) > 1:
+                    shown = reg.by_id[srcs[fld][0]]
+                    same_tier = sum(1 for _, s in items if reg.by_id[s].tier == shown.tier) > 1
                     conflicts.append(Conflict(field=fld, values=[ConflictValue(value=v if isinstance(v, (str, int, float)) else str(v), source_id=s) for v, s in items],
-                                              displayed_source_id=srcs[fld][0]))
+                                              displayed_source_id=srcs[fld][0],
+                                              note=("sources differ; showing the most recent dated source" if same_tier
+                                                    else "sources differ; showing the most authoritative source")))
             if target.startswith("new:"):
                 missing = [k for k in ("status", "state") if k not in vals]
                 loc = None if missing else _locate(vals, srcs, reg, client)
@@ -227,21 +298,48 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
                     continue
                 d = index[target].model_dump()
                 fsrc = dict(d["field_sources"])
+            shown_fact = {}
+            # Most authoritative tier first; within a tier, the most recent dated source; undated sources last.
+            def _rank(f):
+                src = reg.by_id[f["source_id"]]
+                return (src.tier, -(src.pub_date.toordinal() if src.pub_date else 0), f["id"])
+            for f in sorted(fs, key=_rank):
+                shown_fact.setdefault(f["field"], f)
             for fld, v in vals.items():
                 if fld == "litigation":
                     d.setdefault("litigation", []).append(Litigation(description=str(v), status="as described in source", source_id=srcs[fld][0]).model_dump())
                     fsrc[fld] = sorted(set(srcs[fld]))
                     continue
+                if fld == "permits":
+                    for f in fs:
+                        if f["field"] == "permits":
+                            pv = dict(f["value"])
+                            d.setdefault("permits", []).append(Permit(
+                                type=pv["type"], agency=pv["agency"], status=pv["status"],
+                                date=_date(pv.get("date")), source_id=f["source_id"]).model_dump())
+                    fsrc[fld] = sorted({f["source_id"] for f in fs if f["field"] == "permits"})
+                    continue
+                old_v, old_src = d.get(fld), (fsrc.get(fld) or [None])[0]
+                if (not target.startswith("new:") and fld not in LIST_FIELDS and old_v not in (None, "", [])
+                        and old_src and str(old_v) != str(v) and not any(c.field == fld for c in conflicts)):
+                    # A cited document is shown over a dataset value; both are kept.
+                    conflicts.append(Conflict(field=fld, values=[
+                        ConflictValue(value=v if isinstance(v, (str, int, float)) else str(v), source_id=srcs[fld][0]),
+                        ConflictValue(value=old_v if isinstance(old_v, (str, int, float)) else str(old_v), source_id=old_src)],
+                        displayed_source_id=srcs[fld][0], note="sources differ; showing the cited document"))
                 d[fld] = v
                 fsrc[fld] = sorted(set(srcs[fld]))
+                if fld in DATED_FIELDS:
+                    d[f"{fld}_precision"] = parse_date_value(shown_fact[fld]["value"])[1]
                 if fld in EXPECTED_FLAG:
-                    d[f"{fld}_is_expected"] = False
+                    d[f"{fld}_is_expected"] = bool(shown_fact[fld].get("expected"))
             if "end_user" in vals:
                 d["end_user_disclosed"] = True
-            d["conflicts"] = [c.model_dump() for c in conflicts] + [c for c in d.get("conflicts", []) if isinstance(c, dict)]
+            mine = {c.field for c in conflicts}
+            d["conflicts"] = [c.model_dump() for c in conflicts] + [c for c in d.get("conflicts", []) if isinstance(c, dict) and c["field"] not in mine]
             d["field_sources"] = fsrc
             d["sources"] = sorted({s for v in fsrc.values() for s in v} | {c["displayed_source_id"] for c in d["conflicts"]})
-            d["last_verified"] = max(_date(f["applied_at"]) for f in fs)
+            d["last_verified"] = max(datetime.fromisoformat(f["applied_at"]) for f in fs)
             d.setdefault("dataset_keys", [target])
             p = Project.model_validate(d)
             index[p.id] = p

@@ -1,0 +1,12 @@
+{
+ "domain": "petersoncos.com",
+ "publisher": "Peterson Cos.",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "barred",
+ "terms_url": "https://www.petersoncos.com/terms-of-use",
+ "evidence": "No robot clause, but: 'All images and text ... may not be downloaded, distributed, stored, reused, reposted, modified or otherwise used without our express written permission.'",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

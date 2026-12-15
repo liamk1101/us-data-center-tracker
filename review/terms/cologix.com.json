@@ -1,0 +1,12 @@
+{
+ "domain": "cologix.com",
+ "publisher": "Cologix",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://cologix.com/privacy-policy/",
+ "evidence": "No terms of use found (/terms-of-use/ and /legal/ return 404); privacy policy has no automated-access clause; robots.txt disallows only /wp-admin/.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}
