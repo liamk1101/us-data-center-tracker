@@ -1,53 +1,53 @@
 # Data QA report
 
-Generated 2026-12-15 18:09 UTC. 1282 records, 284 cited sources.
+Generated 2026-12-15 20:04 UTC. 1288 records, 292 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
-- Records flagged for human review (possible duplicates): **3**
+- Records flagged for human review (possible duplicates): **4**
 - Fields where sources differ: **21**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **65** (4 on tracked projects, 7 from outlets not yet reviewed and kept off the site)
+- Open signals: **68** (5 on tracked projects, 7 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1096 |
-| planned | 129 |
+| operating | 1100 |
+| planned | 130 |
 | stopped | 7 |
-| under_construction | 50 |
+| under_construction | 51 |
 
 ## Records by origin
 
 | Datasets | Records |
 |---|---|
-| epoch | 48 |
-| epoch + osm + pnnl | 9 |
-| epoch + pnnl | 9 |
+| epoch | 49 |
+| epoch + osm + pnnl | 12 |
+| epoch + pnnl | 5 |
 | new | 140 |
-| osm | 40 |
-| osm + pnnl | 519 |
-| pnnl | 517 |
+| osm | 45 |
+| osm + pnnl | 658 |
+| pnnl | 379 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
 | county | 54 |
-| exact | 984 |
-| municipality | 84 |
-| street | 160 |
+| exact | 986 |
+| municipality | 85 |
+| street | 163 |
 
-Approximate locations (hollow dots): 140
+Approximate locations (hollow dots): 141
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 179
+- Pipeline records (planned + under construction): 181
 - With a disclosed cost: 56
 - With a third-party cost estimate: 0
 - With MW: 12
@@ -70,7 +70,9 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | IN | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | LA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | OK | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| OR | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | UT | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| WI | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | CO | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | MA | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | MI | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -79,21 +81,21 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1282 | 100% |
-| lon | 1282 | 100% |
-| state | 1282 | 100% |
-| status | 1282 | 100% |
-| county | 1242 | 97% |
-| county_fips | 1238 | 97% |
-| status_as_of | 1142 | 89% |
-| name | 1075 | 84% |
-| buildings | 909 | 71% |
-| operator | 671 | 52% |
-| status_detail | 650 | 51% |
-| address | 454 | 35% |
-| municipality | 444 | 35% |
-| aliases | 230 | 18% |
-| owner | 115 | 9% |
+| lat | 1288 | 100% |
+| lon | 1288 | 100% |
+| state | 1288 | 100% |
+| status | 1288 | 100% |
+| county | 1247 | 97% |
+| county_fips | 1243 | 97% |
+| status_as_of | 1148 | 89% |
+| name | 1081 | 84% |
+| buildings | 910 | 71% |
+| operator | 675 | 52% |
+| address | 556 | 43% |
+| municipality | 542 | 42% |
+| status_detail | 512 | 40% |
+| aliases | 233 | 18% |
+| owner | 128 | 10% |
 | stage | 88 | 7% |
 | developer | 80 | 6% |
 | construction_start_date | 76 | 6% |
@@ -135,26 +137,26 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | AZ | 61 |
 | OH | 58 |
 | NJ | 49 |
+| OR | 49 |
 | IL | 48 |
-| OR | 48 |
 | PA | 31 |
 | WA | 31 |
 | NY | 28 |
 | CO | 25 |
 | TN | 20 |
+| IA | 19 |
 | MO | 19 |
 | NC | 19 |
-| IA | 18 |
 | IN | 18 |
+| WI | 18 |
 | NV | 17 |
 | FL | 16 |
 | MN | 16 |
 | NE | 16 |
 | UT | 16 |
-| WI | 15 |
+| MI | 14 |
 | NM | 14 |
 | MD | 13 |
-| MI | 13 |
 | WY | 12 |
 | SC | 11 |
 | AL | 10 |
@@ -180,6 +182,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-15 | other | City of Sidney, Ohio: Proposed data center FAQ (page changed) | sidneyoh.com | Project Galaxy | 0.85 | sig-deebae78e683 |
 | 2026-12-15 | other | Dow Jones Top Company Headlines at 9 PM ET: Oracle Reports Surging Cloud Growth, Completes Texas Data Center | morningstar.com | OpenAI Stargate Shackelford | 0.5 | sig-769b99928d7c |
 | 2026-12-15 | approval | Cumberland County PAX-1 data center advances amid neighbor concerns | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-680128144620 |
 | 2026-12-15 | other | Oracle Says Abilene Data Center Done: Server Load Is 832 MW, Under One Gigawatt | techtimes.com | OpenAI Stargate Shackelford | 0.5 | sig-0ea1a1349f17 |
@@ -249,6 +252,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 |---|---|---|
 | dc-4jibaakaip | Anthropic-Amazon New Carlisle | possible_duplicate:dc-e44ffno6ul; possible_duplicate:dc-rhauukol6n |
 | dc-e44ffno6ul | Project Ranier AWS Data Center | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-rhauukol6n |
+| dc-mr6b2qd6je | Microsoft | split_from:dc-ddaplnji3w |
 | dc-rhauukol6n | None | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-e44ffno6ul |
 
 ## Held back
