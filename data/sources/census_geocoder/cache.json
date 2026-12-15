@@ -721,6 +721,30 @@
   "source_id": "src-census-geocoder",
   "state": "TX"
  },
+ "addr:30 Monarch Way, Point Pleasant, WV": {
+  "approximate": true,
+  "county": "Mason County",
+  "county_fips": "54053",
+  "lat": 38.850227,
+  "lon": -82.131978,
+  "matched": "Point Pleasant city",
+  "municipality": "Point Pleasant",
+  "precision": "municipality",
+  "source_id": "src-census-gazetteer-2025-places",
+  "state": "WV"
+ },
+ "addr:30 Monarch Way, WV": {
+  "approximate": false,
+  "county": "Raleigh County",
+  "county_fips": "54081",
+  "lat": 37.743064732857,
+  "lon": -81.11572683601,
+  "matched": "30 MONARCH DR, DANIELS, WV, 25832",
+  "municipality": "Daniels",
+  "precision": "street",
+  "source_id": "src-census-geocoder",
+  "state": "WV"
+ },
  "addr:3231 Riverport Rd, Memphis, TN 38109": {
   "approximate": true,
   "county": "Shelby County",

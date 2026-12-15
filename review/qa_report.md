@@ -1,26 +1,26 @@
 # Data QA report
 
-Generated 2026-12-15 20:08 UTC. 1288 records, 292 cited sources.
+Generated 2026-12-15 20:15 UTC. 1293 records, 305 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
-- Records flagged for human review (possible duplicates): **3**
-- Fields where sources differ: **21**
+- Records flagged for human review (possible duplicates): **13**
+- Fields where sources differ: **62**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **68** (5 on tracked projects, 7 from outlets not yet reviewed and kept off the site)
+- Open signals: **59** (3 on tracked projects, 3 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1099 |
-| planned | 131 |
+| operating | 1063 |
+| planned | 133 |
 | stopped | 7 |
-| under_construction | 51 |
+| under_construction | 90 |
 
 ## Records by origin
 
@@ -29,28 +29,28 @@ Generated 2026-12-15 20:08 UTC. 1288 records, 292 cited sources.
 | epoch | 49 |
 | epoch + osm + pnnl | 12 |
 | epoch + pnnl | 5 |
-| new | 140 |
-| osm | 45 |
-| osm + pnnl | 658 |
-| pnnl | 379 |
+| new | 143 |
+| osm | 47 |
+| osm + pnnl | 657 |
+| pnnl | 380 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
-| county | 54 |
-| exact | 986 |
-| municipality | 85 |
+| county | 56 |
+| exact | 988 |
+| municipality | 86 |
 | street | 163 |
 
-Approximate locations (hollow dots): 141
+Approximate locations (hollow dots): 144
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 182
-- With a disclosed cost: 56
+- Pipeline records (planned + under construction): 223
+- With a disclosed cost: 57
 - With a third-party cost estimate: 0
-- With MW: 12
+- With MW: 15
 
 ## Pipeline coverage by state
 
@@ -58,83 +58,88 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | State | Pipeline | Researched | With cost | With MW | Any date | Completion | Stopped |
 |---|---|---|---|---|---|---|---|
-| VA | 55 | 36 (65%) | 2 (4%) | 0 (0%) | 17 (31%) | 0 (0%) | 3 |
-| TX | 50 | 44 (88%) | 41 (82%) | 1 (2%) | 41 (82%) | 31 (62%) | 1 |
-| GA | 29 | 26 (90%) | 3 (10%) | 2 (7%) | 4 (14%) | 2 (7%) | 0 |
+| VA | 66 | 36 (55%) | 2 (3%) | 0 (0%) | 17 (26%) | 0 (0%) | 3 |
+| TX | 54 | 44 (81%) | 41 (76%) | 1 (2%) | 41 (76%) | 31 (57%) | 1 |
+| GA | 34 | 26 (76%) | 3 (9%) | 2 (6%) | 4 (12%) | 2 (6%) | 0 |
+| OH | 16 | 10 (62%) | 5 (31%) | 2 (12%) | 5 (31%) | 0 (0%) | 0 |
 | PA | 16 | 16 (100%) | 4 (25%) | 6 (38%) | 6 (38%) | 1 (6%) | 0 |
-| OH | 13 | 10 (77%) | 5 (38%) | 2 (15%) | 5 (38%) | 0 (0%) | 0 |
-| AZ | 7 | 7 (100%) | 1 (14%) | 1 (14%) | 4 (57%) | 1 (14%) | 0 |
+| AZ | 13 | 8 (62%) | 1 (8%) | 2 (15%) | 5 (38%) | 1 (8%) | 0 |
+| IL | 4 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| WI | 4 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| SC | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
-| SC | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| WI | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| IL | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| IN | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| LA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| IN | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| LA | 2 | 1 (50%) | 1 (50%) | 1 (50%) | 1 (50%) | 0 (0%) | 0 |
+| KS | 1 | 1 (100%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| MI | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 |
+| NM | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | OK | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | OR | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | UT | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
+| WV | 1 | 1 (100%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 (0%) | 0 |
 | CO | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | MA | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| MI | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 ## Field fill rates
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1288 | 100% |
-| lon | 1288 | 100% |
-| state | 1288 | 100% |
-| status | 1288 | 100% |
-| county | 1247 | 97% |
-| county_fips | 1243 | 97% |
-| status_as_of | 1148 | 89% |
-| name | 1081 | 84% |
-| buildings | 910 | 71% |
-| operator | 675 | 52% |
-| address | 556 | 43% |
-| municipality | 542 | 42% |
-| status_detail | 512 | 40% |
-| aliases | 233 | 18% |
-| owner | 128 | 10% |
-| stage | 88 | 7% |
-| developer | 80 | 6% |
-| construction_start_date | 76 | 6% |
-| mw_facility | 66 | 5% |
-| mw_basis | 65 | 5% |
-| cost_disclosed_usd | 60 | 5% |
-| cost_basis | 60 | 5% |
-| acres | 58 | 5% |
+| lat | 1293 | 100% |
+| lon | 1293 | 100% |
+| state | 1293 | 100% |
+| status | 1293 | 100% |
+| county | 1253 | 97% |
+| county_fips | 1248 | 97% |
+| status_as_of | 1150 | 89% |
+| name | 1085 | 84% |
+| buildings | 915 | 71% |
+| operator | 676 | 52% |
+| address | 558 | 43% |
+| municipality | 544 | 42% |
+| status_detail | 514 | 40% |
+| aliases | 236 | 18% |
+| owner | 129 | 10% |
+| stage | 91 | 7% |
+| developer | 84 | 6% |
+| construction_start_date | 77 | 6% |
+| mw_facility | 69 | 5% |
+| mw_basis | 68 | 5% |
+| cost_disclosed_usd | 61 | 5% |
+| cost_basis | 61 | 5% |
+| acres | 60 | 5% |
 | cost_estimate_usd | 54 | 4% |
 | cost_estimate_by | 54 | 4% |
 | sq_ft | 49 | 4% |
-| zoning_path | 37 | 3% |
+| zoning_path | 39 | 3% |
+| permits | 36 | 3% |
 | construction_end_date | 35 | 3% |
-| permits | 33 | 3% |
 | end_user | 31 | 2% |
-| approval_date | 18 | 1% |
-| utility | 15 | 1% |
-| application_date | 14 | 1% |
+| approval_date | 19 | 1% |
+| utility | 17 | 1% |
+| application_date | 16 | 1% |
 | announced_date | 10 | 1% |
+| site_control | 7 | 1% |
 | decision_date | 6 | 0% |
-| site_control | 6 | 0% |
 | officials_opposed | 4 | 0% |
+| energization_status | 3 | 0% |
 | litigation | 3 | 0% |
+| power_status | 2 | 0% |
 | iso_rto | 2 | 0% |
 | opposition_groups | 2 | 0% |
-| energization_status | 2 | 0% |
+| mw_it | 2 | 0% |
 | cost_announced_date | 2 | 0% |
-| mw_it | 1 | 0% |
-| power_status | 1 | 0% |
+| interconnection_status | 1 | 0% |
+| energization_date | 1 | 0% |
 
 ## Records by state
 
 | State | Records |
 |---|---|
 | TX | 220 |
-| VA | 198 |
+| VA | 200 |
 | CA | 83 |
 | GA | 72 |
-| AZ | 61 |
+| AZ | 62 |
 | OH | 58 |
 | NJ | 49 |
 | OR | 49 |
@@ -161,7 +166,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | SC | 11 |
 | AL | 10 |
 | OK | 10 |
-| KS | 7 |
+| KS | 8 |
 | KY | 6 |
 | CT | 5 |
 | LA | 5 |
@@ -172,9 +177,9 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | ME | 3 |
 | MT | 3 |
 | NH | 3 |
+| WV | 3 |
 | AR | 2 |
 | SD | 2 |
-| WV | 2 |
 | DC | 1 |
 | VT | 1 |
 
@@ -182,11 +187,9 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
-| 2026-12-15 | other | City of Sidney, Ohio: Proposed data center FAQ (page changed) | sidneyoh.com | Project Galaxy | 0.85 | sig-deebae78e683 |
-| 2026-12-15 | other | Dow Jones Top Company Headlines at 9 PM ET: Oracle Reports Surging Cloud Growth, Completes Texas Data Center | morningstar.com | OpenAI Stargate Shackelford | 0.5 | sig-769b99928d7c |
 | 2026-12-15 | approval | Cumberland County PAX-1 data center advances amid neighbor concerns | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-680128144620 |
-| 2026-12-15 | other | Oracle Says Abilene Data Center Done: Server Load Is 832 MW, Under One Gigawatt | techtimes.com | OpenAI Stargate Shackelford | 0.5 | sig-0ea1a1349f17 |
-| 2026-12-14 | construction | Falls Township data center under construction to join energy initiative | trentonian.com | Amazon Falls Township Data Center | 0.7 | sig-0d951bf8c5a8 |
+| 2026-12-15 | stop | Shawnee County Planning Commission votes against recommending data center approval | wibw.com | CU-26-203 Compass Datacenters | 0.6 | sig-4b35756c925d |
+| 2026-12-14 | stop | Company halts work at Mason County data center | newsandsentinel.com | Monarch Cloud Campus | 0.6 | sig-76f0e99344de |
 
 ## Possible duplicates (research records near another record of the same company)
 
@@ -224,35 +227,86 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 
 | Id | Name | Field |
 |---|---|---|
+| dc-27hlrwri7q | Vantage Data Centers AZ2 Campus | status |
 | dc-3zzuzgqufg | PowerHouse Pacific Building 1 | status |
+| dc-4aljrm552a | AWS | status |
+| dc-4bqzobupiy | None | status |
+| dc-4gl6dmmvl2 | Meta El Paso Data Center | status |
 | dc-5dw77p7up3 | Holt Economic Opportunity Park | mw_facility |
 | dc-5gegwhgror | NTT Ashburn Campus | status |
+| dc-5jpfrdnga4 | PowerHouse CTP-02 | status |
 | dc-62pjdrpub6 | None | developer |
+| dc-6kkshgjlvg | Microsoft Fairwater AI Phase 2 | status |
 | dc-77f2ywfrsu | CloudHQ LC11 | status |
 | dc-7trnik5y4f | AWS Berwick | acres |
 | dc-7trnik5y4f | AWS Berwick | mw_basis |
 | dc-7trnik5y4f | AWS Berwick | mw_facility |
 | dc-7trnik5y4f | AWS Berwick | municipality |
 | dc-aid55z6xag | Meta Bowling Green | status |
+| dc-asssq2mwjo | Meta Henrico Data Center | status |
+| dc-awkcn6bdh2 | None | status |
+| dc-b5yxwc52tr | EdgeConnex Data Center | status |
+| dc-d6dbbslvb4 | None | status |
 | dc-e2okidnbkf | Cologix ASH1 | status |
+| dc-escsr6khfi | EdgeConneX Data Center | status |
+| dc-f6suiv4ckd | Stream Chicago I | status |
+| dc-frcpm34l7b | White Oak Technology Park 2 | status |
+| dc-gnk5fjstnz | Aligned Data Centers | status |
+| dc-go2a7ibky3 | None | status |
+| dc-ib3437j5yr | Westlake Data Center | status |
+| dc-imgt6dmuo6 | Stack Infrastructure - POR03 | status |
 | dc-jcbtgje6ri | Atlanta West | address |
 | dc-lot4aonhev | CoreWeave Lancaster Greenfield site | status_detail |
 | dc-lv5mdbbkqr | Pennsylvania Digital 1 (PAX-1) | status |
 | dc-lvrgabkgtl | PowerHouse Pacific Building 3 | status |
+| dc-mecarf3f4l | Stack Infrastructure PHX02 Campus | status |
+| dc-nb5p5ekltl | Atlanta III | status |
+| dc-netlgopjld | None | status |
 | dc-o5z6qe6gck | None | developer |
+| dc-ob2iuiowsk | QTS NAL 2 DC1 | status |
+| dc-ox5rupgttu | Google | status |
+| dc-pbtaf3tcki | DC4 | status |
+| dc-q2uj4co6vl | Meta Richland Parish Data Center | status |
+| dc-qcp7gmna32 | None | status |
+| dc-qnp7632zj7 | Project Jupiter | status |
+| dc-qy4x663qr2 | The Barn Data Center | status |
+| dc-r3ods6qazu | None | status |
+| dc-r45fquqmwe | Fermi Matador | status |
+| dc-r6qh4p6y5i | Meta Beaver Dam Data Center | status |
 | dc-rno2minuo7 | PowerHouse Pacific Building 2 | status |
+| dc-rv7ghhrj6d | LCO 1 | status |
+| dc-rwgk3tffoi | Microsoft Goodyear Airpark Campus | status |
+| dc-s56anoxwdm | AWS | status |
+| dc-t7mwdxpyt5 | Meta Aiken Data Center | status |
 | dc-usdevhlfzw | Coreweave Helios | owner |
+| dc-uu254755yj | Prime Data Centers | status |
+| dc-uwqhjm2rj6 | Stack Infrastructure | status |
 | dc-v6sotky2mx | Project Galaxy | developer |
 | dc-wy5i6rfqcf | CyrusOne Data Centre Campus | address |
+| dc-wzzmrupjag | Compass PHX II | status |
+| dc-xc57c66dvs | None | status |
 | dc-yax54fn3th | Kline Township Data Center Development | acres |
+| dc-yjvk7aurve | DFW2-DC1 Project | status |
+| dc-ysvlls6c47 | Microsoft CHI11 Data Center | status |
+| dc-yvyzial5wp | PowerHouse CTP-03 | status |
 
 ## Flagged for review
 
 | Id | Name | Flags |
 |---|---|---|
 | dc-4jibaakaip | Anthropic-Amazon New Carlisle | possible_duplicate:dc-e44ffno6ul; possible_duplicate:dc-rhauukol6n |
+| dc-525aj2ah7y | Amazon Web Services | possible_duplicate:dc-awkcn6bdh2 |
+| dc-awkcn6bdh2 | None | possible_duplicate:dc-525aj2ah7y |
 | dc-e44ffno6ul | Project Ranier AWS Data Center | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-rhauukol6n |
+| dc-f6suiv4ckd | Stream Chicago I | possible_duplicate:dc-rw6hk6g4hv |
+| dc-gsmzyozjte | AWS IAD-500 and IAD-501 | possible_duplicate:dc-yf3efocfug |
+| dc-jcbtgje6ri | Atlanta West | possible_duplicate:dc-r3ods6qazu |
+| dc-r3ods6qazu | None | possible_duplicate:dc-jcbtgje6ri |
+| dc-r45fquqmwe | Fermi Matador | possible_duplicate:dc-ukgmgyscik |
 | dc-rhauukol6n | None | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-e44ffno6ul |
+| dc-rw6hk6g4hv | Stream Data Center | possible_duplicate:dc-f6suiv4ckd |
+| dc-ukgmgyscik | Fermi Matador | possible_duplicate:dc-r45fquqmwe |
+| dc-yf3efocfug | None | possible_duplicate:dc-gsmzyozjte |
 
 ## Held back
 
