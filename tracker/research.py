@@ -18,14 +18,15 @@ from tracker import geo, geocode, net
 from tracker.config import REVIEW
 from tracker.models import DATED_FIELDS, Conflict, ConflictValue, Litigation, Permit, Project, Source
 from tracker.store import RESEARCH_FACTS, SourceRegistry, read_jsonl, stable_id, write_jsonl
-from tracker.verify.gate import Change, Verdict, host_of, parse_date_value
+from tracker.verify.gate import POLICY_PREFIXES, Change, Verdict, host_of, parse_date_value
 
 PENDING = REVIEW / "pending_human.json"
 REJECTED = REVIEW / "rejected.json"
 
 LIST_FIELDS = {"aliases", "opposition_groups"}
 BOOL_FIELDS = {"officials_opposed", "end_user_disclosed"}
-EXPECTED_FLAG = {"announced_date", "application_date", "approval_date", "construction_start_date", "construction_end_date"}
+EXPECTED_FLAG = {"announced_date", "application_date", "approval_date", "construction_start_date", "construction_end_date",
+                 "energization_date"}
 # When a research value and a dataset value disagree, research (a cited document) is displayed.
 
 
@@ -67,11 +68,20 @@ def changes_from_research(doc: dict) -> list[Change]:
     return out
 
 
+def research_keys() -> dict[str, str]:
+    """Project id -> "new:<key>" for records research created, so a later fact that targets the id joins
+    the record's other facts (and corroborates them) instead of looking like a different project."""
+    return {stable_id("research:" + t[4:]): t
+            for t in {f["target"] for f in read_jsonl(RESEARCH_FACTS)} if t.startswith("new:")}
+
+
 def changes_from_file(doc: dict) -> list[Change]:
     """Generic propose format: {"changes": [{target, field, value, url, publisher, title, pub_date,
     evidence_excerpt, notes, expected}]}. `expected: true` marks a date the source gives as planned."""
     out = []
+    keys = research_keys()
     for c in doc.get("changes", []):
+        c = {**c, "target": keys.get(c["target"], c["target"])}
         exp = bool(c.get("expected"))
         pub, pub_prec = (parse_date_value(c["pub_date"]) if c.get("pub_date") not in (None, "", "null") else (None, "day"))
         cid = change_id(c["target"], c["field"], c.get("value"), c["url"]) + ("e" if exp else "")
@@ -80,6 +90,7 @@ def changes_from_file(doc: dict) -> list[Change]:
             value=c.get("value"), url=c["url"], publisher=c.get("publisher") or host_of(c["url"]),
             title=c.get("title") or "", pub_date=pub, pub_date_precision=pub_prec,
             excerpt=c.get("evidence_excerpt") or "", notes=c.get("notes") or "", expected=exp,
+            fact_date=_date(c.get("fact_date")), date_excerpt=c.get("date_excerpt") or "",
         ))
     return out
 
@@ -99,6 +110,10 @@ def prior_verdicts(reg: SourceRegistry | None = None) -> list[Verdict]:
     return out
 
 
+def _fact_date(ch: Change) -> dict:
+    return {"fact_date": ch.fact_date.isoformat()} if ch.fact_date else {}
+
+
 def source_from_change(ch: Change, tier: int, retrieved: datetime) -> Source:
     return Source(
         id=source_id_for(ch.url, ch.pub_date), url=ch.url, publisher=ch.publisher, title=ch.title or ch.publisher,
@@ -114,22 +129,25 @@ def record_verdicts(verdicts: list[Verdict], applied_by: str = "research_run") -
     now = datetime.now(timezone.utc).replace(microsecond=0)
     reg = SourceRegistry()
     facts = {f["id"]: f for f in read_jsonl(RESEARCH_FACTS)}
-    rejected = {r["id"]: r for r in (json.loads(REJECTED.read_text()) if REJECTED.exists() else [])}
-    pending = {r["id"]: r for r in (json.loads(PENDING.read_text()) if PENDING.exists() else [])}
+    rejected = {r["id"]: r for r in (json.loads(REJECTED.read_text(encoding="utf-8")) if REJECTED.exists() else [])}
+    pending = {r["id"]: r for r in (json.loads(PENDING.read_text(encoding="utf-8")) if PENDING.exists() else [])}
     counts = defaultdict(int)
     for vd in verdicts:
         ch = vd.change
         base = {"id": ch.id, "target": ch.target, "field": ch.field, "value": ch.value, "url": ch.url,
                 "publisher": ch.publisher, "title": ch.title, "pub_date": _pub_str(ch),
                 "evidence_excerpt": ch.excerpt, "notes": "; ".join([ch.notes] + vd.notes).strip("; "),
-                **({"expected": True} if ch.expected else {})}
+                **({"expected": True} if ch.expected else {}), **_fact_date(ch),
+                **({"date_excerpt": ch.date_excerpt} if ch.date_excerpt else {})}
         if vd.ok:
             src = source_from_change(ch, vd.tier, now)
             reg.add(src)
             if ch.id not in facts:
                 facts[ch.id] = {"id": ch.id, "target": ch.target, "field": ch.field, "value": ch.value,
                                 "source_id": src.id, "applied_by": applied_by, "applied_at": now.isoformat(),
-                                "notes": base["notes"], **({"expected": True} if ch.expected else {})}
+                                "notes": base["notes"], **({"expected": True} if ch.expected else {}), **_fact_date(ch)}
+            elif ch.fact_date and not facts[ch.id].get("fact_date"):   # a later run dated a known fact
+                facts[ch.id].update(_fact_date(ch))
             pending.pop(ch.id, None)
             rejected.pop(ch.id, None)
             counts["accepted"] += 1
@@ -231,7 +249,8 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
     notes, held = [], []
     by_target = defaultdict(list)
     for f in facts:
-        by_target[f["target"]].append(f)
+        if not f["target"].startswith(POLICY_PREFIXES):    # policies are built in tracker.policies
+            by_target[f["target"]].append(f)
     index = {p.id: p for p in projects}
     now = datetime.now(timezone.utc).replace(microsecond=0)
     for sid, meta in GEO_SOURCES.items():
@@ -247,8 +266,8 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
                 return (src.tier, -(src.pub_date.toordinal() if src.pub_date else 0), f["id"])
             for f in sorted(fs, key=_rank):
                 fld, v = f["field"], _coerce(f["field"], f["value"])
-                if fld == "permits":
-                    vals.setdefault("permits", True)
+                if fld in ("permits", "litigation"):      # each fact is its own entry
+                    vals.setdefault(fld, True)
                     continue
                 multi[fld].append((v, f["source_id"]))
                 if fld in LIST_FIELDS:
@@ -307,8 +326,12 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
                 shown_fact.setdefault(f["field"], f)
             for fld, v in vals.items():
                 if fld == "litigation":
-                    d.setdefault("litigation", []).append(Litigation(description=str(v), status="as described in source", source_id=srcs[fld][0]).model_dump())
-                    fsrc[fld] = sorted(set(srcs[fld]))
+                    d["litigation"] = []
+                    for f in sorted((f for f in fs if f["field"] == "litigation"), key=_rank):
+                        lv = f["value"] if isinstance(f["value"], dict) else {"description": str(f["value"]), "status": "as described in source"}
+                        d["litigation"].append(Litigation(description=lv["description"], status=lv["status"],
+                                                          date=_date(lv.get("date")), source_id=f["source_id"]).model_dump())
+                    fsrc[fld] = sorted({f["source_id"] for f in fs if f["field"] == "litigation"})
                     continue
                 if fld == "permits":
                     for f in fs:
@@ -333,7 +356,7 @@ def overlay(projects: list[Project], reg: SourceRegistry, today: date | None = N
                     d[f"{fld}_precision"] = parse_date_value(shown_fact[fld]["value"])[1]
                 if fld in EXPECTED_FLAG:
                     d[f"{fld}_is_expected"] = bool(shown_fact[fld].get("expected"))
-            if "end_user" in vals:
+            if "end_user" in vals:         # a named end user outranks an older "not disclosed"
                 d["end_user_disclosed"] = True
             mine = {c.field for c in conflicts}
             d["conflicts"] = [c.model_dump() for c in conflicts] + [c for c in d.get("conflicts", []) if isinstance(c, dict) and c["field"] not in mine]

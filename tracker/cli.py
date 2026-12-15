@@ -6,6 +6,7 @@
   qa       - write the data QA report (review/qa_report.md)
   fetch    - read a web page under the source rules (the only way research agents read pages)
   records  - list existing records, to attach facts to them instead of creating duplicates
+  backtest - score known stopped projects using only what was true before each decision
   terms    - record a publisher's terms-of-use check (lets `fetch` read it; the gate needs the allowlist)
 """
 
@@ -94,7 +95,8 @@ def _review(args) -> int:
                          pub_date=(gate.parse_date_value(item["pub_date"])[0] if item.get("pub_date") else None),
                          pub_date_precision=(gate.parse_date_value(item["pub_date"])[1] if item.get("pub_date") else "day"),
                          excerpt=item["evidence_excerpt"],
-                         notes=item.get("notes") or "", expected=bool(item.get("expected")))
+                         notes=item.get("notes") or "", expected=bool(item.get("expected")),
+                         fact_date=research._date(item.get("fact_date")), date_excerpt=item.get("date_excerpt") or "")
         vd = gate.Verdict(change=ch, ok=ans == "y", tier=item.get("tier"), domain=gate.host_of(item["url"]),
                           reason=None if ans == "y" else "rejected by human reviewer",
                           notes=["confirmed by human reviewer"] if ans == "y" else [])
@@ -168,6 +170,14 @@ def _qa(args) -> int:
     return 0
 
 
+def _backtest(args) -> int:
+    from tracker.risk import backtest
+    cases = backtest.run()
+    backtest.write(cases)
+    print(backtest.tables(cases))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tracker")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -185,6 +195,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("review", help="Human review of queued facts from publishers that bar automated access.")
 
     sub.add_parser("qa", help="Write the data QA report to review/qa_report.md.")
+
+    sub.add_parser("backtest", help="Score the known stopped projects as of the day before each decision.")
 
     f = sub.add_parser("fetch", help="Read a web page under the source rules (allowlist, terms, robots.txt).")
     f.add_argument("url")
@@ -212,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     return {"build": _build, "propose": _propose, "review": _review, "qa": _qa, "fetch": _fetch,
-            "records": _records, "terms": _terms}[args.command](args)
+            "records": _records, "terms": _terms, "backtest": _backtest}[args.command](args)
 
 
 if __name__ == "__main__":

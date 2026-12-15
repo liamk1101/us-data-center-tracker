@@ -1,15 +1,15 @@
 # Data QA report
 
-Generated 2026-12-15 02:45 UTC. 1280 records, 194 cited sources.
+Generated 2026-12-15 05:22 UTC. 1280 records, 274 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **3**
 - Fields where sources differ: **21**
-- Facts waiting for human confirmation (`python -m tracker review`): **1**
-- Proposed changes rejected by the gate (`review/rejected.json`): **2**
-- Records held back (no usable location or incomplete): **16**
+- Facts waiting for human confirmation (`python -m tracker review`): **21**
+- Proposed changes rejected by the gate (`review/rejected.json`): **3**
+- Records held back (no usable location or incomplete): **18**
 
 ## Records by status
 
@@ -91,7 +91,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | municipality | 439 | 34% |
 | aliases | 230 | 18% |
 | owner | 115 | 9% |
-| stage | 84 | 7% |
+| stage | 88 | 7% |
 | developer | 80 | 6% |
 | construction_start_date | 76 | 6% |
 | mw_facility | 66 | 5% |
@@ -102,7 +102,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | cost_estimate_usd | 54 | 4% |
 | cost_estimate_by | 54 | 4% |
 | sq_ft | 49 | 4% |
-| zoning_path | 36 | 3% |
+| zoning_path | 37 | 3% |
 | construction_end_date | 35 | 3% |
 | permits | 33 | 3% |
 | end_user | 31 | 2% |
@@ -110,15 +110,16 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | utility | 15 | 1% |
 | application_date | 14 | 1% |
 | announced_date | 10 | 1% |
-| decision_date | 5 | 0% |
-| site_control | 5 | 0% |
+| decision_date | 6 | 0% |
+| site_control | 6 | 0% |
 | officials_opposed | 4 | 0% |
 | litigation | 3 | 0% |
 | iso_rto | 2 | 0% |
+| opposition_groups | 2 | 0% |
 | energization_status | 2 | 0% |
 | cost_announced_date | 2 | 0% |
-| opposition_groups | 1 | 0% |
 | mw_it | 1 | 0% |
+| power_status | 1 | 0% |
 
 ## Records by state
 
@@ -255,6 +256,8 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | epoch:OpenAI Stargate Milam |  | no address in Epoch data; location not stated |
 | epoch:OpenAI Stargate New Mexico |  | no address in Epoch data; location not stated |
 | epoch:OpenAI Stargate Wisconsin |  | no address in Epoch data; location not stated |
+| new:rock-forge-ga |  | incomplete research record: missing ['status'] |
+| new:trident-aurora-co |  | incomplete research record: missing ['status', 'state'] |
 | new:wildcat-ridge-pa |  | incomplete research record: missing ['status'] |
 | pnnl:building/365941471 |  | outside the 50 states and DC (state PR); not mapped |
 | pnnl:point/10014176940 | Microsoft | outside the 50 states and DC (state PR); not mapped |
@@ -263,6 +266,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 
 | Target | Field | Value | URL | Reason |
 |---|---|---|---|---|
+| local:AZ:pima-county-moratorium | exemption | pending_applications | https://www.kjzz.org/fronteras-desk/2026-09-23/pima-county-passes-120- | excerpt has no wording that supports exemption=pending_applications |
 | new:delhi-township-mi | cost_disclosed_usd | 10000000000 | https://www.bridgemi.com/michigan-environment-watch/michigan-township- | number 10000000000 not found in excerpt |
 | new:westfield-ma | name | Servistar Data Center | https://www.cityofwestfield.org/AgendaCenter/ViewFile/Minutes/_0618202 | excerpt not found on the source page |
 
@@ -270,4 +274,24 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 
 | Target | Field | Value | URL |
 |---|---|---|---|
+| new:rock-forge-ga | zoning_path | rezoning | https://www.rockdalecitizen.com/news/business/rockforge-data-center-re |
+| local:AZ:pima-county-moratorium | exemption | pending_applications | https://www.kjzz.org/fronteras-desk/2026-09-23/pima-county-passes-120- |
+| new:wildcat-ridge-pa | status | stopped | https://www.wvia.org/news/local/2026-10-21/archbald-council-unanimousl |
+| new:rock-forge-ga | county | Rockdale County | https://www.wsbtv.com/news/local/rockdale-county/neighbors-spend-hours |
+| new:va-technology-park-va | prior_denial | Board of Supervisors denied the earlier  | https://www.winchesterstar.com/winchester_star/board-of-supervisors-de |
+| local:CO:aurora-data-center-moratorium | end_date | 2027-09 | https://sentinelcolorado.com/metro/aurora-city-council-passes-data-cen |
+| policy:OH:acton-conditional-moratorium-pledge | state | OH | https://www.wvxu.org/2026-07-27/democrat-running-for-ohio-governor-cal |
+| local:GA:rockdale-county-data-center-moratorium | jurisdiction | Rockdale County | https://www.atlantanewsfirst.com/2026/05/13/rockdale-county-extends-ba |
+| new:va-technology-park-va | officials_opposed | True | https://www.winchesterstar.com/winchester_star/planners-vote-down-clea |
+| new:rock-forge-ga | name | Project Rock Forge | https://www.rockdalecitizen.com/news/rockdale-commissioners-deny-proje |
+| policy:OH:acton-conditional-moratorium-pledge | policy_type | conditional_moratorium_pledged | https://www.wvxu.org/2026-07-27/democrat-running-for-ohio-governor-cal |
+| policy:TX:hinojosa-moratorium-pledge | state | TX | https://www.datacenterdynamics.com/en/news/texas-governor-elect-gina-h |
+| local:GA:rockdale-county-data-center-moratorium | policy_type | moratorium | https://www.rockdalecitizen.com/news/rockdale-extends-data-center-mora |
+| new:trident-aurora-co | officials_opposed | True | https://www.coloradopolitics.com/2026/10/02/aurora-mayor-says-new-data |
+| new:rock-forge-ga | status | stopped | https://www.rockdalecitizen.com/news/rockdale-commissioners-deny-proje |
+| policy:TX:hinojosa-moratorium-pledge | policy_type | pledged_pause | https://www.datacenterdynamics.com/en/news/texas-governor-elect-gina-h |
+| local:CO:aurora-data-center-moratorium | policy_type | moratorium | https://sentinelcolorado.com/metro/aurora-city-council-passes-data-cen |
+| policy:GA:bottoms-pause-pledge | policy_type | pledged_pause | https://www.gpb.org/news/2026/12/09/gov-elect-keisha-lance-bottoms-pro |
+| policy:OH:acton-conditional-moratorium-pledge | policy_type | conditional_moratorium_pledged | https://ohiocapitaljournal.com/2026/12/11/ohio-gov-mike-dewine-calls-s |
 | new:wildcat-ridge-pa | status | stopped | https://www.wvia.org/news/local/2026-11-20/data-center-developer-appea |
+| policy:GA:bottoms-pause-pledge | state | GA | https://www.gpb.org/news/2026/11/09/in-georgia-data-centers-may-be-get |

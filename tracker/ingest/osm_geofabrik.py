@@ -132,7 +132,7 @@ def run(states: list[str], keep_pbf: bool = False, force: bool = False) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PBF_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path = OUT_DIR / "_manifest.json"
-    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     with net.client(timeout=600) as c:
         for st in states:
             url = f"{BASE}/{st}-latest.osm.pbf"

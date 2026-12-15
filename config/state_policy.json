@@ -1,14 +1,21 @@
 {
-  "_note": "State policy layer (brief section 4.2). Filled in Phase 3; every entry must cite primary sources.",
-  "as_of": null,
+  "_note": "State policy layer (brief section 4.2). Policies are gate-verified facts (targets policy:<ST>:<slug>); the build derives each state's headline status from them. This file only lists states that a research run searched without finding a statewide action (shown as 'none known'), with the date searched. Any other state without a policy shows as 'not reviewed yet'.",
   "status_values": [
     "in_effect_pause",
+    "existing_pause",
     "pledged_pause",
     "conditional_moratorium_pledged",
-    "existing_pause",
     "tax_incentive_pause",
+    "grid_energization_pause",
     "tightening_expected",
     "none_known"
   ],
-  "states": {}
+  "reviewed_none_found": {
+    "CO": "2026-12-14",
+    "IA": "2026-12-14",
+    "IN": "2026-12-14",
+    "MO": "2026-12-14",
+    "SC": "2026-12-14",
+    "TN": "2026-12-14"
+  }
 }

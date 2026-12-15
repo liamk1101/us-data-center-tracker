@@ -1,0 +1,12 @@
+{
+ "domain": "fayette-co-oh.com",
+ "publisher": "Fayette County, Ohio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.fayette-co-oh.com/disclaimer",
+ "evidence": "No clause on automated access found: Disclaimer and Privacy pages are placeholders ('Please contact us for information about our disclaimer').",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

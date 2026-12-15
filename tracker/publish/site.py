@@ -16,9 +16,11 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import yaml
+
 from tracker.config import CONFIG, PUBLISHED
 from tracker.geocode import FIPS_TO_USPS, USPS
-from tracker.models import ChangeLogEntry, Project, Source
+from tracker.models import ChangeLogEntry, Policy, Project, Source
 
 SCHEMA_VERSION = 1
 PIPELINE = {"planned", "under_construction"}
@@ -48,7 +50,7 @@ ATTRIBUTION = [
 ]
 
 
-def compact(p: Project) -> dict:
+def compact(p: Project | Policy) -> dict:
     d = p.model_dump(mode="json")
     return {k: v for k, v in d.items() if v is not None and v != [] and v != {}}
 
@@ -65,6 +67,11 @@ def public_source(s: Source) -> dict:
 
 def mw_of(p: Project) -> float | None:
     return p.mw_facility if p.mw_facility is not None else p.mw_it
+
+
+def is_restriction(lp: dict) -> bool:
+    """Counted as an active local moratorium or ban (ballot measures are listed but not counted)."""
+    return bool(lp["active"]) and lp["policy_type"] in ("ban", "moratorium")
 
 
 def summarize(projects: list[Project], today: date) -> dict:
@@ -93,7 +100,8 @@ def summarize(projects: list[Project], today: date) -> dict:
 
 
 def write(projects: list[Project], sources: dict[str, Source], changes: list[ChangeLogEntry], today: date,
-          context: dict | None = None, signals: list | None = None, local_policies: list | None = None) -> dict:
+          context: dict | None = None, signals: list | None = None, local_policies: list[Policy] | None = None,
+          state_layer: dict[str, dict] | None = None) -> dict:
     PUBLISHED.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     cited = {s for p in projects for s in p.sources}
@@ -104,19 +112,28 @@ def write(projects: list[Project], sources: dict[str, Source], changes: list[Cha
             cited.add(lt.source_id)
         for c in p.conflicts:
             cited.update(v.source_id for v in c.values)
+        for c in p.risk_components:
+            cited.update(c.evidence_source_ids)
     for c in changes:
         if c.source_id:
             cited.add(c.source_id)
-    state_policy = json.loads((CONFIG / "state_policy.json").read_text(encoding="utf-8"))
-    local_policies = local_policies or []
+    layer = state_layer or {}
+    for st in layer.values():
+        cited.update(s for a in st["actions"] for s in a["source_ids"])
+    for lp in local_policies or []:
+        cited.update(lp.source_ids)
+    local_policies = [compact(lp) for lp in local_policies or []]
+    risk_cfg = yaml.safe_load((CONFIG / "risk_config.yaml").read_text(encoding="utf-8"))
+    state_policy = {"states": layer, "status_values": json.loads(
+        (CONFIG / "state_policy.json").read_text(encoding="utf-8"))["status_values"]}
 
     states = {"US": {"name": "United States", "fips": None, **summarize(projects, today), "policy": None,
-                     "active_local_moratoria": sum(1 for lp in local_policies if lp.get("active"))}}
+                     "active_local_moratoria": sum(1 for lp in local_policies if is_restriction(lp))}}
     for usps, name in STATE_NAME.items():
         sp = [p for p in projects if p.state == usps]
         states[usps] = {"name": name, "fips": USPS[usps], **summarize(sp, today),
-                        "policy": state_policy.get("states", {}).get(usps),
-                        "active_local_moratoria": sum(1 for lp in local_policies if lp.get("state") == usps and lp.get("active"))}
+                        "policy": layer.get(usps),
+                        "active_local_moratoria": sum(1 for lp in local_policies if lp["state"] == usps and is_restriction(lp))}
 
     files = {
         "projects": "projects.json", "sources": "sources.json", "states": "states.json", "changes": "changes.json",
@@ -136,6 +153,8 @@ def write(projects: list[Project], sources: dict[str, Source], changes: list[Cha
     manifest = {
         "schema_version": SCHEMA_VERSION, "generated_at": now, "data_as_of": now, "last_checked": now,
         "files": files, "context": context or {"census_c30": None}, "attribution": ATTRIBUTION,
+        "risk": {"version": risk_cfg["version"], "limited_data_threshold": risk_cfg["limited_data_threshold"],
+                 "caps": {g: v["cap"] for g, v in risk_cfg["groups"].items()}, "tiers": risk_cfg["tiers"]},
     }
     (PUBLISHED / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True), encoding="utf-8")
     missing = [n for n in cited if n not in sources]

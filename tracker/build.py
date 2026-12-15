@@ -9,12 +9,13 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timezone
 
-from tracker import geo
+from tracker import geo, policies
 from tracker.config import MASTER
 from tracker.ingest import epoch, osm_features, pnnl_atlas
-from tracker.models import ChangeLogEntry, Project, Source, fact_fields
+from tracker.models import ChangeLogEntry, Policy, Project, Source, fact_fields
 from tracker.publish import site
 from tracker.resolve import campus
+from tracker.risk import engine
 from tracker.store import (CHANGE_LOG, PROJECTS, RESEARCH_FACTS, SourceRegistry, load_registry, read_jsonl, save_registry,
                            write_jsonl)
 
@@ -51,6 +52,23 @@ def diff_changes(old: dict[str, dict], new: list[Project], when: datetime) -> li
             if prev.get(k) != cur.get(k):
                 out.append(ChangeLogEntry(date=when, project_id=p.id, field=k, old=prev.get(k), new=cur.get(k),
                                           source_id=(p.field_sources.get(k) or [None])[0], applied_by="pipeline"))
+    return out
+
+
+def diff_policies(old: dict[str, dict], new: list[Policy], when: datetime) -> list[ChangeLogEntry]:
+    """Policy changes go in the same change log, with the policy id in place of a project id."""
+    out = []
+    for p in new:
+        prev, cur = old.get(p.id), p.model_dump(mode="json")
+        first = (p.source_ids or [None])[0]
+        if prev is None:
+            out.append(ChangeLogEntry(date=when, project_id=p.id, field="(record)", new="created", source_id=first,
+                                      applied_by="research_run"))
+            continue
+        for k in ("policy_type", "scope", "start_date", "end_date", "duration", "exemption", "min_mw", "active"):
+            if prev.get(k) != cur.get(k):
+                out.append(ChangeLogEntry(date=when, project_id=p.id, field=k, old=prev.get(k), new=cur.get(k),
+                                          source_id=(p.field_sources.get(k) or [first])[0], applied_by="research_run"))
     return out
 
 
@@ -111,6 +129,11 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
                          "reason": f"outside the 50 states and DC (state {p.state or 'unknown'}); not mapped"})
     projects = keep
 
+    pols, n = policies.build(read_jsonl(RESEARCH_FACTS), reg.by_id, today)
+    notes += n
+    layer = policies.state_layer(pols)
+    engine.apply(projects, pols, reg.by_id, today, set(layer))
+
     gaps = {p.id: provenance_gaps(p) for p in projects}
     gaps = {k: v for k, v in gaps.items() if v}
     if gaps:
@@ -132,21 +155,27 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
     # The first load of a state's OpenStreetMap extract is a bulk load too: its pipeline changes in that
     # state are not logged as news. Later changes from the same extract are.
     osm_now = osm_features.loaded_states()
-    seen = set(json.loads(OSM_SEEN.read_text())) if OSM_SEEN.exists() else set(osm_now)
+    seen = set(json.loads(OSM_SEEN.read_text(encoding="utf-8"))) if OSM_SEEN.exists() else set(osm_now)
     first_load = osm_now - seen
     if first_load:
         state_of = {p.id: p.state for p in projects}
         new_changes = [c for c in new_changes if c.applied_by != "pipeline" or state_of.get(c.project_id) not in first_load]
     OSM_SEEN.write_text(json.dumps(sorted(osm_now | seen)), encoding="utf-8")
+    pol_changes = diff_policies({r["id"]: r for r in read_jsonl(policies.POLICIES)}, pols, now)
+    for c in pol_changes:
+        c.applied_by = fact_by.get(c.source_id, c.applied_by)
+    new_changes += pol_changes
     if new_changes:
         changes += new_changes
         write_jsonl(CHANGE_LOG, changes, key=lambda c: (c.date.isoformat(), c.project_id, c.field))
 
     write_jsonl(PROJECTS, projects, key=lambda p: p.id)
+    write_jsonl(policies.POLICIES, pols, key=lambda p: p.id)
     reg.save()
     save_registry(registry)
     (MASTER / "held_back.json").write_text(json.dumps(sorted(held, key=lambda h: h["key"]), indent=1), encoding="utf-8")
 
-    res = site.write(projects, reg.by_id, changes, today)
+    res = site.write(projects, reg.by_id, changes, today, state_layer=layer,
+                     local_policies=[p for p in pols if p.level == "local"])
     return {"features": len(feats), "projects": len(projects), "held_back": len(held), "notes": notes,
             "missing_sources": res["missing_sources"], "us": res["states"]["US"]}

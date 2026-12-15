@@ -1,6 +1,6 @@
 # Methodology
 
-How the tracker builds its records and numbers. The risk indicator and its backtest are added in Phase 3.
+How the tracker builds its records, numbers and risk indicator. The backtest has its own page: [BACKTEST.md](BACKTEST.md).
 
 ## What a record is
 
@@ -92,6 +92,61 @@ When the buildings in one campus carry different statuses in the same source, th
 
 Only metadata and an evidence excerpt of under 30 words are stored for each source. The site shows a quote only when the excerpt is under 15 words. Article text is never republished.
 
-## Risk indicator and backtest
+## State policies and local restrictions
 
-These are added in Phase 3. The risk indicator will be a rule-based score from 0 to 100, not a probability, with weights in [`config/risk_config.yaml`](../config/risk_config.yaml). Every point will cite evidence, and unknown inputs will score 0 and lower `data_completeness`.
+A policy is a record of its own with its own sources: a state action (`policy:TX:...`) or a local ban, moratorium or ballot measure (`local:OH:...`). Policies pass through the same gate as project facts, and a state policy needs a Tier 1 source or two independent ones.
+
+- **Headline.** A state shows its strongest active action, in this order: statewide pause in effect, pause for some projects, pledged pause, conditional moratorium, tax incentive paused or ended, large-load connections paused, rules tightening. Every action on record is listed under it.
+- **"No statewide action found"** appears only for states a research run actually searched, with the date. Other states show "not reviewed yet".
+- **Pledges** count only when made or held by a sitting governor or governor-elect.
+- **Active or not.** A policy stops counting after its stated end. If a source gives only a length ("180 days"), it stops counting when that time has run from the start date, and the site says no extension is on record. With no stated start, the time runs from the day the source was read, which is the latest it can have begun. A proposed measure is listed but does not count until it is in force. The site never shows a computed end date as if a source had stated it.
+- **Coverage is by name, never by distance.** A township's moratorium covers projects whose sources place them in that township. A county's covers its unincorporated area: a project in an incorporated city or town is not counted, because that place zones for itself. If a project's municipality is unknown, a municipal restriction is not applied to it.
+- **The list is not complete.** There is no national register of local moratoria. "None on record" is not proof there is none.
+
+## Risk indicator
+
+A rule-based score from 0 to 100 for planned and under-construction projects. **It is not a probability.** Operating projects show "n/a" and stopped projects show their outcome. Weights, caps and tiers are in [`config/risk_config.yaml`](../config/risk_config.yaml); the rules are in `tracker/risk/engine.py`.
+
+Tiers: 0–24 Low, 25–49 Elevated, 50–74 High, 75–100 Critical. Low has no ring.
+
+### Principles
+
+1. **No source, no points.** Every component lists the sources behind it.
+2. **Unknown is not safe.** A fact no source states scores 0 (or the lowest value that fits what is known), is listed under "Not known", and lowers data completeness. Below 50% the tier is labeled "limited data". Read a Low score with limited data as "not enough is known".
+3. **Unverified news never adds points.**
+
+**Data completeness** is the share of ten inputs that a source states: state policy, local policy, zoning path, approval status, opposition or litigation, end user, site control, power supply, permit applications, and dated milestones.
+
+### Factors
+
+| Group (cap) | Factor | Points | Applied when a source shows |
+|---|---|---|---|
+| State policy (25) | Statewide pause in effect | 25 | an order or law now pausing approvals |
+| | Existing state pause applies | 20 | a pause for a class of project this one belongs to. If it depends on size and no source gives the size, it is not applied and state policy counts as unknown. |
+| | Pause pledged | 15 | a pledge by the governor or governor-elect, no order yet |
+| | Conditional moratorium | 12 | pledged or in effect until conditions are met |
+| | Tax incentive paused or ended | 5 | |
+| | Rules tightening | 3 | |
+| | *Half the state points* | ×0.5 | every state permit on record is issued **and** power is secured |
+| Local (30) | Ban covers the site | 30 | |
+| | Active moratorium | 20 | it covers the site. If it applies only above a size no source gives, it is not applied. It counts at the exempt rate when the project is already approved and no source says whether approved projects are covered, or when it covers only projects that need a board vote and no source says whether this one does. In each case local policy counts as unknown. |
+| | Ban or moratorium, project exempt or coverage unclear | 8 | the text exempts pending, approved or by-right projects, or the project is already under construction |
+| | Discretionary approval not granted | 10 | it needs a rezoning, conditional use permit or annexation, and a source puts it at the announced or application stage. If no source gives a stage, approval status is unknown and adds nothing. |
+| | Earlier denial or withdrawal | 8 | at this site, or a stopped record of the same developer in the same county |
+| | Ballot measure | 10 | passed or pending, when it is not itself a ban |
+| Opposition and legal (20) | Organized opposition group | 8 | a named or clearly described group |
+| | Officials oppose | 10 | an opposing vote, resolution or public statement |
+| | Litigation pending | 8 | a suit or appeal not described as dismissed, settled or resolved |
+| Fundamentals (25) | No disclosed end user | 8 | a source **says** the end user is not named. Silence in the sources is "unknown". |
+| | No site control | 6 | a source says the land is not bought or under contract. A purchase contract or option counts as control. |
+| | Power not secured | 8 | power is in queue, not arranged or paused, or a grid operator's pause covers the project's grid |
+| | No application filed | 3 | announced only, with no application or permit on record |
+| | No milestone in 18+ months | 6 | the latest dated milestone, permit or status document is more than 18 months old. A date given only as a month or year counts from the end of that period. Map-extract dates do not count. |
+| Mitigants | Under construction with power confirmed | −10 | power is on, or is secured with a stated date |
+| | By-right zoning | −5 | |
+
+Each factor counts once. When a group exceeds its cap, the largest factors count first and the detail panel shows what was cut. The total never goes below 0 or above 100.
+
+### Tuning
+
+Change a weight only in `config/risk_config.yaml`, raise `version`, write the reason in [BACKTEST.md](BACKTEST.md), and rerun `python -m tracker backtest`.

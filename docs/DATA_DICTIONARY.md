@@ -47,10 +47,14 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 | `announced_date`, `application_date`, `approval_date`, `construction_start_date`, `construction_end_date` | date | Each has a matching `*_is_expected` bool (true = forecast, false = actual) and `*_precision` (`day`, `month` or `year`). A month or year is stored as the first day of the period and shown without a day. |
 | `zoning_path` | enum | `by_right` · `rezoning` · `conditional_use` · `annexation` · `unknown`. |
 | `permits[]` | list | `{type, agency, status, date, source_id}`. |
-| `utility`, `iso_rto`, `interconnection_status`, `energization_status`, `site_control` | string / enum | |
+| `utility`, `iso_rto`, `interconnection_status`, `energization_status`, `site_control` | string / enum | `site_control`: `owned` · `under_contract` · `none` (a source says the land is not bought or under contract) · `unknown`. |
 | `local_moratorium_ids[]` | list | Ids in `policies.json`. |
 | `opposition_groups[]`, `litigation[]`, `officials_opposed` | | `litigation` items: `{description, status, date, source_id}`. |
-| `risk_score`, `risk_tier`, `risk_components[]`, `data_completeness` | | Phase 3. `null` until then. Tier: `low` · `elevated` · `high` · `critical`. Components: `{factor, group, points, evidence_source_ids, note}`. |
+| `risk_score`, `risk_tier`, `risk_components[]`, `data_completeness` | | Planned and under-construction projects only; missing otherwise. Tier: `low` · `elevated` · `high` · `critical`. Components: `{factor, group, points, evidence_source_ids, note}`; their points add up to the score. Rules: METHODOLOGY. |
+| `risk_unknown_inputs[]` | list | Scoring inputs no source states. `data_completeness` = 1 − (length ÷ 10). |
+| `power_status` | enum | `energized` · `secured` · `in_queue` · `not_secured` · `paused` |
+| `energization_date` | date | With `_is_expected` and `_precision`, like the other dates. |
+| `prior_denial` | text | An earlier denial or withdrawal at this site, or of this developer in this jurisdiction. |
 | `signals[]`, `possible_stop` | | Phase 4. Signal ids in `signals.json`; `possible_stop` shows the "Possible stop: unverified" flag. |
 | `field_sources` | object | `{field_name: [source_id, ...]}` for every non-null fact. Drives the superscript links. |
 | `sources[]` | list | All source ids this record cites. |
@@ -72,7 +76,10 @@ Python models: [`tracker/models.py`](../tracker/models.py). Two rules apply to e
 
 - `changes.json`: `{"changes": [ChangeLogEntry]}` with `{date, project_id, field, old, new, source_id, applied_by}`; `applied_by` is `pipeline`, `research_run` or `human`.
 - `signals.json`: `{"signals": [Signal]}` (Phase 4): `{id, url, outlet, date, headline, keyword_class, matched_project_ids, match_confidence, kind}`. Always shown as **unverified**.
-- `policies.json`: `{"state_policy": {...}, "local": [JurisdictionPolicy]}` (Phase 3).
+- `policies.json`: `{"state_policy": {"states": {USPS: StatePolicy}, "status_values": [...]}, "local": [PolicyAction]}`.
+  - `StatePolicy` = `{status, scope, effective_date, end_date, as_of, source_ids, actions: [PolicyAction]}`. `status` is the strongest active action; `none_known` means searched, nothing found; a state that is missing has not been reviewed.
+  - `PolicyAction` = `{id, level, state, policy_type, jurisdiction, fips, county_fips, scope, start_date, end_date, duration, exemption[], min_mw, active, active_note, source_ids}`. `active` is worked out from the stated dates on the build date; `active_note` says why when it is false.
+  - In `changes.json`, a policy change carries the policy id in `project_id`.
 
 ## `geo/`
 

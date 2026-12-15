@@ -157,7 +157,8 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
   position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,0.94); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 8px 10px; font-size: 12px; box-shadow: 0 2px 8px rgba(16,24,40,0.06);
 }
-.legend-title { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; }
+.legend-title { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); cursor: pointer; }
+.legend details[open] .legend-title { margin-bottom: 4px; }
 .legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .lg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -189,15 +190,22 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .reasons { margin: 3px 0 0; padding-left: 16px; }
 
 /* State panel */
-.side-panel { width: 440px; flex: none; display: flex; flex-direction: column; gap: 10px; overflow: hidden; max-height: calc(100vh - 220px); min-height: 520px; }
+.side-panel { width: 440px; flex: none; display: flex; flex-direction: column; gap: 10px; overflow-x: hidden; overflow-y: auto; max-height: calc(100vh - 220px); min-height: 520px; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; }
 .panel-head h2 { margin: 0; font-size: 20px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.card { flex: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
 .card h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink-2); }
+.policy-head { font-weight: 600; margin-bottom: 4px; }
+.policy-list li { padding: 5px 0; border-bottom: 1px dashed #edf0f3; }
+.policy-list li:last-child { border-bottom: 0; }
+.policy-list .inactive { color: var(--muted); }
+.local-list { flex-basis: 100%; }
+.local-list summary { cursor: pointer; color: var(--accent); }
 .card h4 { margin: 8px 0 2px; font-size: 12px; color: var(--ink-2); }
 .card-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .big { font-size: 20px; }
-.table-card { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+/* The table keeps its own space; a long policy list makes the panel scroll instead of hiding it. */
+.table-card { flex: 1 0 240px; display: flex; flex-direction: column; min-height: 240px; }
 .table-wrap { overflow: auto; flex: 1; }
 table.projects { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.projects th { position: sticky; top: 0; background: var(--panel); text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6px; font-weight: 600; }
@@ -273,9 +281,13 @@ ol.timeline { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 5
   .side-panel { width: 360px; }
 }
 @media (max-width: 860px) {
-  .layout { flex-direction: column; }
-  .map-wrap { min-height: 460px; }
+  /* The page scrolls as one; a fixed-height body would draw the footer over the state panel. */
+  body { height: auto; }
+  .layout { flex: none; flex-direction: column; }
+  .map-wrap { flex: none; height: 460px; }
   .side-panel { width: auto; max-height: none; min-height: 0; }
+  .table-card { flex: none; }
+  .table-wrap { max-height: 70vh; }
   .search input { width: 200px; }
   .drawer { width: 100vw; }
   .legend { font-size: 11px; padding: 6px 8px; }

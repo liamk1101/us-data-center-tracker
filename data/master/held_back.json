@@ -52,6 +52,14 @@
   "reason": "no address in Epoch data; location not stated"
  },
  {
+  "key": "new:rock-forge-ga",
+  "reason": "incomplete research record: missing ['status']"
+ },
+ {
+  "key": "new:trident-aurora-co",
+  "reason": "incomplete research record: missing ['status', 'state']"
+ },
+ {
   "key": "new:wildcat-ridge-pa",
   "reason": "incomplete research record: missing ['status']"
  },

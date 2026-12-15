@@ -46,7 +46,7 @@ def loaded_states() -> set[str]:
     mpath = DIR / "_manifest.json"
     if not mpath.exists():
         return set()
-    manifest = json.loads(mpath.read_text())
+    manifest = json.loads(mpath.read_text(encoding="utf-8"))
     return {_usps(slug) for slug, meta in manifest.items() if "error" not in meta and (DIR / f"{slug}.jsonl").exists()}
 
 
@@ -54,7 +54,7 @@ def load() -> tuple[list[Feature], list[Source]]:
     mpath = DIR / "_manifest.json"
     if not mpath.exists():
         return [], []
-    manifest = json.loads(mpath.read_text())
+    manifest = json.loads(mpath.read_text(encoding="utf-8"))
     src = source_for(manifest)
     feats = []
     for slug, meta in sorted(manifest.items()):

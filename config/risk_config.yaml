@@ -2,7 +2,7 @@
 # with a written rationale in docs/METHODOLOGY.md. The score is rule-based, 0-100. It is NOT a probability.
 # Applies only to planned and under_construction projects. Every point needs a cited source.
 
-version: 0
+version: 1
 applies_to_status: [planned, under_construction]
 
 groups:
@@ -46,6 +46,10 @@ groups:
 mitigants:
   under_construction_energization_confirmed: -10
   by_right_zoning_confirmed: -5
+
+# Companies that build data centers for their own use. When one is a project's developer, operator or owner,
+# the end user counts as known (0 points). First significant word of the company name, lower case.
+self_use_operators: [amazon, aws, vadata, google, microsoft, meta, facebook, apple, oracle, xai, openai]
 
 tiers:   # inclusive lower bounds
   low: 0

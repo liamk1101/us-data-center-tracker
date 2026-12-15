@@ -24,7 +24,7 @@
  "context": {
   "census_c30": null
  },
- "data_as_of": "2026-12-15T02:45:54+00:00",
+ "data_as_of": "2026-12-15T05:20:00+00:00",
  "files": {
   "changes": "changes.json",
   "geo_counties": "geo/counties.topo.json",
@@ -35,7 +35,23 @@
   "sources": "sources.json",
   "states": "states.json"
  },
- "generated_at": "2026-12-15T02:45:54+00:00",
- "last_checked": "2026-12-15T02:45:54+00:00",
+ "generated_at": "2026-12-15T05:20:00+00:00",
+ "last_checked": "2026-12-15T05:20:00+00:00",
+ "risk": {
+  "caps": {
+   "fundamentals": 25,
+   "local": 30,
+   "opposition_legal": 20,
+   "state_policy": 25
+  },
+  "limited_data_threshold": 0.5,
+  "tiers": {
+   "critical": 75,
+   "elevated": 25,
+   "high": 50,
+   "low": 0
+  },
+  "version": 1
+ },
  "schema_version": 1
 }

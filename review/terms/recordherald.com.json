@@ -1,0 +1,12 @@
+{
+ "domain": "recordherald.com",
+ "publisher": "Record-Herald (Washington Court House, Ohio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.recordherald.com/privacy-policy/",
+ "evidence": "No terms of use found (terms paths 404); privacy policy has no clause on automated access or commercial use.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -157,3 +157,32 @@ def test_disclosed_and_estimated_cost_kept_apart(projects):
 def test_attribution_present(manifest):
     text = " ".join(a["text"] for a in manifest["attribution"])
     assert "OpenStreetMap" in text and "ODbL" in text and "Epoch AI" in text and "CC BY" in text
+
+
+def test_risk_only_on_pipeline_and_fully_evidenced(projects, sources):
+    for p in projects:
+        if p.status not in PIPELINE:
+            assert p.risk_score is None and p.risk_tier is None and not p.risk_components, p.id
+            continue
+        assert p.risk_score is not None and 0 <= p.risk_score <= 100, p.id
+        assert p.data_completeness is not None and 0 <= p.data_completeness <= 1
+        for c in p.risk_components:
+            assert c.evidence_source_ids, (p.id, c.factor)
+            assert all(s in sources for s in c.evidence_source_ids), (p.id, c.factor)
+        total = sum(c.points for c in p.risk_components)
+        assert abs(max(0, min(100, total)) - p.risk_score) < 0.11, (p.id, total, p.risk_score)
+
+
+def test_policies_are_sourced(sources):
+    pol = load("policies.json")
+    for usps, st in pol["state_policy"]["states"].items():
+        assert usps in STATE_NAME and st["status"] in pol["state_policy"]["status_values"]
+        if st["status"] != "none_known":
+            assert st["source_ids"], usps
+        for a in st["actions"]:
+            assert a["source_ids"] and all(s in sources for s in a["source_ids"]), a["id"]
+    ids = {x["id"] for x in pol["local"]}
+    for x in pol["local"]:
+        assert x["source_ids"] and all(s in sources for s in x["source_ids"]), x["id"]
+    for p in load("projects.json")["projects"]:
+        assert set(p.get("local_moratorium_ids", [])) <= ids

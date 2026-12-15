@@ -1,4 +1,4 @@
-import type { Project, RiskTier, Status } from './types';
+import type { PolicyAction, Project, RiskTier, Status } from './types';
 
 export const NOT_DISCLOSED = 'Not disclosed';
 
@@ -121,6 +121,79 @@ export function humanize(s: string | null | undefined): string {
   if (!s) return '';
   const t = s.replace(/_/g, ' ');
   return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+export const POLICY_LABEL: Record<string, string> = {
+  in_effect_pause: 'Statewide pause in effect',
+  existing_pause: 'Pause in effect for some projects',
+  pledged_pause: 'Pause pledged, no order yet',
+  conditional_moratorium_pledged: 'Conditional moratorium pledged or in effect',
+  tax_incentive_pause: 'Tax incentive paused or ended',
+  grid_energization_pause: 'New large-load connections paused',
+  tightening_expected: 'Utility or permitting rules tightening',
+  none_known: 'No statewide action found',
+  ban: 'Ban',
+  moratorium: 'Moratorium',
+  ballot_measure_passed: 'Ballot measure passed',
+  ballot_measure_pending: 'Ballot measure pending',
+};
+
+export const FACTOR_LABEL: Record<string, string> = {
+  statewide_pause_in_effect: 'Statewide pause in effect',
+  pause_pledged_by_governor: 'Statewide pause pledged by governor or governor-elect',
+  conditional_moratorium: 'Conditional statewide moratorium pledged or in effect',
+  existing_state_pause_applies: 'Existing state pause applies',
+  state_tax_incentive_pause: 'State tax incentive paused or ended',
+  utility_or_permitting_tightening: 'Utility or permitting rules tightening',
+  local_ban_covers_site: 'Local ban covers the site',
+  local_moratorium_active: 'Active local moratorium',
+  local_moratorium_grandfathered_or_exempt: 'Local moratorium or ban, project exempt or coverage unclear',
+  discretionary_approval_not_granted: 'Needs a discretionary approval not yet granted',
+  prior_denial_or_withdrawal: 'Earlier denial or withdrawal',
+  local_ballot_measure_restricting: 'Local ballot measure restricting data centers',
+  organized_opposition_group: 'Organized opposition group',
+  opposing_resolution_or_officials: 'Officials oppose, or an opposing resolution passed',
+  litigation_pending: 'Litigation pending',
+  no_disclosed_end_user: 'No disclosed end user',
+  no_site_control: 'Developer does not control the site',
+  power_not_secured: 'Power not secured',
+  no_permit_application: 'No application filed (announcement only)',
+  no_milestone_18_months: 'No documented milestone in 18+ months',
+  under_construction_energization_confirmed: 'Under construction with power confirmed',
+  by_right_zoning_confirmed: 'By-right zoning confirmed',
+};
+
+export const INPUT_LABEL: Record<string, string> = {
+  state_policy: 'state policy',
+  local_policy: 'local moratorium or ban',
+  zoning_path: 'zoning path',
+  approval_status: 'approval status',
+  opposition: 'opposition or litigation',
+  end_user: 'end user',
+  site_control: 'site control',
+  power_status: 'power supply',
+  application_status: 'permit applications',
+  milestones: 'dated milestones',
+};
+
+export const policyLabel = (t: string | null | undefined) => (t ? (POLICY_LABEL[t] ?? humanize(t)) : '');
+export const factorLabel = (f: string) => FACTOR_LABEL[f] ?? humanize(f);
+
+const EXEMPTION_LABEL: Record<string, string> = { by_right_projects: 'projects that need no board vote (by right)' };
+
+/** "from Jul 1, 2026 to Apr 2027; stated duration one year; pending applications exempt" */
+export function policyWhen(m: PolicyAction): string {
+  const start = m.start_date ? fmtDateP(m.start_date, m.start_date_precision) : '';
+  return [
+    start ? `${m.start_date_is_expected ? 'expected ' : ''}from ${start}` : '',
+    m.end_date ? `until ${fmtDateP(m.end_date, m.end_date_precision)}` : '',
+    m.duration && !m.end_date ? `stated duration ${m.duration}` : '',
+    m.min_mw ? `applies at ${fmtNum(m.min_mw)} MW and above` : '',
+    (m.exemption ?? []).length ? `does not cover ${(m.exemption ?? []).map((e) => EXEMPTION_LABEL[e] ?? humanize(e).toLowerCase()).join(' or ')}` : '',
+    m.active === false ? (m.active_note ?? 'not active') : '',
+  ]
+    .filter(Boolean)
+    .join('; ');
 }
 
 export function projectMW(p: Project): number | null {

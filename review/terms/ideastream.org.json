@@ -1,0 +1,12 @@
+{
+ "domain": "ideastream.org",
+ "publisher": "Ideastream Public Media",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.ideastream.org/terms-of-use",
+ "evidence": "robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

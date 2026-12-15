@@ -28,13 +28,14 @@ from tracker.config import allowlist
 from tracker.verify import textmatch as tm
 
 MAX_EXCERPT_WORDS = 29
-STRICT_FIELDS = {"cost_disclosed_usd", "state_policy"}
+STRICT_FIELDS = {"cost_disclosed_usd"}   # plus status=stopped and state policies: see _needs_strict
 MONEY_FIELDS = {"cost_disclosed_usd", "cost_estimate_usd"}
 DATE_FIELDS = {"announced_date", "application_date", "approval_date", "construction_start_date",
-               "construction_end_date", "decision_date", "cost_announced_date", "status_as_of"}
-NUMBER_FIELDS = {"cost_disclosed_usd", "mw_it", "mw_facility", "sq_ft", "acres", "buildings"}
+               "construction_end_date", "decision_date", "cost_announced_date", "status_as_of", "energization_date",
+               "start_date", "end_date"}
+NUMBER_FIELDS = {"cost_disclosed_usd", "mw_it", "mw_facility", "sq_ft", "acres", "buildings", "min_mw"}
 NAME_FIELDS = {"name", "developer", "operator", "owner", "end_user", "aliases", "opposition_groups",
-               "municipality", "county"}
+               "municipality", "county", "jurisdiction"}
 REQUIRED_NEW = {"name", "status", "state"}
 
 # Fields a proposal may set. Coordinates come only from geocoding a stated address or place; risk,
@@ -48,10 +49,39 @@ PROPOSABLE = {
     "announced_date", "application_date", "approval_date", "construction_start_date", "construction_end_date",
     "decision_date", "zoning_path", "permits", "utility", "iso_rto", "interconnection_status",
     "energization_status", "site_control", "opposition_groups", "litigation", "officials_opposed",
+    "power_status", "energization_date", "prior_denial", "end_user_disclosed",
 }
+# State policies ("policy:TX:slug") and local bans, moratoria and ballot measures ("local:OH:slug").
+POLICY_PREFIXES = ("policy:", "local:")
+POLICY_FIELDS = {"policy_type", "state", "jurisdiction", "scope", "start_date", "end_date", "duration", "exemption", "min_mw"}
+POLICY_TYPES = {
+    "policy": {
+        "in_effect_pause": r"moratori|paus|halt|freez|froze|suspen|\bban\b",
+        "existing_pause": r"moratori|paus|halt|freez|froze|suspen|\bban\b",
+        "pledged_pause": r"(?=.*(moratori|paus|halt|freez|suspen|\bban\b))(?=.*(pledg|promis|vow|\bwill\b|\bwould\b|plan|call|propos|campaign|support|intend|said|wants?))",
+        "conditional_moratorium_pledged": r"(?=.*(moratori|paus|halt|freez|suspen|\bban\b))(?=.*(unless|until|condition|\bif\b|require|while|passes|adopt))",
+        "tax_incentive_pause": r"(?=.*(tax|incentive|abatement|exemption|credit))(?=.*(paus|halt|freez|froze|repeal|suspen|\bend(s|ed|ing)?\b|sunset|eliminat|stop|expire|cancel|revok|terminat))",
+        "tightening_expected": r"rule|tariff|impos\w* .{0,60}\btax|permit|requir|standard|\bcosts?\b|rate class|guard|regulat|legislat|order|law\b|\bact\b|bill\b",
+        "grid_energization_pause": r"(?=.*(energiz|interconnect|connect|large.?load))(?=.*(paus|halt|suspen|freez|stop|moratori))",
+    },
+    "local": {
+        "ban": r"\bban(s|ned|ning)?\b|prohibit|remov|no longer (allow|permit)|not (be )?(allow|permit)|eliminat|outlaw|bar(s|red)?\b|strik",
+        "moratorium": r"moratori|paus|suspen|halt|freez",
+        "ballot_measure_passed": r"(?=.*(vot|ballot|measure|referend|issue|proposition|charter|initiative|question))(?=.*(pass|approv|back|adopt|favor|yes|support|reject|overturn|repeal))",
+        "ballot_measure_pending": r"(?=.*(vot|ballot|measure|referend|issue|proposition|charter|initiative|petition|question))",
+    },
+}
+EXEMPTION_CUES = {
+    "pending_applications": r"(pending|filed|submitted|already|existing|prior|previous|current|in.process|before).*(applic|propos|project|plan|request|review)|(applic|propos|project).*(pending|already|filed|submitted|existing|exempt|not affect|grandfather|vested)|not (yet )?(submitted|filed|applied)",
+    "approved_projects": r"approv|permitted|entitle|vested|grandfather|exempt|already",
+    "under_construction": r"construct|being built|under way|underway|build",
+    "by_right_projects": r"by.right|administrative|permitted use|(no|not|without) .{0,30}(rezoning|legislative|special exception)",
+}
+_NUM_UNIT = re.compile(r"(?P<n>\d+|[a-z]+(?:-[a-z]+)?)[ -](?P<u>day|week|month|year)s?\b")
 NAME_FIELDS = NAME_FIELDS | {"utility", "iso_rto"}
 # Dates that may lie in the future when they are stated as expected.
-EXPECTABLE = {"announced_date", "application_date", "approval_date", "construction_start_date", "construction_end_date"}
+EXPECTABLE = {"announced_date", "application_date", "approval_date", "construction_start_date", "construction_end_date",
+              "energization_date", "start_date"}
 FORWARD_CUE = re.compile(
     r"expect|anticipat|plan|schedul|slated|target|projected|estimat|aim|goal|\bwill\b|\bwould\b|\bcould\b"
     r"|\bby\b|set to|on track|to be (complete|finish|operational|online|built|done)|hope|intend|propos|is to\b|are to\b"
@@ -69,7 +99,8 @@ ENUMS = {
     },
     "stage": {
         "announced": r"announc|unveil|plan|propos|reveal",
-        "application_filed": r"appl(y|ied|ication)|filed|submit|request|petition|sought|seek",
+        "application_filed": r"appl(y|ied|ication)|filed|submit|request|petition|sought|seek"
+                             r"|(rezoning|permit|case|docket) (#|no\.?|number) ?\w*\d",          # a numbered case was filed
         "approved": r"approv|grant|passed|\bvot|authoriz|okay|green.?light|sign(ed)? off",
         "permits_issued": r"permit|issu|licens",
         "site_work": r"site work|grading|clear|excavat|broke ground|groundbreak|ground|dirt|earthwork|site prep|construct",
@@ -85,6 +116,17 @@ ENUMS = {
     "site_control": {
         "owned": r"purchas|bought|acquir|\bowns?\b|owned|closed on|\bsale\b|\bsold\b|deed",
         "under_contract": r"contract|option|agreement to (buy|purchase)|under agreement|pending sale",
+        "none": r"(not|never|n't|has yet to|without|no) .{0,40}(purchas|b(ought|uy)|acquir|clos|own|contract|option|land)|not (yet )?(own|control)",
+    },
+    "power_status": {
+        "energized": r"energiz|power(ed)? (on|up)|online|in service|receiving power",
+        "secured": r"secur|approv|sign|agreement|contract|executed|reserved|guarantee|commit",
+        "in_queue": r"queue|study|studies|request|appl(y|ied|ication)|pending|under review|await",
+        "not_secured": r"(not|no|never|n't|without|yet to|lack).{0,60}(power|electric|energy|utilit|interconnect|capacity|agreement|service)",
+        "paused": r"paus|halt|suspen|freez|on hold",
+    },
+    "end_user_disclosed": {
+        "False": r"(\bnot\b|n't|declin|refus|\bwithout\b|\bnever\b|\bno\b|yet to).{0,60}(disclos|\bnam(e|ed|ing)\b|identif|reveal|tenant|end.?user|occupan|customer|operator|who (would|will))|undisclosed|unnamed|unidentified|speculative|\bspec\b|confidential|non.?disclosure",
     },
 }
 US_STATES = {
@@ -127,6 +169,8 @@ class Change:
     notes: str = ""
     expected: bool = False      # a date the source states as expected / planned, not yet happened
     pub_date_precision: str = "day"
+    fact_date: date | None = None     # when the fact became true (used by the backtest to exclude hindsight)
+    date_excerpt: str = ""            # passage that states fact_date, when the main excerpt does not
 
 
 @dataclass
@@ -174,9 +218,9 @@ def classify(url: str) -> tuple[str, int | None, str]:
         for d in t.get("domains", []) + t.get("extra_domains", []) + t.get("company_domains", []):
             if _match(host, d["domain"]):
                 return "tier", tier, d.get("automated_access", "unknown")
-        for suf in t.get("domain_suffixes", []):
-            if host.endswith(suf):
-                return "tier", tier, "allowed"
+        if any(host.endswith(suf) for suf in t.get("domain_suffixes", [])) or \
+                any(re.search(pat, host) for pat in t.get("host_patterns", [])):
+            return "tier", tier, "allowed"
     return "unlisted", None, "unknown"
 
 
@@ -203,8 +247,29 @@ def check_value(ch: Change, today: date | None = None) -> tuple[bool, str | None
     notes = []
     v, e = ch.value, ch.excerpt
     today = today or date.today()
-    if ch.field not in PROPOSABLE:
-        return False, f"field {ch.field!r} cannot be proposed", notes
+    policy = ch.target.startswith(POLICY_PREFIXES)
+    if ch.field not in (POLICY_FIELDS if policy else PROPOSABLE):
+        return False, f"field {ch.field!r} cannot be proposed for {ch.target.split(':')[0]!r} targets" if policy \
+            else f"field {ch.field!r} cannot be proposed", notes
+    if policy and not re.fullmatch(r"(policy|local):[A-Z]{2}:[a-z0-9][a-z0-9-]*", ch.target):
+        return False, "policy targets look like policy:TX:short-name or local:OH:short-name", notes
+    if ch.fact_date:
+        if ch.fact_date > today:
+            return False, "fact_date is in the future", notes
+        ok, note = tm.date_in(ch.fact_date, f"{e} {ch.date_excerpt}", ch.pub_date)
+        if not ok:
+            return False, f"fact_date {ch.fact_date} is not stated in the excerpt or date_excerpt", notes
+        if note:
+            notes.append("fact_date: " + note)
+        if ch.pub_date and ch.pub_date_precision == "day" and ch.fact_date > ch.pub_date:
+            return False, "fact_date is after the publication date", notes
+    if policy and ch.field in ("policy_type", "duration", "exemption", "state", "scope"):
+        return _check_policy_value(ch, notes)
+    if policy and ch.field == "end_date":      # "until April 2027" is a stated end, not a forecast
+        d, prec = parse_date_value(v)
+        ok = {"day": lambda: tm.date_in(d, e, ch.pub_date)[0], "month": lambda: tm.month_year_in(d.year, d.month, e),
+              "year": lambda: tm.year_in(d.year, e)}[prec]()
+        return ok, None if ok else f"date {v} not found in excerpt", notes
     if ch.expected and ch.field not in EXPECTABLE:
         return False, f"{ch.field} cannot be marked expected", notes
     if ch.field in DATE_FIELDS:
@@ -237,6 +302,8 @@ def check_value(ch: Change, today: date | None = None) -> tuple[bool, str | None
         return ok, None if ok else f"number {v} not found in excerpt", notes
     if ch.field in ENUMS:
         cues = ENUMS[ch.field]
+        if ch.field == "end_user_disclosed":   # proposed only as false: "true" follows from a named end user
+            v = str(v).capitalize()
         if v not in cues:
             return False, f"{ch.field} must be one of {sorted(cues)}", notes
         if not re.search(cues[v], tm.norm(e)):
@@ -249,6 +316,10 @@ def check_value(ch: Change, today: date | None = None) -> tuple[bool, str | None
         if not (re.search(rf"\b{name.lower()}\b", tm.norm(e)) or re.search(rf"\b{v}\b", e)):
             return False, f"excerpt does not name {name}", notes
         return True, None, notes
+    if ch.field == "prior_denial":
+        if not isinstance(v, str) or not re.search(ENUMS["status"]["stopped"] + r"|fail", tm.norm(e)):
+            return False, "prior_denial needs text and an excerpt that states an earlier denial or withdrawal", notes
+        return tm.digits_in_text(v, e), None if tm.digits_in_text(v, e) else "a number in the value is not in the excerpt", notes
     if ch.field == "officials_opposed":
         if v is not True and str(v).lower() != "true":
             return False, "officials_opposed is proposed only as true", notes
@@ -267,6 +338,21 @@ def check_value(ch: Change, today: date | None = None) -> tuple[bool, str | None
         if not tm.digits_in_text(" ".join(str(v[k]) for k in ("type", "status")), e):
             return False, "a number in the permit is not in the excerpt", notes
         return True, None, notes
+    if ch.field == "litigation" and isinstance(v, dict):
+        if not {"description", "status"} <= set(v) or v["status"] not in ("pending", "resolved"):
+            return False, "litigation needs a description and status 'pending' or 'resolved' (date optional)", notes
+        if v.get("date"):
+            try:
+                d = date.fromisoformat(str(v["date"]))
+            except ValueError:
+                return False, "litigation date must be YYYY-MM-DD", notes
+            if not tm.date_in(d, e, ch.pub_date)[0]:
+                return False, f"litigation date {d} not found in excerpt", notes
+        if not tm.digits_in_text(str(v["description"]), e):
+            return False, "a number in the litigation is not in the excerpt", notes
+        if not re.search(r"lawsuit|\bsu(e|ed|es|ing)\b|\bsuit\b|appeal|court|litigat|complaint|petition|judge|legal", tm.norm(e)):
+            return False, "excerpt has no wording about a lawsuit or appeal", notes
+        return True, None, notes
     if ch.field in ("aliases", "opposition_groups") and isinstance(v, list):
         if not v or not all(isinstance(x, str) for x in v):
             return False, f"{ch.field} must be a string or a list of strings", notes
@@ -282,6 +368,64 @@ def check_value(ch: Change, today: date | None = None) -> tuple[bool, str | None
         if ch.field in NAME_FIELDS and fuzz.partial_ratio(tm.norm(v), tm.norm(e)) < 85:
             return False, f"value {v!r} not found in excerpt", notes
     return True, None, notes
+
+
+def _check_policy_value(ch: Change, notes: list[str]) -> tuple[bool, str | None, list[str]]:
+    v, e = ch.value, tm.norm(ch.excerpt)
+    level, usps = ch.target.split(":")[:2]
+    if ch.field == "state":
+        if str(v) != usps:
+            return False, f"state {v!r} does not match the target {ch.target}", notes
+        name = US_STATES.get(usps)
+        if not name:
+            return False, f"state must be a USPS code: {v!r}", notes
+        if not (re.search(rf"\b{name.lower()}\b", e) or re.search(rf"\b{usps}\b", ch.excerpt)):
+            return False, f"excerpt does not name {name}", notes
+        return True, None, notes
+    if ch.field == "policy_type":
+        types = POLICY_TYPES[level]
+        if v not in types:
+            return False, f"policy_type for a {level} target must be one of {sorted(types)}", notes
+        if not re.search(types[v], e, flags=re.S):
+            return False, f"excerpt has no wording that supports policy_type={v}", notes
+        return True, None, notes
+    if ch.field == "exemption":
+        if v not in EXEMPTION_CUES:
+            return False, f"exemption must be one of {sorted(EXEMPTION_CUES)}", notes
+        if not re.search(EXEMPTION_CUES[v], e):
+            return False, f"excerpt has no wording that supports exemption={v}", notes
+        return True, None, notes
+    if not isinstance(v, str) or not v.strip():
+        return False, f"{ch.field} must be text", notes
+    if ch.field == "duration":
+        parts = [duration_days(x) for x in re.split(r"\bplus\b", tm.norm(v))]
+        if not all(parts):
+            return False, "duration must be a number and a unit, e.g. '180 days', 'one year' or '30 days plus 180 days'", notes
+        stated = {duration_days(x.group(0)) for x in _NUM_UNIT.finditer(e)}
+        if not set(parts) <= stated:
+            return False, f"duration {v!r} not found in excerpt", notes
+        return True, None, notes
+    if not tm.digits_in_text(v, ch.excerpt):
+        return False, "a number in the value is not in the excerpt", notes
+    return True, None, notes
+
+
+_WORD_N = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+           "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "eighteen": 18, "twenty-four": 24, "thirty": 30,
+           "sixty": 60, "ninety": 90}
+
+
+def duration_days(text: str | None) -> int | None:
+    """'one-year' -> 365, '180 days' -> 180, 'six months' -> 183, '30 days plus 180 days' -> 210.
+    None when no duration is stated."""
+    total = 0
+    for part in re.split(r"\bplus\b", tm.norm(text or "")):
+        for m in _NUM_UNIT.finditer(part):
+            n = int(m.group("n")) if m.group("n").isdigit() else _WORD_N.get(m.group("n"))
+            if n:
+                total += round(n * {"day": 1, "week": 7, "month": 30.4375, "year": 365.25}[m.group("u")])
+                break
+    return total or None
 
 
 def verify(changes: list[Change], fetch: bool = True, client=None, prior: list[Verdict] | None = None,
@@ -303,7 +447,8 @@ def verify(changes: list[Change], fetch: bool = True, client=None, prior: list[V
                 vd.reason = f"source domain is {cat.replace('_', '-')}"
             elif cat == "unlisted":
                 vd.reason = "source domain is not on the allowlist (check its terms, then add it)"
-            elif not ch.excerpt or tm.word_count(ch.excerpt) > MAX_EXCERPT_WORDS:
+            elif (not ch.excerpt or tm.word_count(ch.excerpt) > MAX_EXCERPT_WORDS
+                  or tm.word_count(ch.date_excerpt) > MAX_EXCERPT_WORDS):
                 vd.reason = "excerpt missing or 30 words or longer"
             else:
                 ok, why, notes = check_value(ch)
@@ -330,6 +475,8 @@ def verify(changes: list[Change], fetch: bool = True, client=None, prior: list[V
                         vd.reason = f"could not fetch source: {text!r}"[:300]
                     elif not tm.excerpt_on_page(ch.excerpt, text):
                         vd.reason = "excerpt not found on the source page"
+                    elif ch.date_excerpt and not tm.excerpt_on_page(ch.date_excerpt, text):
+                        vd.reason = "date_excerpt not found on the source page"
                     else:
                         vd.ok = True
             verdicts.append(vd)
@@ -340,7 +487,8 @@ def verify(changes: list[Change], fetch: bool = True, client=None, prior: list[V
 
 
 def _needs_strict(ch: Change) -> bool:
-    return ch.field in STRICT_FIELDS or (ch.field == "status" and str(ch.value) == "stopped")
+    return (ch.field in STRICT_FIELDS or (ch.field == "status" and str(ch.value) == "stopped")
+            or (ch.field == "policy_type" and ch.target.startswith("policy:")))
 
 
 def _same_value(a: object, b: object) -> bool:

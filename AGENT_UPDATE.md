@@ -114,7 +114,8 @@ Each of these needs its own excerpt. Add a name if any source gives one.
 **Excerpt:**
 - copied verbatim from the `fetch` output, under 30 words;
 - it must contain the value: every number and date, and names spelled as in the value;
-- the gate re-fetches the page and rejects excerpts it cannot find. Paywalled text never counts.
+- the gate re-fetches the page and rejects excerpts it cannot find. Paywalled text never counts;
+- a remark by a member of the public, in minutes or on a government comment page, is not an official statement, even on an official site. Cite the staff report, the vote or an official's own words. A public remark may support only `opposition_groups`.
 
 **Fields:**
 
@@ -131,10 +132,40 @@ Each of these needs its own excerpt. Add a name if any source gives one.
 | `announced_date`, `application_date`, `approval_date`, `construction_start_date`, `construction_end_date` | `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, at the precision the source states. Never add a day or month the source does not give. If the source gives it as planned or expected, add `"expected": true`. The excerpt then needs forward-looking wording, and a future date must be expected. |
 | `decision_date` | for stopped projects: the date of the denial, withdrawal or cancellation |
 | `zoning_path` | `by_right`, `rezoning`, `conditional_use`, `annexation` |
-| `site_control` | `owned`, `under_contract` |
+| `site_control` | `owned`, `under_contract`, or `none` when a source says the developer has not bought or contracted for the land |
+| `power_status` | `energized`, `secured` (signed service agreement or utility commitment), `in_queue`, `not_secured` (a source says power is not arranged), `paused` (connection or energization on hold) |
+| `energization_date` | like the other dates; `"expected": true` when planned |
+| `end_user_disclosed` | `false` only, when a source says the tenant or end user is not named. Silence is not evidence. |
+| `prior_denial` | a short phrase about an **earlier** denial or withdrawal at the same site, or of the same developer in the same jurisdiction |
 | `utility`, `iso_rto`, `interconnection_status`, `energization_status` | as stated |
 | `permits` | an object: `{"type": "air permit", "agency": "Texas Commission on Environmental Quality", "status": "issued", "date": "2026-05-02"}` |
-| `opposition_groups`, `litigation`, `officials_opposed` | named groups; a lawsuit as described; `true` when the source says officials voted or spoke against it |
+| `opposition_groups`, `litigation`, `officials_opposed` | named groups; `{"description": "...", "status": "pending" or "resolved", "date": "YYYY-MM-DD"}` (date optional); `true` when the source says officials voted or spoke against it |
+
+**Date of the fact (optional, any field):** add `"fact_date": "YYYY-MM-DD"`, the day the fact became true (the vote, the filing, the announcement), when the source states it. If the main excerpt does not contain that date, add `"date_excerpt"`: a second verbatim passage from the same page, under 30 words, that does. The backtest uses these dates to leave out anything learned later.
+
+### Policies
+
+State actions and local restrictions use the same file format with their own targets and fields.
+
+- **State:** `policy:<ST>:<short-slug>`, e.g. `policy:NY:hyperscale-permit-pause`.
+- **Local:** `local:<ST>:<short-slug>`, e.g. `local:MI:delhi-township-moratorium`. One target per action, so a county's moratorium and its later ban are two targets.
+
+| Field | Value |
+|---|---|
+| `policy_type` (state) | `in_effect_pause`: a statewide order or law now pausing approvals. `existing_pause`: a pause for one class of project, such as hyperscale permits. `pledged_pause`: the sitting governor or governor-elect has promised one; no order yet. `conditional_moratorium_pledged`: promised or in force unless or until conditions are met. `tax_incentive_pause`: the data center tax break is paused, frozen, ended or repealed. `tightening_expected`: a documented utility or permitting change that makes approval or power harder or costlier. `grid_energization_pause`: a grid operator or regulator has paused connecting large loads. |
+| `policy_type` (local) | `ban`, `moratorium`, `ballot_measure_passed`, `ballot_measure_pending`. A measure that is itself a ban is a `ban`. |
+| `state` | USPS code; the excerpt must name the state |
+| `jurisdiction` (local, required) | as the source writes it, with its type: "Delhi Charter Township", "Coweta County" |
+| `scope` | a short paraphrase of what it covers |
+| `start_date` | the day it took effect or was adopted; for a pledge, the day it was made by the governor or governor-elect. Add `"expected": true` if it is still to come. |
+| `end_date` | only if the source states it ("until April 2027") |
+| `duration` | as stated ("one year", "180 days"; an extension counted from the end of the first period: "30 days plus 180 days"). Do not compute an end date. |
+| `exemption` | `pending_applications`, `approved_projects`, `under_construction` or `by_right_projects` (projects that need no board vote), only when the source says they are not covered |
+| `min_mw` | a number, when it applies only above that size |
+
+- A state `policy_type` needs a Tier 1 source, or two independent Tier 3 sources with the same value.
+- Give each fact the most recent official source you can find, and check whether the action has since been lifted, extended or replaced. If it has ended, say when with `end_date`.
+- A candidate's promise counts only once that person is governor or governor-elect, and the source must show it.
 
 Then run `propose FILE --no-fetch`, then `propose FILE --verify-only`, and fix every FAIL. Do not run `propose` without one of these flags; the coordinator runs the real gate.
 

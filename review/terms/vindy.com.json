@@ -1,0 +1,12 @@
+{
+ "domain": "vindy.com",
+ "publisher": "The Vindicator (Ogden Newspapers)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.vindy.com/terms-of-service/",
+ "evidence": "'You may use the Content online only, and solely for your personal, non-commercial use.'",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

@@ -65,7 +65,7 @@ def _wait(host: str) -> None:
             time.sleep(0.05)
     try:
         try:
-            last = float(stamp.read_text())
+            last = float(stamp.read_text(encoding="utf-8"))
         except (FileNotFoundError, ValueError):
             last = 0.0
         remaining = delay - (time.time() - last)

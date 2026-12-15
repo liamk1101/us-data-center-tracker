@@ -128,3 +128,53 @@ test('records sharing one point open from a numbered marker', async ({ page }) =
   await expect(modal).toBeHidden();
   await expect(page.locator('#detail')).toContainText(name);
 });
+
+test('risk breakdown and policy card', async ({ page }) => {
+  await ready(page);
+  // The riskiest project in the published data, whatever it is today.
+  const top = await page.evaluate(async () => {
+    const r = await fetch('data/projects.json').then((x) => x.json());
+    const scored = r.projects.filter((p: any) => p.risk_score != null);
+    return {
+      best: scored.sort((a: any, b: any) => b.risk_score - a.risk_score)[0],
+      notPipeline: r.projects.filter((p: any) => p.risk_score != null && !['planned', 'under_construction'].includes(p.status)).length,
+    };
+  });
+  expect(top.notPipeline).toBe(0);
+  const p = top.best;
+  await page.selectOption('#bc-jump', p.state);
+  await page.waitForTimeout(1000);
+  await expect(page.locator('#state-panel')).toContainText('State policy', { ignoreCase: true });
+  // The project table stays on screen next to the policy card, and the list opens to show sources.
+  const table = page.locator('#state-panel .table-wrap');
+  await expect(table.locator('button.row-open').first()).toBeInViewport();
+  await page.screenshot({ path: path.join(OUT, 'policy-card.png'), fullPage: true });
+  const actions = page.locator('#state-panel details').first();
+  await actions.locator('summary').click();
+  await expect(actions.locator('a').first()).toBeVisible();
+  await page.screenshot({ path: path.join(OUT, 'policy-open.png'), fullPage: true });
+  await page.evaluate((id) => (window as any).__tracker.openProject(id), p.id);
+  const risk = page.locator('#detail section', { hasText: 'Risk breakdown' }).last();
+  await expect(risk).toContainText(`score ${Math.round(p.risk_score)} / 100`);
+  await expect(risk).toContainText('not a probability');
+  // Every factor row cites at least one source.
+  const rows = risk.locator('table.mini tbody tr');
+  await expect(rows).toHaveCount(p.risk_components.length);
+  for (let i = 0; i < p.risk_components.length; i++) await expect(rows.nth(i).locator('sup.src a').first()).toBeAttached();
+  await risk.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(OUT, 'risk-breakdown.png') });
+});
+
+test('phone layout: nothing covers the state panel', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await ready(page);
+  const st = await busiestState(page);
+  await page.selectOption('#bc-jump', st);
+  await page.waitForTimeout(1000);
+  const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+  const [map, panel, footer] = [await box('.map-wrap'), await box('#state-panel'), await box('#footer')];
+  expect(panel.y).toBeGreaterThanOrEqual(map.y + map.height);
+  expect(footer.y).toBeGreaterThanOrEqual(panel.y + panel.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.screenshot({ path: path.join(OUT, 'phone-state.png'), fullPage: true });
+});

@@ -1,0 +1,12 @@
+{
+ "domain": "cityofcovington.org",
+ "publisher": "City of Covington, Georgia",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://cityofcovington.org/terms-of-use",
+ "evidence": "No terms, privacy, disclaimer or legal page found at common paths (all 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

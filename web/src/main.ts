@@ -4,7 +4,9 @@ import { renderDetail, signalItem } from './detail';
 import {
   displayName,
   esc,
+  factorLabel,
   fmtDate,
+  fmtDateP,
   fmtDateTime,
   fmtInt,
   fmtMW,
@@ -12,6 +14,8 @@ import {
   humanize,
   parseDate,
   placeLine,
+  policyLabel,
+  policyWhen,
   projectMW,
   sharedPlace,
   STATUS_LABEL,
@@ -32,7 +36,7 @@ import {
   type SortKey,
   type TierFilter,
 } from './model';
-import type { Project, TrackerData } from './types';
+import type { PolicyAction, Project, TrackerData } from './types';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -367,10 +371,7 @@ class App {
   private moratoriumCounties(): Set<string> {
     const out = new Set<string>();
     for (const m of this.data.policies.local ?? []) {
-      const active = m.active ?? (!m.end_date || (parseDate(m.end_date) ?? this.asOf) >= this.asOf);
-      if (!active) continue;
-      const f = m.county_fips ?? (m.fips && m.fips.length === 5 ? m.fips : null);
-      if (f) out.add(f);
+      if (m.active && (m.policy_type === 'ban' || m.policy_type === 'moratorium') && m.county_fips) out.add(m.county_fips);
     }
     return out;
   }
@@ -384,21 +385,17 @@ class App {
     const name = this.map.stateName(usps) ?? usps;
     const summary = this.data.states[usps];
     const policy = summary?.policy ?? this.data.policies.state_policy?.states?.[usps] ?? null;
-    const policyCard = policy?.status
-      ? `<dl>
-          <div class="kv"><dt>Status</dt><dd>${esc(humanize(policy.status))}</dd></div>
-          ${policy.scope ? `<div class="kv"><dt>Scope</dt><dd>${esc(policy.scope)}</dd></div>` : ''}
-          ${policy.effective_date ? `<div class="kv"><dt>Effective</dt><dd>${fmtDate(policy.effective_date)}</dd></div>` : ''}
-          ${policy.end_date ? `<div class="kv"><dt>Ends</dt><dd>${fmtDate(policy.end_date)}</dd></div>` : ''}
-          ${policy.as_of ? `<div class="kv"><dt>As of</dt><dd>${fmtDate(policy.as_of)}</dd></div>` : ''}
-        </dl>${this.policySources(policy)}`
-      : '<p class="muted">No state policy recorded yet.</p>';
-    const localActive = (this.data.policies.local ?? []).filter((m) => {
-      if (m.state && m.state !== usps) return false;
-      if (!m.state && !(m.county_fips ?? m.fips ?? '').startsWith(summary?.fips ?? '##')) return false;
-      return m.active ?? (!m.end_date || (parseDate(m.end_date) ?? this.asOf) >= this.asOf);
-    }).length;
-    const moratoria = summary?.active_local_moratoria ?? localActive;
+    const policyCard = !policy
+      ? '<p class="muted">Not reviewed yet.</p>'
+      : policy.actions.length
+        ? `<div class="policy-head">${esc(policyLabel(policy.status))}</div>
+          <details class="local-list"><summary>${policy.actions.length === 1 ? 'Details and source' : `All ${policy.actions.length} actions on record`}</summary><ul class="plain policy-list">${policy.actions.map((m) => this.policyItem(m)).join('')}</ul></details>
+          <p class="hint">As of ${fmtDate(policy.as_of)}.</p>`
+        : `<p class="muted">No statewide pause or tax-incentive change found as of ${fmtDate(policy.as_of)}.</p>`;
+    const localHere = (this.data.policies.local ?? [])
+      .filter((m) => m.state === usps)
+      .sort((a, b) => Number(b.active !== false) - Number(a.active !== false) || (a.jurisdiction ?? '').localeCompare(b.jurisdiction ?? ''));
+    const moratoria = summary?.active_local_moratoria ?? 0;
 
     const visible = list.filter((p) => p.status !== 'stopped' || this.filters.showStopped);
     const sorted = sortProjects(visible, this.sortKey, this.sortDir, displayName);
@@ -437,8 +434,10 @@ class App {
         <h3>State policy</h3>${policyCard}
       </section>
       <section class="card card-row">
-        <div><strong class="big">${fmtInt(moratoria)}</strong> active local moratoria or bans</div>
-        <label class="chk"><input type="checkbox" id="sp-shade" ${this.shadeMoratoria ? 'checked' : ''} /> Shade counties with an active moratorium</label>
+        <div><strong class="big">${fmtInt(moratoria)}</strong> active local ${moratoria === 1 ? 'moratorium or ban' : 'moratoria or bans'}</div>
+        <label class="chk"><input type="checkbox" id="sp-shade" ${this.shadeMoratoria ? 'checked' : ''} /> Shade counties with an active ban or moratorium</label>
+        ${localHere.length ? `<details class="local-list"><summary>List all ${fmtInt(localHere.length)} on record</summary><ul class="plain policy-list">${localHere.map((m) => this.policyItem(m)).join('')}</ul></details>` : ''}
+        <p class="hint">Found so far in public sources; not a complete list. A shaded county may have a restriction in only one of its towns.</p>
       </section>
       <section class="card table-card">
         <h3>Projects <span class="muted small">(${fmtInt(visible.length)}${visible.length > LIMIT ? `, first ${LIMIT} shown` : ''})</span></h3>
@@ -478,17 +477,15 @@ class App {
       );
   }
 
-  private policySources(policy: NonNullable<TrackerData['states'][string]['policy']>): string {
-    const items: string[] = [];
-    for (const sid of policy.source_ids ?? []) {
-      const s = this.data.sources[sid];
-      if (s) items.push(`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted small">${esc(s.publisher)}${s.pub_date ? `, ${fmtDate(s.pub_date)}` : ''}</span></li>`);
-    }
-    for (const s of policy.sources ?? []) {
-      if (typeof s === 'string') items.push(`<li><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></li>`);
-      else items.push(`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title ?? s.url)}</a></li>`);
-    }
-    return items.length ? `<h4>Sources</h4><ul class="plain small">${items.join('')}</ul>` : '';
+  private policyItem(m: PolicyAction): string {
+    const when = policyWhen(m);
+    const links = m.source_ids
+      .map((sid) => this.data.sources[sid])
+      .filter(Boolean)
+      .map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.title)}">${esc(x.publisher)}${x.pub_date ? `, ${fmtDateP(x.pub_date, x.pub_date_precision)}` : ''}</a>`);
+    return `<li class="${m.active === false ? 'inactive' : ''}"><strong>${m.jurisdiction ? `${esc(m.jurisdiction)}: ${esc(policyLabel(m.policy_type).toLowerCase())}` : esc(policyLabel(m.policy_type))}</strong>${
+      m.scope ? `<div>${esc(m.scope)}</div>` : ''
+    }${when ? `<div class="hint">${esc(when)}</div>` : ''}<div class="small">${[...new Set(links)].join(' · ')}</div></li>`;
   }
 
   // ---------- tooltip ----------
@@ -521,7 +518,7 @@ class App {
         .filter((c) => c.points > 0)
         .sort((a, b) => b.points - a.points)
         .slice(0, 3)
-        .map((c) => `<li>${esc(humanize(c.factor))} (+${c.points})</li>`)
+        .map((c) => `<li>${esc(factorLabel(c.factor))} (+${c.points})</li>`)
         .join('');
       risk = `<span class="risk-tier tier-${p.risk_tier}">${TIER_LABEL[p.risk_tier]}${limitedData(p, this.limitedThreshold) ? ' (limited data)' : ''}</span>${
         reasons && hasRiskRing(p) ? `<ul class="reasons">${reasons}</ul>` : ''
@@ -621,6 +618,13 @@ class App {
   private openChanges(days: 7 | 30) {
     const cutoff = new Date(this.asOf.getTime() - days * 864e5);
     const byId = new Map(this.data.projects.map((p) => [p.id, p]));
+    const pols = new Map(
+      [...(this.data.policies.local ?? []), ...Object.values(this.data.policies.state_policy?.states ?? {}).flatMap((x) => x?.actions ?? [])].map((m) => [m.id, m])
+    );
+    const policyName = (id: string) => {
+      const m = pols.get(id);
+      return m ? `${m.jurisdiction ?? this.map.stateName(m.state) ?? m.state}${m.jurisdiction ? `, ${m.state}` : ''}: ${policyLabel(m.policy_type).toLowerCase()}` : id;
+    };
     const list = this.data.changes
       .filter((c) => {
         const d = parseDate(c.date);
@@ -634,7 +638,7 @@ class App {
         const src = c.source_id ? this.data.sources[c.source_id] : null;
         const v = (x: unknown) => (x == null || x === '' ? '—' : typeof x === 'object' ? JSON.stringify(x) : String(x));
         return `<li><span class="tl-date">${fmtDate(c.date)}</span>
-          ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>` : esc(c.project_id)}
+          ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">${esc(displayName(p))}</button>` : esc(policyName(c.project_id))}
           — ${c.field === '(record)' ? `record ${esc(v(c.new))}` : `${esc(humanize(c.field))}: ${c.old == null ? '' : `${esc(v(c.old))} → `}${esc(v(c.new))}`}
           ${src ? ` <a href="${esc(src.url)}" target="_blank" rel="noopener" class="small">source</a>` : ''}
           <span class="muted small">(${esc(humanize(c.applied_by))})</span></li>`;
@@ -679,8 +683,9 @@ class App {
 
   // ---------- legend / footer ----------
   private renderLegend() {
+    // Folded on phones, where it would cover most of the map.
     $('legend').innerHTML = `
-      <div class="legend-title">Legend</div>
+      <details ${window.matchMedia('(max-width: 860px)').matches ? '' : 'open'}><summary class="legend-title">Legend</summary>
       <ul>
         <li><span class="lg-dot sw-operating"></span>Existing</li>
         <li><span class="lg-dot sw-under_construction"></span>Under construction</li>
@@ -691,7 +696,7 @@ class App {
         <li><span class="lg-size"><i></i><i></i><i></i></span>Size = MW (fixed when unknown)</li>
         <li class="lg-risk"><span class="lg-ring r1"></span><span class="lg-ring r2"></span><span class="lg-ring r3"></span>Risk: Elevated · High · Critical</li>
         <li><span class="lg-alert">!</span>News alert (unverified)</li>
-      </ul>`;
+      </ul></details>`;
   }
 
   private renderFooter() {

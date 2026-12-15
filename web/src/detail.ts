@@ -2,6 +2,7 @@
 import {
   displayName,
   esc,
+  factorLabel,
   fmtDate,
   fmtDateP,
   fmtInt,
@@ -9,13 +10,16 @@ import {
   fmtNum,
   fmtUSD,
   humanize,
+  INPUT_LABEL,
   NOT_DISCLOSED,
   placeLine,
+  policyLabel,
+  policyWhen,
   STATUS_LONG,
   TIER_LABEL,
 } from './format';
 import { limitedData } from './model';
-import type { ChangeEntry, Project, Signal, Source, TrackerData } from './types';
+import type { ChangeEntry, PolicyAction, Project, Signal, Source, TrackerData } from './types';
 
 const REPO = 'https://github.com/liamk1101/us-data-center-tracker';
 
@@ -226,9 +230,10 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
   const power = section('Power and interconnection', [
     row('Utility', val(p.utility, esc, c, 'utility', p)),
     row('ISO / RTO', val(p.iso_rto, esc, c, 'iso_rto', p)),
+    row('Power status', val(p.power_status, humanize, c, 'power_status', p)),
     row('Interconnection', val(p.interconnection_status, esc, c, 'interconnection_status', p)),
     row('Energization', val(p.energization_status, esc, c, 'energization_status', p)),
-    row('Site control', val(p.site_control, humanize, c, 'site_control', p)),
+    row('Site control', val(p.site_control, (x) => (x === 'none' ? 'Land not bought or under contract' : esc(humanize(x))), c, 'site_control', p)),
   ]);
 
   const litigation = (p.litigation ?? []).length
@@ -241,30 +246,36 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
     [
       row('Organized opposition', val(p.opposition_groups, (g) => g.map(esc).join('; '), c, 'opposition_groups', p)),
       row('Officials opposed', val(p.officials_opposed, (b) => (b ? 'Yes' : 'No'), c, 'officials_opposed', p)),
+      p.prior_denial ? row('Earlier denial or withdrawal', val(p.prior_denial, esc, c, 'prior_denial', p)) : '',
     ],
     litigation ? `<h4>Litigation</h4>${litigation}` : ''
   );
 
   const local = (data.policies.local ?? []).filter((x) => (p.local_moratorium_ids ?? []).includes(x.id));
-  const localHtml = local.length
-    ? `<ul class="plain">${local
-        .map((m) => {
-          const ids = m.source_ids ?? (m.source_id ? [m.source_id] : []);
-          const when = [m.start_date ? `from ${fmtDate(m.start_date)}` : '', m.end_date ? `to ${fmtDate(m.end_date)}` : ''].filter(Boolean).join(' ');
-          return `<li>${esc(m.name ?? m.jurisdiction ?? m.id)}${m.scope ? ` — ${esc(m.scope)}` : ''}${when ? ` (${when})` : ''}${c.sup(ids)}</li>`;
-        })
-        .join('')}</ul>`
-    : '';
-  const sp = data.states[p.state]?.policy ?? data.policies.state_policy?.states?.[p.state] ?? null;
-  const spHtml = sp && sp.status ? row('State policy', `${esc(humanize(sp.status))}${sp.scope ? ` — ${esc(sp.scope)}` : ''}${c.sup(sp.source_ids)}`) : '';
-  const policy = section('Local and state policy', [spHtml], localHtml ? `<h4>Local moratoria and bans</h4>${localHtml}` : '');
+  const action = (m: PolicyAction, name: string) => {
+    const when = policyWhen(m);
+    return `<li>${name}${m.scope ? ` — ${esc(m.scope)}` : ''}${c.sup(m.source_ids)}${when ? `<div class="hint">${esc(when)}</div>` : ''}</li>`;
+  };
+  const localHtml = local.map((m) => action(m, `<strong>${esc(m.jurisdiction ?? m.id)}</strong>: ${esc(policyLabel(m.policy_type).toLowerCase())}`)).join('');
+  const sp = data.states[p.state]?.policy ?? null;
+  const stateHtml = !sp
+    ? '<p class="muted">State policy not reviewed yet.</p>'
+    : sp.actions.length
+      ? `<ul class="plain">${sp.actions.map((m) => action(m, `<strong>${esc(policyLabel(m.policy_type))}</strong>`)).join('')}</ul>`
+      : `<p class="muted">No statewide pause or tax-incentive change found as of ${fmtDate(sp.as_of)}.</p>`;
+  const policy =
+    p.status === 'operating'
+      ? ''
+      : section('Local and state policy', [], `<h4>Local bans, moratoria and ballot measures</h4>${
+          localHtml ? `<ul class="plain">${localHtml}</ul>` : '<p class="muted">None on record for this jurisdiction. That is not proof there is none.</p>'
+        }<h4>State</h4>${stateHtml}`);
 
   // Risk
   let riskBody: string;
   if (p.status === 'operating') riskBody = `<p class="muted">n/a — the risk indicator applies only to planned and under-construction projects.</p>`;
   else if (p.status === 'stopped')
     riskBody = `<p>Outcome: <strong>${esc(p.status_detail || 'Stopped')}</strong>${p.decision_date ? ` (${fmtDateP(p.decision_date, p.decision_date_precision)})` : ''}.</p>`;
-  else if (p.risk_score == null) riskBody = `<p class="muted">Risk scoring arrives in Phase 3.</p>`;
+  else if (p.risk_score == null) riskBody = `<p class="muted">Not scored.</p>`;
   else {
     const comps = [...(p.risk_components ?? [])].sort((a, b) => b.points - a.points);
     const limited = limitedData(p, limitedThreshold) ? ' <span class="tag">limited data</span>' : '';
@@ -272,14 +283,17 @@ export function renderDetail(p: Project, data: TrackerData, limitedThreshold: nu
       `<p class="risk-head"><span class="risk-tier tier-${p.risk_tier}">${esc(TIER_LABEL[p.risk_tier!] ?? '')}</span> ` +
       `score ${fmtNum(p.risk_score, 0)} / 100${limited}` +
       `${p.data_completeness != null ? ` · data completeness ${Math.round(p.data_completeness * 100)}%` : ''}</p>` +
-      `<p class="hint">A rule-based score, not a probability. Every point cites evidence.</p>` +
+      `<p class="hint">A rule-based score, not a probability. Every point cites evidence; a fact no source states scores 0.</p>` +
       (comps.length
         ? `<table class="mini"><thead><tr><th>Factor</th><th class="num">Points</th></tr></thead><tbody>${comps
             .map(
               (x) =>
-                `<tr><td>${esc(humanize(x.factor))}${x.note ? `<div class="hint">${esc(x.note)}</div>` : ''}${c.sup(x.evidence_source_ids)}</td><td class="num">${x.points > 0 ? '+' : ''}${fmtNum(x.points)}</td></tr>`
+                `<tr><td>${esc(factorLabel(x.factor))}${x.note ? `<div class="hint">${esc(x.note)}</div>` : ''}${c.sup(x.evidence_source_ids)}</td><td class="num">${x.points > 0 ? '+' : ''}${fmtNum(x.points)}</td></tr>`
             )
             .join('')}</tbody></table>`
+        : '<p class="muted">No risk factor has a source yet.</p>') +
+      ((p.risk_unknown_inputs ?? []).length
+        ? `<p class="hint"><strong>Not known:</strong> ${esc((p.risk_unknown_inputs ?? []).map((u) => INPUT_LABEL[u] ?? humanize(u)).join(', '))}. Missing facts are not a sign of low risk.</p>`
         : '');
   }
   const risk = `<section class="detail-section"><h3>Risk breakdown</h3>${riskBody}</section>`;

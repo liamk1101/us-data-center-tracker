@@ -84,3 +84,11 @@ def test_pending_and_rejected_are_not_applied(tmp_master):
     assert store.read_jsonl(research.RESEARCH_FACTS) == []
     assert len(json.loads(research.PENDING.read_text())) == 1
     assert len(json.loads(research.REJECTED.read_text())) == 1
+
+
+def test_fact_for_a_research_record_by_id_joins_its_key(monkeypatch):
+    monkeypatch.setattr(research, "read_jsonl", lambda *a, **k: [{"target": "new:owl"}, {"target": "dc-other"}])
+    pid = research.stable_id("research:owl")
+    got = research.changes_from_file({"changes": [
+        {"target": t, "field": "name", "value": "Owl", "url": "https://x.gov/a"} for t in (pid, "dc-other", "new:owl")]})
+    assert [c.target for c in got] == ["new:owl", "dc-other", "new:owl"]

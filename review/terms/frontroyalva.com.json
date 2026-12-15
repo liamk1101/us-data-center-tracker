@@ -1,0 +1,12 @@
+{
+ "domain": "frontroyalva.com",
+ "publisher": "Town of Front Royal, Virginia",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.frontroyalva.com/copyright",
+ "evidence": "No clause on automated access found: Disclaimer page is blank; Copyright page says only 'All rights reserved'; Privacy page has no access restriction.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

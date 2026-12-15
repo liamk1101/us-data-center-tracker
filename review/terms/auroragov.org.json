@@ -1,0 +1,12 @@
+{
+ "domain": "auroragov.org",
+ "publisher": "City of Aurora, Colorado",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "allowed",
+ "terms_url": "https://www.auroragov.org/city_hall/contact_us/privacy",
+ "evidence": "No clause on automated access found in the Privacy Policy / Link Policy; no separate terms of use page. robots.txt restricts only service and archived paths.",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

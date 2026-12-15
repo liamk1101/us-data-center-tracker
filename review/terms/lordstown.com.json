@@ -1,0 +1,12 @@
+{
+ "domain": "lordstown.com",
+ "publisher": "Village of Lordstown, Ohio",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "barred",
+ "terms_url": "https://www.lordstown.com/terms/",
+ "evidence": "authorizes you to view and make a single copy of portions of its content for offline, personal, non-commercial use",
+ "robots_txt": "allows",
+ "checked": "2026-12-14",
+ "status": "added to allowlist"
+}

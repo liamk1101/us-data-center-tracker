@@ -2,7 +2,7 @@
 # Human-readable explanation: docs/SOURCES.md. Audited 2026-12-14.
 #
 # Matching: a URL's host matches an entry if it equals `domain` or ends with "." + domain.
-# Hosts ending in one of `domain_suffixes` match that tier.
+# Hosts ending in one of `domain_suffixes`, or matching one of `host_patterns`, match that tier.
 # Any host that matches no list is rejected by the gate.
 #
 # automated_access:
@@ -18,7 +18,12 @@ tier1:
   domain_suffixes:
     - .gov       # federal, state and many local governments
     - .mil
-    - .us        # many county and municipal sites (e.g., co.<county>.<state>.us); robots.txt checked per site
+  # Anyone can register a plain .us name, so only the reserved state and locality forms count as government.
+  # Government sites on a plain .us name are listed one by one under `domains`.
+  host_patterns:
+    - '(^|\.)state\.[a-z]{2}\.us$'                                                       # pub.njleg.state.nj.us
+    - '(^|\.)(co|ci|county|city|town|twp|vil|boro|borough)\.[a-z0-9-]+\.[a-z]{2}\.us$'    # co.armstrong.tx.us
+    - '^[a-z0-9-]+\.[a-z]{2}\.us$'                                                        # spotsylvania.va.us
   domains:
     - domain: sec.gov
       automated_access: allowed
@@ -26,8 +31,11 @@ tier1:
     - domain: ercot.com
       automated_access: allowed
       notes: "Reuse allowed if unmodified. robots.txt disallows /content/news and /meetings; /news/ and /files/ are allowed."
-  # Local government sites outside .gov/.us are added one by one as they join config/watchlist.yaml.
+  # Local government sites outside .gov are added one by one as they join config/watchlist.yaml.
   # Entries here are matched before the suffixes above, so a .gov site can be marked barred.
+    - {domain: goochlandva.us, automated_access: allowed, notes: "Goochland County, Virginia. Official county site on a plain .us name."}
+    - {domain: putnamcountyga.us, automated_access: allowed, notes: "Putnam County, Georgia. Official county site on a plain .us name."}
+    - {domain: twiggscounty.us, automated_access: allowed, notes: "Twiggs County, Georgia. Official county site on a plain .us name."}
   extra_domains:
     - domain: cityofwestfield.org
       automated_access: allowed
@@ -78,6 +86,11 @@ tier1:
     - {domain: georgiapower.com, automated_access: unknown, notes: "Georgia Power. No site terms of use found: /terms-of-use.html, /legal.html, /legal/terms-of-use.html, /privacy.html and /terms-of-service.html return 404; robots.txt blocks only specific paths. robots.txt allows. Checked 2026-12-14."}
     - {domain: loudoun.granicus.com, automated_access: barred, notes: "Loudoun County (Granicus meeting portal). robots.txt disallows our User-Agent or Anthropic's crawlers (fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
     - {domain: spaldingcounty.com, automated_access: unknown, notes: "Spalding County, Georgia. Terms could not be read: /disclaimer returns 404 and robots.txt is empty; no terms or legal page found. robots.txt allows. Checked 2026-12-14."}
+    - {domain: frontroyalva.com, automated_access: allowed, notes: "Town of Front Royal, Virginia. No clause on automated access found: Disclaimer page is blank; Copyright page says only 'All rights reserved'; Privacy page has no access restriction. robots.txt allows. Checked 2026-12-14."}
+    - {domain: fayette-co-oh.com, automated_access: allowed, notes: "Fayette County, Ohio. No clause on automated access found: Disclaimer and Privacy pages are placeholders ('Please contact us for information about our disclaimer'). robots.txt allows. Checked 2026-12-14."}
+    - {domain: lordstown.com, automated_access: barred, notes: "Village of Lordstown, Ohio. authorizes you to view and make a single copy of portions of its content for offline, personal, non-commercial use robots.txt allows. Checked 2026-12-14."}
+    - {domain: cityofcovington.org, automated_access: unknown, notes: "City of Covington, Georgia. No terms, privacy, disclaimer or legal page found at common paths (all 404). robots.txt allows. Checked 2026-12-14."}
+    - {domain: auroragov.org, automated_access: allowed, notes: "City of Aurora, Colorado. No clause on automated access found in the Privacy Policy / Link Policy; no separate terms of use page. robots.txt restricts only service and archived paths. robots.txt allows. Checked 2026-12-14."}
   # Company press-release and investor domains are Tier 1 for the company's own disclosures; added as found.
   company_domains:
     - domain: purelansing.com
@@ -247,6 +260,13 @@ tier3:
     - {domain: spotlightpa.org, automated_access: unknown, notes: "Spotlight PA. No terms of use or privacy page found (terms-of-use, terms, terms-of-service, privacy-policy, privacy paths all HTTP 404). robots.txt allows. Checked 2026-12-14."}
     - {domain: triblive.com, automated_access: unknown, notes: "TribLive (Trib Total Media). Terms page serves only a state privacy-consent interstitial to automated requests; terms text not readable, not bypassed. robots.txt allows. Checked 2026-12-14."}
     - {domain: whyy.org, automated_access: barred, notes: "WHYY. robots.txt disallows our User-Agent for the terms pages (fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
+    - {domain: vindy.com, automated_access: barred, notes: "The Vindicator (Ogden Newspapers). 'You may use the Content online only, and solely for your personal, non-commercial use.' robots.txt allows. Checked 2026-12-14."}
+    - {domain: tribtoday.com, automated_access: barred, notes: "Tribune Chronicle (Ogden Newspapers). 'You may use the Content online only, and solely for your personal, non-commercial use.' robots.txt allows. Checked 2026-12-14."}
+    - {domain: wfmj.com, automated_access: barred, notes: "WFMJ 21 News. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
+    - {domain: covnews.com, automated_access: barred, notes: "The Covington News. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
+    - {domain: fortworthreport.org, automated_access: barred, notes: "Fort Worth Report. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
+    - {domain: ideastream.org, automated_access: barred, notes: "Ideastream Public Media. robots.txt disallows our User-Agent or Anthropic's crawlers (terms page fetch refused); terms not read. robots.txt disallows (our User-Agent or Anthropic's crawlers). Checked 2026-12-14."}
+    - {domain: recordherald.com, automated_access: unknown, notes: "Record-Herald (Washington Court House, Ohio). No terms of use found (terms paths 404); privacy policy has no clause on automated access or commercial use. robots.txt allows. Checked 2026-12-14."}
   # Further outlets (local papers, public radio, AP, Reuters, Bloomberg, etc.) are added one at a
   # time after their terms are checked, starting as automated_access: unknown.
   pending_review: []

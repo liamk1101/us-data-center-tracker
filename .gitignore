@@ -43,4 +43,5 @@ review/seed/*.json
 
 # Phase 2 research working files (leads and drafts). Verified facts live in data/master.
 review/phase2/
+review/phase3/
 

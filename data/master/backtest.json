@@ -1,0 +1,518 @@
+[
+ {
+  "target": "new:delhi-township-mi",
+  "label": "Holt Economic Opportunity Park, Delhi Township, MI",
+  "decision_date": "2026-11-09",
+  "decision_date_is_latest_possible": false,
+  "error": null,
+  "results": {
+   "dated": {
+    "score": 66.0,
+    "tier": "high",
+    "completeness": 0.9,
+    "unknown": [
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "pause_pledged_by_governor",
+      "group": "state_policy",
+      "points": 15.0,
+      "evidence_source_ids": [
+       "src-bridgemi-com-2026-11-04-0e3f7de4"
+      ]
+     },
+     {
+      "factor": "local_moratorium_active",
+      "group": "local",
+      "points": 20.0,
+      "evidence_source_ids": [
+       "src-delhitownshipmi-gov-2026-04-07-c0079a4b",
+       "src-bridgemi-com-2026-10-27-f7fc20ab",
+       "src-delhitownshipmi-gov-2026-10-30-61397f17"
+      ],
+      "note": "Delhi Charter Township: Review and approval of data centers"
+     },
+     {
+      "factor": "discretionary_approval_not_granted",
+      "group": "local",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-bridgemi-com-2026-10-30-5c28f65c",
+       "src-bridgemi-com-2026-10-27-f7fc20ab",
+       "src-purelansing-com-2026-10-27-871ca6ac"
+      ],
+      "note": "needs rezoning; not granted as of this date"
+     },
+     {
+      "factor": "opposing_resolution_or_officials",
+      "group": "opposition_legal",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-delhitownshipmi-gov-2026-10-30-61397f17",
+       "src-bridgemi-com-2026-10-30-5c28f65c"
+      ]
+     },
+     {
+      "factor": "no_disclosed_end_user",
+      "group": "fundamentals",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-purelansing-com-2026-10-27-871ca6ac"
+      ],
+      "note": "a source says the end user is not named"
+     },
+     {
+      "factor": "no_permit_application",
+      "group": "fundamentals",
+      "points": 3.0,
+      "evidence_source_ids": [
+       "src-purelansing-com-2026-10-27-871ca6ac"
+      ],
+      "note": "announced only; no application on record"
+     }
+    ],
+    "facts_used": 20
+   },
+   "published": {
+    "score": 66.0,
+    "tier": "high",
+    "completeness": 0.9,
+    "unknown": [
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "pause_pledged_by_governor",
+      "group": "state_policy",
+      "points": 15.0,
+      "evidence_source_ids": [
+       "src-bridgemi-com-2026-11-04-0e3f7de4"
+      ]
+     },
+     {
+      "factor": "local_moratorium_active",
+      "group": "local",
+      "points": 20.0,
+      "evidence_source_ids": [
+       "src-delhitownshipmi-gov-2026-04-07-c0079a4b",
+       "src-bridgemi-com-2026-10-27-f7fc20ab",
+       "src-delhitownshipmi-gov-2026-10-30-61397f17"
+      ],
+      "note": "Delhi Charter Township: Review and approval of data centers"
+     },
+     {
+      "factor": "discretionary_approval_not_granted",
+      "group": "local",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-bridgemi-com-2026-10-30-5c28f65c",
+       "src-bridgemi-com-2026-10-27-f7fc20ab",
+       "src-purelansing-com-2026-10-27-871ca6ac"
+      ],
+      "note": "needs rezoning; not granted as of this date"
+     },
+     {
+      "factor": "opposing_resolution_or_officials",
+      "group": "opposition_legal",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-delhitownshipmi-gov-2026-10-30-61397f17",
+       "src-bridgemi-com-2026-10-30-5c28f65c"
+      ]
+     },
+     {
+      "factor": "no_disclosed_end_user",
+      "group": "fundamentals",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-purelansing-com-2026-10-27-871ca6ac"
+      ],
+      "note": "a source says the end user is not named"
+     },
+     {
+      "factor": "no_permit_application",
+      "group": "fundamentals",
+      "points": 3.0,
+      "evidence_source_ids": [
+       "src-purelansing-com-2026-10-27-871ca6ac"
+      ],
+      "note": "announced only; no application on record"
+     }
+    ],
+    "facts_used": 20
+   }
+  }
+ },
+ {
+  "target": "new:rock-forge-ga",
+  "label": "Project Rock Forge, Rockdale County, GA",
+  "decision_date": null,
+  "decision_date_is_latest_possible": true,
+  "error": "no confirmed outcome or date",
+  "results": {}
+ },
+ {
+  "target": "new:westfield-ma",
+  "label": "Servistar campus, Westfield, MA",
+  "decision_date": "2026-10-13",
+  "decision_date_is_latest_possible": false,
+  "error": null,
+  "results": {
+   "dated": {
+    "score": 45.0,
+    "tier": "elevated",
+    "completeness": 0.7,
+    "unknown": [
+     "state_policy",
+     "site_control",
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "state_tax_incentive_pause",
+      "group": "state_policy",
+      "points": 5.0,
+      "evidence_source_ids": [
+       "src-mass-gov-2026-09-08-6bf83f96",
+       "src-mass-gov-2026-06-25-c8559051"
+      ],
+      "note": "New applications for the state data center sales and use tax exemption"
+     },
+     {
+      "factor": "local_moratorium_grandfathered_or_exempt",
+      "group": "local",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-cityofwestfield-org-2026-09-14-0e531be4",
+       "src-cityofwestfield-org-2026-06-16-2690340b",
+       "src-cityofwestfield-org-nd-b93aa717",
+       "src-cityofwestfield-org-2026-10-13-a77a57b4"
+      ],
+      "note": "City of Westfield: New data centers; an already approved data center with a valid permit is not covered (approved projects are exempt)"
+     },
+     {
+      "factor": "opposing_resolution_or_officials",
+      "group": "opposition_legal",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-cityofwestfield-org-nd-b93aa717"
+      ]
+     },
+     {
+      "factor": "organized_opposition_group",
+      "group": "opposition_legal",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-cityofwestfield-org-nd-b93aa717"
+      ],
+      "note": "WRAFT"
+     },
+     {
+      "factor": "no_disclosed_end_user",
+      "group": "fundamentals",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-cityofwestfield-org-nd-b93aa717"
+      ],
+      "note": "a source says the end user is not named"
+     },
+     {
+      "factor": "no_milestone_18_months",
+      "group": "fundamentals",
+      "points": 6.0,
+      "evidence_source_ids": [
+       "src-cityofwestfield-org-2026-10-13-a77a57b4"
+      ],
+      "note": "latest documented milestone: 2021-10-19"
+     }
+    ],
+    "facts_used": 10
+   },
+   "published": {
+    "score": 5.0,
+    "tier": "low",
+    "completeness": 0.0,
+    "unknown": [
+     "state_policy",
+     "local_policy",
+     "zoning_path",
+     "approval_status",
+     "opposition",
+     "end_user",
+     "site_control",
+     "power_status",
+     "application_status",
+     "milestones"
+    ],
+    "components": [
+     {
+      "factor": "state_tax_incentive_pause",
+      "group": "state_policy",
+      "points": 5.0,
+      "evidence_source_ids": [
+       "src-mass-gov-2026-09-08-6bf83f96",
+       "src-mass-gov-2026-06-25-c8559051"
+      ],
+      "note": "New applications for the state data center sales and use tax exemption"
+     }
+    ],
+    "facts_used": 5
+   }
+  }
+ },
+ {
+  "target": "new:wildcat-ridge-pa",
+  "label": "Wildcat Ridge, Archbald, PA",
+  "decision_date": "2026-10-21",
+  "decision_date_is_latest_possible": false,
+  "error": null,
+  "results": {
+   "dated": {
+    "score": 39.0,
+    "tier": "elevated",
+    "completeness": 0.7,
+    "unknown": [
+     "local_policy",
+     "site_control",
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "utility_or_permitting_tightening",
+      "group": "state_policy",
+      "points": 3.0,
+      "evidence_source_ids": [
+       "src-pa-gov-2026-08-18-ae753f73"
+      ],
+      "note": "New state environmental permit applications for data centers; data centers also leave the state fast-track program"
+     },
+     {
+      "factor": "discretionary_approval_not_granted",
+      "group": "local",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-09-10-cb040da7",
+       "src-wvia-org-2026-01-29-51f08b4b",
+       "src-archbaldpa-gov-nd-e934f8df"
+      ],
+      "note": "needs conditional use; not granted as of this date"
+     },
+     {
+      "factor": "opposing_resolution_or_officials",
+      "group": "opposition_legal",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-01-29-51f08b4b"
+      ]
+     },
+     {
+      "factor": "organized_opposition_group",
+      "group": "opposition_legal",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-06-16-7b2c2414"
+      ],
+      "note": "Stop Archbald Data Centers"
+     },
+     {
+      "factor": "no_disclosed_end_user",
+      "group": "fundamentals",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-01-29-51f08b4b"
+      ],
+      "note": "a source says the end user is not named"
+     }
+    ],
+    "facts_used": 13
+   },
+   "published": {
+    "score": 39.0,
+    "tier": "elevated",
+    "completeness": 0.7,
+    "unknown": [
+     "local_policy",
+     "site_control",
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "utility_or_permitting_tightening",
+      "group": "state_policy",
+      "points": 3.0,
+      "evidence_source_ids": [
+       "src-pa-gov-2026-08-18-ae753f73"
+      ],
+      "note": "New state environmental permit applications for data centers; data centers also leave the state fast-track program"
+     },
+     {
+      "factor": "discretionary_approval_not_granted",
+      "group": "local",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-09-10-cb040da7",
+       "src-wvia-org-2026-01-29-51f08b4b"
+      ],
+      "note": "needs conditional use; not granted as of this date"
+     },
+     {
+      "factor": "opposing_resolution_or_officials",
+      "group": "opposition_legal",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-01-29-51f08b4b"
+      ]
+     },
+     {
+      "factor": "organized_opposition_group",
+      "group": "opposition_legal",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-06-16-7b2c2414"
+      ],
+      "note": "Stop Archbald Data Centers"
+     },
+     {
+      "factor": "no_disclosed_end_user",
+      "group": "fundamentals",
+      "points": 8.0,
+      "evidence_source_ids": [
+       "src-wvia-org-2026-01-29-51f08b4b"
+      ],
+      "note": "a source says the end user is not named"
+     }
+    ],
+    "facts_used": 12
+   }
+  }
+ },
+ {
+  "target": "new:trident-aurora-co",
+  "label": "Trident, Aurora, CO",
+  "decision_date": null,
+  "decision_date_is_latest_possible": true,
+  "error": "no confirmed outcome or date",
+  "results": {}
+ },
+ {
+  "target": "new:brighton-co",
+  "label": "Brighton campus, Brighton, CO",
+  "decision_date": "2026-10-06",
+  "decision_date_is_latest_possible": false,
+  "error": null,
+  "results": {
+   "dated": {
+    "score": 0.0,
+    "tier": "low",
+    "completeness": 0.1,
+    "unknown": [
+     "local_policy",
+     "zoning_path",
+     "approval_status",
+     "opposition",
+     "end_user",
+     "site_control",
+     "power_status",
+     "application_status",
+     "milestones"
+    ],
+    "components": [],
+    "facts_used": 2
+   },
+   "published": {
+    "score": 0.0,
+    "tier": "low",
+    "completeness": 0.1,
+    "unknown": [
+     "local_policy",
+     "zoning_path",
+     "approval_status",
+     "opposition",
+     "end_user",
+     "site_control",
+     "power_status",
+     "application_status",
+     "milestones"
+    ],
+    "components": [],
+    "facts_used": 2
+   }
+  }
+ },
+ {
+  "target": "new:va-technology-park-va",
+  "label": "Virginia Technology Park, Frederick County, VA",
+  "decision_date": "2026-10-28",
+  "decision_date_is_latest_possible": true,
+  "error": null,
+  "results": {
+   "dated": {
+    "score": 13.0,
+    "tier": "low",
+    "completeness": 0.5,
+    "unknown": [
+     "local_policy",
+     "opposition",
+     "end_user",
+     "site_control",
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "utility_or_permitting_tightening",
+      "group": "state_policy",
+      "points": 3.0,
+      "evidence_source_ids": [
+       "src-sfac-virginia-gov-2026-08-19-fbc3d515"
+      ],
+      "note": "Tax on all electricity used at each data center, for two fiscal years"
+     },
+     {
+      "factor": "discretionary_approval_not_granted",
+      "group": "local",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-fcva-granicusideas-com-2026-06-03-910ec544"
+      ],
+      "note": "needs rezoning; not granted as of this date"
+     }
+    ],
+    "facts_used": 5
+   },
+   "published": {
+    "score": 13.0,
+    "tier": "low",
+    "completeness": 0.5,
+    "unknown": [
+     "local_policy",
+     "opposition",
+     "end_user",
+     "site_control",
+     "power_status"
+    ],
+    "components": [
+     {
+      "factor": "utility_or_permitting_tightening",
+      "group": "state_policy",
+      "points": 3.0,
+      "evidence_source_ids": [
+       "src-sfac-virginia-gov-2026-08-19-fbc3d515"
+      ],
+      "note": "Tax on all electricity used at each data center, for two fiscal years"
+     },
+     {
+      "factor": "discretionary_approval_not_granted",
+      "group": "local",
+      "points": 10.0,
+      "evidence_source_ids": [
+       "src-fcva-granicusideas-com-2026-06-03-910ec544"
+      ],
+      "note": "needs rezoning; not granted as of this date"
+     }
+    ],
+    "facts_used": 5
+   }
+  }
+ }
+]

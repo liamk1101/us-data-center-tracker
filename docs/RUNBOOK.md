@@ -1,6 +1,6 @@
 # Runbook
 
-Sections still to come: watchlist pages, risk-weight tuning (Phase 3), the daily automated run and recovery (Phase 4).
+Section still to come: the daily automated run and recovery (Phase 4).
 
 ## Pipeline (Python)
 
@@ -12,6 +12,7 @@ Set up once: `python -m venv .venv`, then `.venv\Scripts\pip install -e .` (Wind
 | Check the data | `python -m pytest tests` and `python -m tracker qa` (writes `review/qa_report.md`) |
 | Refresh OpenStreetMap | `python -m tracker.ingest.osm_geofabrik` (all states, priority order, skips unchanged extracts) or name states: `... texas virginia` |
 | Submit researched facts | `python -m tracker propose FILE.json` (use `--no-fetch` for a dry run that stores nothing) |
+| Rerun the risk backtest | `python -m tracker backtest` (writes `data/master/backtest.json` and the tables in `docs/BACKTEST.md`) |
 | Confirm queued facts | `python -m tracker review` (a person opens each URL, checks the excerpt, answers y/n) |
 | Read a page under the source rules | `python -m tracker fetch URL [--grep REGEX]` (research runs read pages only this way) |
 | Find existing records | `python -m tracker records --state TX --status planned,under_construction [--query words] [--near lat,lon,km]` |
@@ -24,6 +25,19 @@ Set up once: `python -m venv .venv`, then `.venv\Scripts\pip install -e .` (Wind
 **Rejected proposals** are in `review/rejected.json` with the gate's reason. Fix the proposal (usually the excerpt or the value format) and propose again. Never edit `data/master/research_facts.jsonl` by hand.
 
 **Review flags** (`possible_duplicate`, `split_from`, `missing_from_latest_sources`) are listed in the QA report. Records are never merged or deleted automatically.
+
+## State policies and local restrictions
+
+- Add or change one through `propose`, with a `policy:<ST>:<slug>` or `local:<ST>:<slug>` target (fields in `AGENT_UPDATE.md`, section 5). Never edit `data/master/policies.jsonl`: the build writes it.
+- When a pause ends or an order replaces a pledge, propose an `end_date` for the old one and a new target for the order. Do not reuse the old target.
+- When a research run searches a state and finds no statewide action, add the state and date to `reviewed_none_found` in `config/state_policy.json`.
+- Pages to watch for orders go in `config/watchlist.yaml`, after checking robots.txt and terms.
+
+## Tune the risk weights
+
+1. Change the weight in `config/risk_config.yaml` and raise `version`.
+2. Run `python -m tracker backtest`, then `python -m tracker build` and `python -m pytest tests`.
+3. Write the reason and the before-and-after scores in `docs/BACKTEST.md`. Seven cases are too few to fit weights to, so a change needs a reason beyond a better backtest score.
 
 ## Add a source
 

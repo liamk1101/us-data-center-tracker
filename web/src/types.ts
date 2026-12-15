@@ -83,6 +83,11 @@ export interface Project {
   interconnection_status?: string | null;
   energization_status?: string | null;
   site_control?: string | null;
+  power_status?: string | null;
+  energization_date?: string | null;
+  energization_date_is_expected?: boolean | null;
+  energization_date_precision?: 'day' | 'month' | 'year' | null;
+  prior_denial?: string | null;
   local_moratorium_ids?: string[];
   opposition_groups?: string[];
   litigation?: Litigation[];
@@ -91,6 +96,7 @@ export interface Project {
   risk_tier?: RiskTier | null;
   risk_components?: RiskComponent[];
   data_completeness?: number | null;
+  risk_unknown_inputs?: string[];
   signals?: string[];
   possible_stop?: boolean;
   field_sources?: Record<string, string[]>;
@@ -116,16 +122,38 @@ export interface Source {
   kind?: 'dataset' | 'document' | 'geocoder';
 }
 
+/** One state action ("policy:TX:...") or local ban, moratorium or ballot measure ("local:OH:..."). */
+export interface PolicyAction {
+  id: string;
+  level: 'state' | 'local';
+  state: string;
+  policy_type: string;
+  jurisdiction?: string;
+  fips?: string;
+  county_fips?: string;
+  scope?: string;
+  start_date?: string;
+  start_date_is_expected?: boolean;
+  start_date_precision?: 'month' | 'year' | null;
+  end_date?: string;
+  end_date_precision?: 'month' | 'year' | null;
+  duration?: string;
+  exemption?: string[];
+  min_mw?: number;
+  active?: boolean;
+  active_note?: string;
+  source_ids: string[];
+}
+
+/** A state's headline status (its strongest active action) and every action on record. */
 export interface StatePolicy {
-  status?: string;
-  scope?: string | null;
-  effective_date?: string | null;
-  end_date?: string | null;
-  sources?: (string | { url: string; title?: string; publisher?: string; date?: string })[];
+  status: string;
+  scope?: string;
+  effective_date?: string;
+  end_date?: string;
+  as_of?: string;
   source_ids?: string[];
-  as_of?: string | null;
-  summary?: string | null;
-  [k: string]: unknown;
+  actions: PolicyAction[];
 }
 
 export interface StateSummary {
@@ -164,23 +192,6 @@ export interface Signal {
   kind?: string;
 }
 
-export interface JurisdictionPolicy {
-  id: string;
-  jurisdiction?: string;
-  name?: string;
-  fips?: string;
-  county_fips?: string;
-  state?: string;
-  scope?: string;
-  kind?: string;
-  start_date?: string | null;
-  end_date?: string | null;
-  active?: boolean;
-  source_id?: string;
-  source_ids?: string[];
-  [k: string]: unknown;
-}
-
 export interface Manifest {
   schema_version?: number;
   generated_at?: string;
@@ -189,7 +200,7 @@ export interface Manifest {
   files: Record<string, string>;
   context?: Record<string, { value_musd_saar?: number; month?: string; source_id?: string } | null>;
   attribution?: { text: string; url?: string }[];
-  risk?: { limited_data_threshold?: number };
+  risk?: { version?: number; limited_data_threshold?: number; caps?: Record<string, number>; tiers?: Record<string, number> };
 }
 
 export interface TrackerData {
@@ -199,7 +210,7 @@ export interface TrackerData {
   states: Record<string, StateSummary>;
   changes: ChangeEntry[];
   signals: Signal[];
-  policies: { state_policy?: { as_of?: string | null; states?: Record<string, StatePolicy | null>; status_values?: string[] }; local?: JurisdictionPolicy[] };
+  policies: { state_policy?: { as_of?: string | null; states?: Record<string, StatePolicy | null>; status_values?: string[] }; local?: PolicyAction[] };
   geoStates: unknown;
   geoCounties: unknown | null; // lazily loaded unless inlined
 }

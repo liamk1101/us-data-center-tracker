@@ -40,6 +40,11 @@ def test_classify_tiers_and_exclusions():
     assert gate.classify("https://en.wikipedia.org/wiki/X")[0] == "banned"
     assert gate.classify("https://www.datacenterfights.com/x")[0] == "lead_only"
     assert gate.classify("https://random-blog.example.com/x")[0] == "unlisted"
+    for gov in ("https://pub.njleg.state.nj.us/x", "https://www.co.armstrong.tx.us/x", "https://www.spotsylvania.va.us/x",
+                "https://www.putnamcountyga.us/x"):
+        assert gate.classify(gov)[:2] == ("tier", 1), gov
+    for private in ("https://www.multistate.us/x", "https://dcmap.us/x", "https://state-news.us/x"):
+        assert gate.classify(private)[0] == "unlisted", private      # anyone can register a plain .us name
 
 
 def test_numbers_and_dates_must_be_in_excerpt():
@@ -200,3 +205,72 @@ def test_number_forms_seen_in_county_documents():
     from datetime import date
     assert tm.date_in(date(2025, 6, 9), "approved June 09, 2025")[0]
     assert tm.date_in(date(2026, 10, 27), "this 27th day of October, 2026")[0]
+
+
+def test_policy_targets_have_their_own_fields_and_wording_checks():
+    def ok(c):
+        return gate.check_value(c, date(2026, 12, 14))[0]
+    tx, oh = "policy:TX:test-pledge", "local:OH:test-ban"
+    assert ok(ch("policy_type", "pledged_pause", "The governor-elect promised a moratorium on new data centers", target=tx))
+    assert not ok(ch("policy_type", "pledged_pause", "The governor-elect discussed data centers", target=tx))
+    assert ok(ch("policy_type", "conditional_moratorium_pledged", "a moratorium until lawmakers pass protections", target=tx))
+    assert not ok(ch("policy_type", "tax_incentive_pause", "a moratorium until lawmakers pass protections", target=tx))
+    assert ok(ch("policy_type", "ban", "Council voted to prohibit data centers", target=oh))
+    assert not ok(ch("policy_type", "moratorium", "Council voted to prohibit data centers", target=oh))
+    assert not ok(ch("policy_type", "pledged_pause", "promised a moratorium", target=oh))        # state type, local target
+    assert not ok(ch("policy_type", "ban", "Council voted to prohibit data centers", target="local:Ohio:x"))
+    assert not ok(ch("status", "planned", "a planned moratorium", target=tx))                     # project field
+    assert not ok(ch("policy_type", "ban", "Council voted to prohibit data centers"))             # policy field, project target
+    assert ok(ch("state", "TX", "Texas governor-elect", target=tx))
+    assert not ok(ch("state", "OH", "Ohio governor-elect", target=tx))
+
+
+def test_policy_dates_durations_and_exemptions():
+    def ok(c):
+        return gate.check_value(c, date(2026, 12, 14))[0]
+    t = "local:MI:test-moratorium"
+    assert ok(ch("end_date", "2027-04", "a moratorium that runs until April 2027", target=t))
+    assert not ok(ch("end_date", "2027-05", "a moratorium that runs until April 2027", target=t))
+    assert ok(ch("duration", "one year", "adopted a one-year moratorium", target=t))
+    assert ok(ch("duration", "12 months", "adopted a twelve-month moratorium", target=t))
+    assert not ok(ch("duration", "180 days", "adopted a one-year moratorium", target=t))
+    assert ok(ch("exemption", "pending_applications", "does not affect applications already filed", target=t))
+    assert not ok(ch("exemption", "under_construction", "does not affect applications already filed", target=t))
+    assert gate.duration_days("180-day") == 180 and gate.duration_days("six months") == 183
+    assert gate.duration_days("indefinite") is None
+    e = "approved extending the 30-day moratorium on data centers for an additional 180 days"
+    assert ok(ch("duration", "30 days plus 180 days", e, target=t)) and gate.duration_days("30 days plus 180 days") == 210
+    assert not ok(ch("duration", "30 days plus 90 days", e, target=t))
+    assert ok(ch("start_date", "2026-09-22", "voted at its Sept. 22 meeting to impose a moratorium", target=t, pub=date(2026, 10, 6)))
+    assert ok(ch("exemption", "by_right_projects", "does not impact applications subject to administrative processes", target=t))
+    assert not ok(ch("exemption", "by_right_projects", "applies to all data center applications", target=t))
+
+
+def test_state_policy_needs_tier1_or_two_sources():
+    def vd(url, tier, field="policy_type", target="policy:TX:test"):
+        c = ch(field, "pledged_pause", "x", url=url, target=target)
+        return gate.Verdict(change=c, ok=True, tier=tier, domain=gate.host_of(url))
+    one = gate.apply_corroboration([vd("https://a.com/1", 3)])
+    assert not one[0].ok and one[0].pending_human
+    assert all(v.ok for v in gate.apply_corroboration([vd("https://a.com/1", 3), vd("https://b.com/1", 3)]))
+    assert gate.apply_corroboration([vd("https://gov.texas.gov/1", 1)])[0].ok
+    assert gate.apply_corroboration([vd("https://a.com/1", 3, target="local:OH:test")])[0].ok
+
+
+def test_fact_date_must_be_stated_and_not_after_publication():
+    c = ch("officials_opposed", True, "The board voted 6-0 on Oct. 30 to oppose the plan", pub=date(2026, 11, 10))
+    c.fact_date = date(2026, 10, 30)
+    assert gate.check_value(c, date(2026, 12, 14))[0]
+    c.fact_date = date(2026, 10, 29)
+    assert not gate.check_value(c, date(2026, 12, 14))[0]
+    c.date_excerpt = "At its meeting October 29, 2026"
+    assert gate.check_value(c, date(2026, 12, 14))[0]
+
+
+def test_undisclosed_end_user_needs_wording():
+    def ok(e):
+        return gate.check_value(ch("end_user_disclosed", False, e), date(2026, 12, 14))[0]
+    assert ok("The developer has not named a tenant for the campus")
+    assert ok("The end user was not disclosed")
+    assert not ok("The county announced a company campus")
+    assert not gate.check_value(ch("end_user_disclosed", True, "The tenant is Meta"), date(2026, 12, 14))[0]
