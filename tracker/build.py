@@ -17,6 +17,7 @@ from tracker.publish import site
 from tracker.resolve import campus
 from tracker.risk import engine
 from tracker.signals import store as signal_store
+from tracker.signals.match import Matcher
 from tracker.store import (CHANGE_LOG, PROJECTS, RESEARCH_FACTS, SourceRegistry, load_registry, read_jsonl, save_registry,
                            write_jsonl)
 
@@ -137,6 +138,8 @@ def run(today: date | None = None, overlay=None, baseline: bool = False) -> dict
 
     # Signals are attached after scoring, so an unverified report can never add risk points.
     signals = signal_store.load()
+    if signal_store.rematch(signals, Matcher([p.model_dump(mode="json") for p in projects])):
+        signal_store.save(signals)
     stops = signal_store.possible_stops(signals, [p.model_dump(mode="json", include={"id", "status"}) for p in projects])
     shown = signal_store.published(signals, today)
     for p in projects:

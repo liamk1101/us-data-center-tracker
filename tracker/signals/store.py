@@ -83,6 +83,20 @@ def add(existing: list[Signal], new: list[Signal]) -> list[Signal]:
     return added
 
 
+def rematch(signals: list[Signal], matcher: Matcher) -> list[Signal]:
+    """Link open headlines that matched nothing to projects added since. -> the ones linked."""
+    out = []
+    for s in signals:
+        if s.kind != "news" or s.status != "open" or s.matched_project_ids:
+            continue
+        m = matcher.match(s.headline, {s.state} if s.state else set(), about_data_center=True)
+        if m.project_ids:
+            s.matched_project_ids, s.match_confidence, s.match_rule = m.project_ids, m.confidence, m.rule
+            s.state, s.place = s.state or m.state, m.place or s.place
+            out.append(s)
+    return out
+
+
 def prune(signals: list[Signal], today: date) -> list[Signal]:
     """Old leads leave the file (they stay in git history). Open signals on a tracked project never do."""
     out = []

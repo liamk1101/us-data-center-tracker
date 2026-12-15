@@ -127,7 +127,7 @@ A signal is an unverified lead: a headline, or a change on a government page, th
 | Its county, under the same condition | 0.60 |
 | Its company and state, both in the headline, when that is its only one there | 0.50 |
 
-If several tracked projects share the place, none is picked and the signal shows only the place. If the state is uncertain, a place match is capped at 0.50.
+Open headlines that matched nothing are tried again whenever the records are rebuilt, so a project added later picks up its earlier news. If several tracked projects share the place, none is picked and the signal shows only the place. If the state is uncertain, a place match is capped at 0.50.
 
 **"Possible stop: unverified"** appears on a planned or under-construction project when, within 7 days:
 

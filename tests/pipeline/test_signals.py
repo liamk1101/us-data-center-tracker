@@ -347,3 +347,17 @@ def test_a_long_gdelt_gap_is_a_failure_not_a_quiet_day(monkeypatch, tmp_path, mi
     monkeypatch.setattr(build, "run", lambda **k: {"projects": 0, "held_back": 0, "published_changed": [], "possible_stops": {}, "changes": [], "bulk": {}})
     rep = daily.run(skip={"epoch", "census", "pnnl", "osm", "rss", "watchlist"})
     assert rep["ok"] and ("gdelt gap" in rep["failures"]) == reported
+
+
+def test_open_headlines_link_to_a_project_added_later():
+    def lead(i, headline, state, **k):
+        return Signal(**{**dict(id=f"sig-{i}", url=f"https://e{i}.com/a", outlet="E", domain=f"e{i}.com", date=date(2026, 12, 14), headline=headline,
+                                keyword_class="stop", kind="news", found_by="gdelt", tier=3, state=state,
+                                first_seen=datetime(2026, 12, 14, tzinfo=timezone.utc)), **k})
+    signals = [lead(1, "Company halts work at Mason County data center", "WV"), lead(2, "Council denies data center in Ohio", "OH"),
+               lead(3, "Mason County data center halted", "WV", status="resolved")]
+    new = {"id": "dc-new", "name": "Monarch Cloud Campus", "state": "WV", "status": "under_construction", "county": "Mason County", "owner": "Nscale"}
+    assert [s.id for s in store.rematch(signals, Matcher([new]))] == ["sig-1"]
+    assert (signals[0].matched_project_ids, signals[0].match_confidence, signals[0].match_rule) == (["dc-new"], 0.60, "county")
+    assert not signals[1].matched_project_ids and not signals[2].matched_project_ids
+    assert store.rematch(signals, Matcher([new])) == []                  # a second run changes nothing
