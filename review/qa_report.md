@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-15 20:23 UTC. 1290 records, 305 cited sources.
+Generated 2026-12-16 20:33 UTC. 1290 records, 305 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-15 20:23 UTC. 1290 records, 305 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **59** (3 on tracked projects, 3 from outlets not yet reviewed and kept off the site)
+- Open signals: **130** (14 on tracked projects, 32 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -187,6 +187,17 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-16 | other | Opponents rally against Entergy Louisiana power project for Meta data center | ksla.com | Meta Richland Parish Data Center | 0.5 | sig-fed7a1ebb625 |
+| 2026-12-16 | other | Harlingen commissioners to hold workshop on proposed data center rules | krgv.com | Project HRL 101 | 0.7 | sig-d3f150c57883 |
+| 2026-12-16 | policy | Houston city council member proposes ordinance to regulate data centers | abc13.com | Serverfarm CTX2 | 0.7 | sig-ccadde5dfcbf |
+| 2026-12-16 | other | Botetourt County supervisors move forward with public hearing on new Google data center | wset.com | Google Data Center Campus in Botetourt County | 0.85 | sig-c361f6180cab |
+| 2026-12-16 | other | Powhatan County, Virginia: Agenda Center | powhatanva.gov | Data Center Development on Page Road | 0.6 | sig-92767a351cbd |
+| 2026-12-16 | other | Oracle announces completion of gigawatt-scale AI data center campus in Abilene | ktxs.com | OpenAI Stargate Shackelford | 0.5 | sig-69a52e65b97b |
+| 2026-12-16 | other | What's next for Compass Datacenters in Shawnee County? | kmaj1440.com | CU-26-203 Compass Datacenters | 0.85 | sig-4d26f5ced6b5 |
+| 2026-12-16 | approval | Marana Town Council approves data center agreement amid $350 million compensation claim | kold.com | Luckett Road North and South Data Centers | 0.7 | sig-1dd1ee1f76d4 |
+| 2026-12-16 | approval | Marana approves deal to settle $350M land claim for data center | kvoa.com | Luckett Road North and South Data Centers | 0.7 | sig-0b74208b3cb3 |
+| 2026-12-15 | policy | Union residents urge council to pause Panattoni data center project | daytondailynews.com | Project Flyer | 0.85 | sig-cde79c7469e5 |
+| 2026-12-15 | other | 3 data centers underway in Cameron County as ERCOT projects massive spike in power grid | krgv.com | Project HRL 101 | 0.6 | sig-cdc974e4ed6e |
 | 2026-12-15 | approval | Cumberland County PAX-1 data center advances amid neighbor concerns | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-680128144620 |
 | 2026-12-15 | stop | Shawnee County Planning Commission votes against recommending data center approval | wibw.com | CU-26-203 Compass Datacenters | 0.6 | sig-4b35756c925d |
 | 2026-12-14 | stop | Company halts work at Mason County data center | newsandsentinel.com | Monarch Cloud Campus | 0.6 | sig-76f0e99344de |
