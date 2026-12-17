@@ -1,38 +1,38 @@
 # Data QA report
 
-Generated 2026-12-16 20:33 UTC. 1290 records, 305 cited sources.
+Generated 2026-12-17 17:53 UTC. 1292 records, 313 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **13**
-- Fields where sources differ: **62**
+- Fields where sources differ: **67**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **130** (14 on tracked projects, 32 from outlets not yet reviewed and kept off the site)
+- Open signals: **191** (27 on tracked projects, 55 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1060 |
+| operating | 1058 |
 | planned | 133 |
 | stopped | 7 |
-| under_construction | 90 |
+| under_construction | 94 |
 
 ## Records by origin
 
 | Datasets | Records |
 |---|---|
 | epoch | 49 |
-| epoch + osm + pnnl | 12 |
-| epoch + pnnl | 5 |
+| epoch + osm + pnnl | 16 |
+| epoch + pnnl | 1 |
 | new | 143 |
-| osm | 46 |
-| osm + pnnl | 655 |
-| pnnl | 380 |
+| osm | 48 |
+| osm + pnnl | 767 |
+| pnnl | 268 |
 
 ## Location precision
 
@@ -41,13 +41,13 @@ Generated 2026-12-16 20:33 UTC. 1290 records, 305 cited sources.
 | county | 56 |
 | exact | 988 |
 | municipality | 86 |
-| street | 160 |
+| street | 162 |
 
 Approximate locations (hollow dots): 144
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 223
+- Pipeline records (planned + under construction): 227
 - With a disclosed cost: 57
 - With a third-party cost estimate: 0
 - With MW: 15
@@ -70,9 +70,12 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
 | IN | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | LA | 2 | 1 (50%) | 1 (50%) | 1 (50%) | 1 (50%) | 0 (0%) | 0 |
+| WY | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | KS | 1 | 1 (100%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | MI | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 |
+| NE | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NM | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| NV | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | OK | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | OR | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | UT | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
@@ -84,20 +87,20 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1290 | 100% |
-| lon | 1290 | 100% |
-| state | 1290 | 100% |
-| status | 1290 | 100% |
-| county | 1250 | 97% |
-| county_fips | 1245 | 97% |
-| status_as_of | 1147 | 89% |
+| lat | 1292 | 100% |
+| lon | 1292 | 100% |
+| state | 1292 | 100% |
+| status | 1292 | 100% |
+| county | 1252 | 97% |
+| county_fips | 1247 | 97% |
+| status_as_of | 1149 | 89% |
 | name | 1082 | 84% |
 | buildings | 915 | 71% |
 | operator | 675 | 52% |
-| address | 558 | 43% |
-| municipality | 544 | 42% |
-| status_detail | 514 | 40% |
-| aliases | 235 | 18% |
+| address | 615 | 48% |
+| municipality | 600 | 46% |
+| status_detail | 402 | 31% |
+| aliases | 238 | 18% |
 | owner | 129 | 10% |
 | stage | 91 | 7% |
 | developer | 84 | 7% |
@@ -148,9 +151,9 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | WA | 31 |
 | NY | 28 |
 | CO | 25 |
+| MO | 21 |
 | TN | 20 |
 | IA | 19 |
-| MO | 19 |
 | NC | 19 |
 | WI | 18 |
 | NV | 17 |
@@ -187,13 +190,26 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-17 | other | Harlingen residents weigh in on proposed data center rules | krgv.com | Project HRL 101 | 0.7 | sig-e3579a375795 |
+| 2026-12-17 | other | Mason County data center project faces landslide red flags | herald-dispatch.com | Monarch Cloud Campus | 0.6 | sig-c73de3faf6df |
+| 2026-12-17 | other | Meta Data Center in Richland Parish causing sales tax boom in NELA: Data shows | knoe.com | Meta Richland Parish Data Center | 0.85 | sig-b769394b8c15 |
+| 2026-12-17 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-7beb0cec3147 |
+| 2026-12-17 | approval | LPSC approves Entergy project to supply power to Meta data center in Richland Parish | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.85 | sig-39d12466a309 |
+| 2026-12-17 | other | Google to build Columbia County data center with Georgia-grown timber | wrdw.com | Columbia County data center | 0.85 | sig-1a5dfcaa9bb2 |
+| 2026-12-17 | approval | Louisiana PSC votes 4-1 to approve Entergy plan for gas plants to power Richland Parish data center | ksla.com | Meta Richland Parish Data Center | 0.6 | sig-16477d304534 |
+| 2026-12-17 | approval | Louisiana PSC approves $13 billion power plant expansion for Meta data center | ktbs.com | Meta Richland Parish Data Center | 0.5 | sig-160010769cc7 |
 | 2026-12-16 | other | Opponents rally against Entergy Louisiana power project for Meta data center | ksla.com | Meta Richland Parish Data Center | 0.5 | sig-fed7a1ebb625 |
+| 2026-12-16 | approval | Louisiana approves Entergy's $15B plans for Meta data center | theadvocate.com | Meta Richland Parish Data Center | 0.5 | sig-f24496d003e5 |
+| 2026-12-16 | other | Louisiana Teachers Get Second Round Of Huge Bonuses Fueled By Meta Data Center | dailycaller.com | Meta Richland Parish Data Center | 0.5 | sig-e87c219e25c8 |
 | 2026-12-16 | other | Harlingen commissioners to hold workshop on proposed data center rules | krgv.com | Project HRL 101 | 0.7 | sig-d3f150c57883 |
 | 2026-12-16 | policy | Houston city council member proposes ordinance to regulate data centers | abc13.com | Serverfarm CTX2 | 0.7 | sig-ccadde5dfcbf |
+| 2026-12-16 | other | Louisiana Public Service Commission to vote today on Meta data center power plant expansion | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.5 | sig-c8e75346231e |
 | 2026-12-16 | other | Botetourt County supervisors move forward with public hearing on new Google data center | wset.com | Google Data Center Campus in Botetourt County | 0.85 | sig-c361f6180cab |
 | 2026-12-16 | other | Powhatan County, Virginia: Agenda Center | powhatanva.gov | Data Center Development on Page Road | 0.6 | sig-92767a351cbd |
 | 2026-12-16 | other | Oracle announces completion of gigawatt-scale AI data center campus in Abilene | ktxs.com | OpenAI Stargate Shackelford | 0.5 | sig-69a52e65b97b |
+| 2026-12-16 | approval | OpenAI Details $7.6M in Effingham County Community Grants-Effingham Herald | effinghamherald.net | Project Camellia | 0.85 | sig-62d3b4d6da3a |
 | 2026-12-16 | other | What's next for Compass Datacenters in Shawnee County? | kmaj1440.com | CU-26-203 Compass Datacenters | 0.85 | sig-4d26f5ced6b5 |
+| 2026-12-16 | other | Northeast Louisiana experiences record third quarter sales tax revenue due to Meta data center | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.5 | sig-24a5d17817b4 |
 | 2026-12-16 | approval | Marana Town Council approves data center agreement amid $350 million compensation claim | kold.com | Luckett Road North and South Data Centers | 0.7 | sig-1dd1ee1f76d4 |
 | 2026-12-16 | approval | Marana approves deal to settle $350M land claim for data center | kvoa.com | Luckett Road North and South Data Centers | 0.7 | sig-0b74208b3cb3 |
 | 2026-12-15 | policy | Union residents urge council to pause Panattoni data center project | daytondailynews.com | Project Flyer | 0.85 | sig-cde79c7469e5 |
@@ -266,7 +282,9 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-go2a7ibky3 | None | status |
 | dc-ib3437j5yr | Westlake Data Center | status |
 | dc-imgt6dmuo6 | Stack Infrastructure - POR03 | status |
+| dc-j5b6z6uovn | Project Jade Data Center | status |
 | dc-jcbtgje6ri | Atlanta West | address |
+| dc-liijjicmac | Switch Las Vegas 11 | status |
 | dc-lot4aonhev | CoreWeave Lancaster Greenfield site | status_detail |
 | dc-lv5mdbbkqr | Pennsylvania Digital 1 (PAX-1) | status |
 | dc-lvrgabkgtl | PowerHouse Pacific Building 3 | status |
@@ -284,6 +302,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-r3ods6qazu | None | status |
 | dc-r45fquqmwe | Fermi Matador | status |
 | dc-r6qh4p6y5i | Meta Beaver Dam Data Center | status |
+| dc-rhjg6snp6p | Google Lincoln Data Center | status |
 | dc-rno2minuo7 | PowerHouse Pacific Building 2 | status |
 | dc-rv7ghhrj6d | LCO 1 | status |
 | dc-rwgk3tffoi | Microsoft Goodyear Airpark Campus | status |
@@ -299,7 +318,9 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-yax54fn3th | Kline Township Data Center Development | acres |
 | dc-yjvk7aurve | DFW2-DC1 Project | status |
 | dc-ysvlls6c47 | Microsoft CHI11 Data Center | status |
+| dc-yv2lgojsz7 | Meta Rosemount | status |
 | dc-yvyzial5wp | PowerHouse CTP-03 | status |
+| dc-z2hw5lela3 | Meta Cheyenne Data Center | status |
 
 ## Flagged for review
 
