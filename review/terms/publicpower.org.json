@@ -1,0 +1,12 @@
+{
+ "domain": "publicpower.org",
+ "publisher": "American Public Power Association (Public Power Daily)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.publicpower.org/terms-use",
+ "evidence": "Terms page not read: robots.txt disallows fetching the terms paths.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

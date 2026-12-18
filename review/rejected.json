@@ -1,5 +1,19 @@
 [
  {
+  "id": "chg-2768d7de5674",
+  "target": "local:KY:mercer-county-moratorium",
+  "field": "duration",
+  "value": "one year",
+  "url": "https://www.wkms.org/2026-08-12/a-kentucky-county-passes-a-data-center-moratorium-with-a-city-sized-hole",
+  "publisher": "WKMS (Kentucky Public Radio)",
+  "title": "A Kentucky county passes a data center moratorium — with a city-sized hole",
+  "pub_date": "2026-08-12",
+  "evidence_excerpt": "The Mercer County Fiscal Court passed an ordinance by a unanimous vote that morning for a one-year moratorium on any application to construct a new data center",
+  "notes": "",
+  "reason": "source domain is not on the allowlist (check its terms, then add it)",
+  "rejected_at": "2026-12-18T20:36:42+00:00"
+ },
+ {
   "id": "chg-39af144508fe",
   "target": "local:AZ:pima-county-moratorium",
   "field": "exemption",
@@ -26,6 +40,34 @@
   "notes": "cost_basis: whole project; stated as \"$10-plus-billion\" (a floor).",
   "reason": "number 10000000000 not found in excerpt",
   "rejected_at": "2026-12-14T23:38:23+00:00"
+ },
+ {
+  "id": "chg-5dcfae842378",
+  "target": "local:KY:mercer-county-moratorium",
+  "field": "scope",
+  "value": "Applications to construct new data centers in unincorporated areas of the county; does not reach incorporated cities.",
+  "url": "https://www.wkms.org/2026-08-12/a-kentucky-county-passes-a-data-center-moratorium-with-a-city-sized-hole",
+  "publisher": "WKMS (Kentucky Public Radio)",
+  "title": "A Kentucky county passes a data center moratorium — with a city-sized hole",
+  "pub_date": "2026-08-12",
+  "evidence_excerpt": "a one-year moratorium on any application to construct a new data center in unincorporated areas of the county.",
+  "notes": "WKMS: the moratorium does not apply inside cities (e.g., Burgin, if it annexes the land). Per Kentucky Lantern (2026-12-15, robots-barred, not cited) it was still in place in December; Harrodsburg separately allows data centers at its industrial site.",
+  "reason": "source domain is not on the allowlist (check its terms, then add it)",
+  "rejected_at": "2026-12-18T20:36:42+00:00"
+ },
+ {
+  "id": "chg-7c083519df86",
+  "target": "local:KY:mercer-county-moratorium",
+  "field": "policy_type",
+  "value": "moratorium",
+  "url": "https://www.wkms.org/2026-08-12/a-kentucky-county-passes-a-data-center-moratorium-with-a-city-sized-hole",
+  "publisher": "WKMS (Kentucky Public Radio)",
+  "title": "A Kentucky county passes a data center moratorium — with a city-sized hole",
+  "pub_date": "2026-08-12",
+  "evidence_excerpt": "The Mercer County Fiscal Court passed an ordinance by a unanimous vote that morning for a one-year moratorium on any application to construct a new data center",
+  "notes": "",
+  "reason": "source domain is not on the allowlist (check its terms, then add it)",
+  "rejected_at": "2026-12-18T20:36:42+00:00"
  },
  {
   "id": "chg-a7c06139af41",

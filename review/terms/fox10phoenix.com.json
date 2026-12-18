@@ -1,0 +1,12 @@
+{
+ "domain": "fox10phoenix.com",
+ "publisher": "FOX 10 Phoenix (Fox Television Stations)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.foxlocal.com/terms-of-use",
+ "evidence": "Fox terms: 'you may not copy, download, stream, scrape, capture, reproduce... or otherwise use any Content'; also bars data mining for AI.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

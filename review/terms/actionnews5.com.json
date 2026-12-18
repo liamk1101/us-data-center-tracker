@@ -1,0 +1,12 @@
+{
+ "domain": "actionnews5.com",
+ "publisher": "WMC Action News 5 (Gray Media)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.actionnews5.com/terms-of-service/",
+ "evidence": "robots.txt disallows our fetch, including the terms page; terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

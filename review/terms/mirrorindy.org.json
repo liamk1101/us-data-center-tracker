@@ -1,0 +1,12 @@
+{
+ "domain": "mirrorindy.org",
+ "publisher": "Mirror Indy",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://mirrorindy.org/terms-of-use/",
+ "evidence": "Terms: agree not to 'Use any robot, spider, or other automatic device, process, or means to access the Website'; license for personal, non-commercial use only.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

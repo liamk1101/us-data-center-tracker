@@ -1,0 +1,12 @@
+{
+ "domain": "content.govdelivery.com",
+ "publisher": "GovDelivery (Granicus) bulletin host for government agencies",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": null,
+ "evidence": "No terms page found at common paths (terms, terms-of-use, privacy, legal all 404); terms could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

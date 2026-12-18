@@ -1,0 +1,12 @@
+{
+ "domain": "localnewsmatters.org",
+ "publisher": "Local News Matters (Bay City News Foundation)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://localnewsmatters.org/terms-of-use/",
+ "evidence": "Users may not 'Use any robot, spider, scraping tool, or other automated means to retrieve or index Site content without our prior written consent'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

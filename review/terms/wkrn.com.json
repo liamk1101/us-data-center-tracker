@@ -1,0 +1,12 @@
+{
+ "domain": "wkrn.com",
+ "publisher": "WKRN News 2 (Nexstar)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.wkrn.com/terms-of-use/",
+ "evidence": "robots.txt disallows our fetch, including the terms page; terms not read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "louisianaradionetwork.com",
+ "publisher": "Louisiana Radio Network",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": null,
+ "evidence": "No terms of use page found at common paths (404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

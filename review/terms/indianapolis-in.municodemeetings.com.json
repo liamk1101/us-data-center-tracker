@@ -1,0 +1,12 @@
+{
+ "domain": "indianapolis-in.municodemeetings.com",
+ "publisher": "City of Indianapolis / Marion County meetings portal (Municode Meetings)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://indianapolis-in.municodemeetings.com/terms-of-use",
+ "evidence": "Server disconnected without a response on every terms path tried (/terms-use, /terms-of-use, /terms); terms not read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "ktxs.com",
+ "publisher": "KTXS-TV (Sinclair)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://ktxs.com/terms",
+ "evidence": "Terms page not read: robots.txt disallows fetching https://ktxs.com/terms.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

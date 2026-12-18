@@ -1,0 +1,12 @@
+{
+ "domain": "wvpublic.org",
+ "publisher": "West Virginia Public Broadcasting",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://wvpublic.org/terms-of-use/",
+ "evidence": "Terms and privacy pages return HTTP 403 to automated requests; could not be read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

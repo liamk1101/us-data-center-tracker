@@ -1,0 +1,12 @@
+{
+ "domain": "hermistonherald.com",
+ "publisher": "Hermiston Herald (EO Media Group)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://hermistonherald.com/terms-of-service/",
+ "evidence": "Terms: 'You may download material from the Service for your personal, non-commercial use only'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

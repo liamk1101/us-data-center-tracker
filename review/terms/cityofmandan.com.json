@@ -1,0 +1,12 @@
+{
+ "domain": "cityofmandan.com",
+ "publisher": "City of Mandan, North Dakota",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": null,
+ "evidence": "robots.txt disallows our fetcher on the terms paths tried (/disclaimer, /privacy, /terms, /legal); terms could not be read.",
+ "robots_txt": "disallows (our User-Agent or Anthropic's crawlers)",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

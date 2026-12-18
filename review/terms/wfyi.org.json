@@ -3,10 +3,10 @@
  "publisher": "WFYI (Indianapolis public media)",
  "tier": 3,
  "kind": "news",
- "automated_access": "unknown",
- "terms_url": null,
- "evidence": "No terms page found at common paths (404).",
+ "automated_access": "barred",
+ "terms_url": "https://www.wfyi.org/privacy",
+ "evidence": "Website Rules, '1. Personal Uses Permitted': 'You shall not ... in any way use or exploit any Information for commercial purposes'.",
  "robots_txt": "allows",
- "checked": "2026-12-15",
- "status": "added to allowlist"
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
 }

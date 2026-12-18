@@ -1,0 +1,12 @@
+{
+ "domain": "thesalinebarn.com",
+ "publisher": "Related Digital (The Barn Data Center project site)",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://www.thesalinebarn.com/terms",
+ "evidence": "Script-rendered site; /terms, /terms-of-use and /privacy-policy return only the page title, no terms text readable.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "krgv.com",
+ "publisher": "KRGV Channel 5 News",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.krgv.com/pages/privacy",
+ "evidence": "No terms of use page found (terms, terms-of-use, site/terms paths 404); privacy policy has no automated-access clause.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

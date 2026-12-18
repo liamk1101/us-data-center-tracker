@@ -1,0 +1,12 @@
+{
+ "domain": "wemu.org",
+ "publisher": "WEMU (Eastern Michigan University public radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.wemu.org/terms-of-use",
+ "evidence": "No terms page found at common paths (/terms-of-use, /privacy-policy, /about/terms-of-use, /policies, /legal all HTTP 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

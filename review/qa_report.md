@@ -1,17 +1,17 @@
 # Data QA report
 
-Generated 2026-12-18 17:36 UTC. 1304 records, 320 cited sources.
+Generated 2026-12-18 20:42 UTC. 1304 records, 330 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **13**
-- Fields where sources differ: **68**
+- Fields where sources differ: **69**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
-- Proposed changes rejected by the gate (`review/rejected.json`): **3**
+- Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **264** (40 on tracked projects, 89 from outlets not yet reviewed and kept off the site)
+- Open signals: **263** (42 on tracked projects, 89 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -48,7 +48,7 @@ Approximate locations (hollow dots): 144
 ## Pipeline coverage
 
 - Pipeline records (planned + under construction): 234
-- With a disclosed cost: 57
+- With a disclosed cost: 58
 - With a third-party cost estimate: 0
 - With MW: 15
 
@@ -75,7 +75,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | WY | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | CA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | KS | 1 | 1 (100%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
-| MI | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 |
+| MI | 1 | 1 (100%) | 1 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 |
 | NE | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NM | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NV | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
@@ -100,26 +100,26 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | name | 1092 | 84% |
 | buildings | 923 | 71% |
 | address | 742 | 57% |
-| municipality | 716 | 55% |
+| municipality | 717 | 55% |
 | operator | 680 | 52% |
 | aliases | 241 | 18% |
 | status_detail | 236 | 18% |
 | owner | 132 | 10% |
 | stage | 91 | 7% |
-| developer | 84 | 6% |
+| developer | 85 | 7% |
 | construction_start_date | 77 | 6% |
 | mw_facility | 69 | 5% |
 | mw_basis | 68 | 5% |
-| cost_disclosed_usd | 61 | 5% |
-| cost_basis | 61 | 5% |
-| acres | 60 | 5% |
+| cost_disclosed_usd | 62 | 5% |
+| cost_basis | 62 | 5% |
+| acres | 61 | 5% |
 | cost_estimate_usd | 54 | 4% |
 | cost_estimate_by | 54 | 4% |
 | sq_ft | 49 | 4% |
-| zoning_path | 39 | 3% |
-| permits | 36 | 3% |
+| zoning_path | 40 | 3% |
+| permits | 37 | 3% |
 | construction_end_date | 35 | 3% |
-| end_user | 31 | 2% |
+| end_user | 32 | 2% |
 | approval_date | 19 | 1% |
 | utility | 17 | 1% |
 | application_date | 16 | 1% |
@@ -127,14 +127,15 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | site_control | 7 | 1% |
 | decision_date | 6 | 0% |
 | officials_opposed | 4 | 0% |
+| litigation | 4 | 0% |
 | energization_status | 3 | 0% |
-| litigation | 3 | 0% |
 | power_status | 2 | 0% |
 | iso_rto | 2 | 0% |
 | opposition_groups | 2 | 0% |
 | mw_it | 2 | 0% |
 | cost_announced_date | 2 | 0% |
 | interconnection_status | 1 | 0% |
+| prior_denial | 1 | 0% |
 | energization_date | 1 | 0% |
 
 ## Records by state
@@ -202,6 +203,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | 2026-12-18 | other | Botetourt County, Virginia: Special Meeting of the Botetourt County Board of Supervisors | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.85 | sig-34c0a33a42bb |
 | 2026-12-18 | approval | FERC approves pipeline for Project Jupiter data center | abqjournal.com | Project Jupiter | 0.95 | sig-2768913bca67 |
 | 2026-12-18 | policy | Botetourt County, Virginia: Economic Development Authority Special Meeting Agenda-December 29, 2026 | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.6 | sig-032191c6a241 |
+| 2026-12-17 | policy | State approves major tax break for Saline Township data center | wxyz.com | The Barn Data Center | 0.7 | sig-f63524236e4c |
 | 2026-12-17 | other | Harlingen residents weigh in on proposed data center rules | krgv.com | Project HRL 101 | 0.7 | sig-e3579a375795 |
 | 2026-12-17 | policy | Louisiana regulators greenlight 7 new Entergy gas plants for Meta | utilitydive.com | Meta Richland Parish Data Center | 0.5 | sig-d6b4451e0745 |
 | 2026-12-17 | approval | Federal energy commission approves pipeline to power Project Jupiter data center | kvia.com | Project Jupiter | 0.95 | sig-d2796c55c37e |
@@ -211,7 +213,6 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | 2026-12-17 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-7beb0cec3147 |
 | 2026-12-17 | other | Company behind Eagle Mountain data center purchases nearly 300 acres of surrounding land | ksl.com | QTS Eagle Mountain | 0.7 | sig-6e3b96dff413 |
 | 2026-12-17 | approval | LPSC approves Entergy project to supply power to Meta data center in Richland Parish | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.85 | sig-39d12466a309 |
-| 2026-12-17 | other | Google to build Columbia County data center with Georgia-grown timber | wrdw.com | Columbia County data center | 0.85 | sig-1a5dfcaa9bb2 |
 | 2026-12-17 | approval | Louisiana PSC votes 4-1 to approve Entergy plan for gas plants to power Richland Parish data center | ksla.com | Meta Richland Parish Data Center | 0.6 | sig-16477d304534 |
 | 2026-12-17 | approval | Louisiana PSC approves $13 billion power plant expansion for Meta data center | ktbs.com | Meta Richland Parish Data Center | 0.5 | sig-160010769cc7 |
 | 2026-12-16 | other | Opponents rally against Entergy Louisiana power project for Meta data center | ksla.com | Meta Richland Parish Data Center | 0.5 | sig-fed7a1ebb625 |
@@ -225,6 +226,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | 2026-12-16 | other | Oracle announces completion of gigawatt-scale AI data center campus in Abilene | ktxs.com | OpenAI Stargate Shackelford | 0.5 | sig-69a52e65b97b |
 | 2026-12-16 | approval | OpenAI Details $7.6M in Effingham County Community Grants-Effingham Herald | effinghamherald.net | Project Camellia | 0.85 | sig-62d3b4d6da3a |
 | 2026-12-16 | other | What's next for Compass Datacenters in Shawnee County? | kmaj1440.com | CU-26-203 Compass Datacenters | 0.85 | sig-4d26f5ced6b5 |
+| 2026-12-16 | approval | Michigan State Tax Commission approves exemption for Saline Township data center | wemu.org | The Barn Data Center | 0.7 | sig-2bd528922c31 |
 | 2026-12-16 | other | Northeast Louisiana experiences record third quarter sales tax revenue due to Meta data center | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.5 | sig-24a5d17817b4 |
 | 2026-12-16 | approval | Marana Town Council approves data center agreement amid $350 million compensation claim | kold.com | Luckett Road North and South Data Centers | 0.7 | sig-1dd1ee1f76d4 |
 | 2026-12-16 | approval | Marana approves deal to settle $350M land claim for data center | kvoa.com | Luckett Road North and South Data Centers | 0.7 | sig-0b74208b3cb3 |
@@ -232,6 +234,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | 2026-12-15 | other | 3 data centers underway in Cameron County as ERCOT projects massive spike in power grid | krgv.com | Project HRL 101 | 0.6 | sig-cdc974e4ed6e |
 | 2026-12-15 | approval | Cumberland County PAX-1 data center advances amid neighbor concerns | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-680128144620 |
 | 2026-12-15 | stop | Shawnee County Planning Commission votes against recommending data center approval | wibw.com | CU-26-203 Compass Datacenters | 0.6 | sig-4b35756c925d |
+| 2026-12-15 | policy | State approves tax break for $43B Oracle, OpenAI data center near Saline | themorningsun.com | The Barn Data Center | 0.85 | sig-27350457c5b0 |
 | 2026-12-14 | stop | Company halts work at Mason County data center | newsandsentinel.com | Monarch Cloud Campus | 0.6 | sig-76f0e99344de |
 
 ## Possible duplicates (research records near another record of the same company)
@@ -314,6 +317,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-q2uj4co6vl | Meta Richland Parish Data Center | status |
 | dc-qcp7gmna32 | None | status |
 | dc-qnp7632zj7 | Project Jupiter | status |
+| dc-qy4x663qr2 | The Barn Data Center | cost_disclosed_usd |
 | dc-qy4x663qr2 | The Barn Data Center | status |
 | dc-r3ods6qazu | None | status |
 | dc-r45fquqmwe | Fermi Matador | status |
@@ -384,8 +388,11 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 
 | Target | Field | Value | URL | Reason |
 |---|---|---|---|---|
+| local:KY:mercer-county-moratorium | duration | one year | https://www.wkms.org/2026-08-12/a-kentucky-county-passes-a-data-center | source domain is not on the allowlist (check its terms, then add it) |
 | local:AZ:pima-county-moratorium | exemption | pending_applications | https://www.kjzz.org/fronteras-desk/2026-09-23/pima-county-passes-120- | excerpt has no wording that supports exemption=pending_applications |
 | new:delhi-township-mi | cost_disclosed_usd | 10000000000 | https://www.bridgemi.com/michigan-environment-watch/michigan-township- | number 10000000000 not found in excerpt |
+| local:KY:mercer-county-moratorium | scope | Applications to construct new data cente | https://www.wkms.org/2026-08-12/a-kentucky-county-passes-a-data-center | source domain is not on the allowlist (check its terms, then add it) |
+| local:KY:mercer-county-moratorium | policy_type | moratorium | https://www.wkms.org/2026-08-12/a-kentucky-county-passes-a-data-center | source domain is not on the allowlist (check its terms, then add it) |
 | new:westfield-ma | name | Servistar Data Center | https://www.cityofwestfield.org/AgendaCenter/ViewFile/Minutes/_0618202 | excerpt not found on the source page |
 
 ## Waiting for human confirmation

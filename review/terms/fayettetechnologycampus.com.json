@@ -1,0 +1,12 @@
+{
+ "domain": "fayettetechnologycampus.com",
+ "publisher": "Big Watt Digital (Fayette Technology Campus project site)",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": "https://fayettetechnologycampus.com/terms",
+ "evidence": "No terms page found at common paths (/terms, /terms-of-use, /privacy-policy all HTTP 404).",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

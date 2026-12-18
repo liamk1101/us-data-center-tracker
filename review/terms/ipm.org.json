@@ -1,0 +1,12 @@
+{
+ "domain": "ipm.org",
+ "publisher": "Indiana Public Media (Indiana University)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.ipm.org/about/privacy",
+ "evidence": "Privacy page refers to a separate Terms of Use, which was not found (/about/terms, /about/terms-of-use 404; indianapublicmedia.org 403).",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

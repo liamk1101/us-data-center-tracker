@@ -1,0 +1,12 @@
+{
+ "domain": "navajonationcouncil.org",
+ "publisher": "Navajo Nation Council (Office of the Speaker)",
+ "tier": 1,
+ "kind": "government",
+ "automated_access": "unknown",
+ "terms_url": "https://www.navajonationcouncil.org/",
+ "evidence": "No terms, privacy or disclaimer page found (terms-of-use, privacy-policy, disclaimer paths 404); terms not read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

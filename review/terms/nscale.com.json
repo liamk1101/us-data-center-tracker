@@ -1,0 +1,12 @@
+{
+ "domain": "nscale.com",
+ "publisher": "Nscale",
+ "tier": 1,
+ "kind": "company",
+ "automated_access": "unknown",
+ "terms_url": null,
+ "evidence": "No website terms of use found (common paths return 404); only an acceptable use policy and privacy policy for its platform.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

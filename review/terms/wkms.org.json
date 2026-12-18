@@ -1,0 +1,12 @@
+{
+ "domain": "wkms.org",
+ "publisher": "WKMS (Murray State University public radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "allowed",
+ "terms_url": "https://www.wkms.org/terms-of-use",
+ "evidence": "Terms address crawlers only for Associated Press material (not stored except personal, non-commercial use); no other clause on automated access found.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

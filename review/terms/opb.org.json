@@ -1,0 +1,12 @@
+{
+ "domain": "opb.org",
+ "publisher": "Oregon Public Broadcasting",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.opb.org/terms/",
+ "evidence": "Terms: 'You may download material displayed on this Site for non-commercial, personal use only'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

@@ -1,0 +1,12 @@
+{
+ "domain": "wwno.org",
+ "publisher": "WWNO (New Orleans Public Radio)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "barred",
+ "terms_url": "https://www.wwno.org/terms-of-use",
+ "evidence": "Content may be copied or printed 'for your personal, non-commercial use only'.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}

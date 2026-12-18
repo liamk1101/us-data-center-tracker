@@ -1,0 +1,12 @@
+{
+ "domain": "newsfromthestates.com",
+ "publisher": "News From The States (States Newsroom)",
+ "tier": 3,
+ "kind": "news",
+ "automated_access": "unknown",
+ "terms_url": "https://www.newsfromthestates.com/terms-use",
+ "evidence": "Terms page returned HTTP 403 to automated request; terms not read.",
+ "robots_txt": "allows",
+ "checked": "2026-12-18",
+ "status": "pending allowlist review"
+}
