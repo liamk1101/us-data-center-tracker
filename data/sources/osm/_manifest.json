@@ -1,4 +1,22 @@
 {
+  "alabama": {
+    "checked_at": "2026-12-18T17:00:07+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 17,
+    "last_modified": "Fri, 18 Dec 2026 00:41:49 GMT",
+    "pbf_bytes": 153562184,
+    "retrieved_at": "2026-12-18T17:00:07+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/alabama-latest.osm.pbf"
+  },
+  "alaska": {
+    "checked_at": "2026-12-18T17:01:55+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 0,
+    "last_modified": "Fri, 18 Dec 2026 00:43:47 GMT",
+    "pbf_bytes": 144500442,
+    "retrieved_at": "2026-12-18T17:01:55+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/alaska-latest.osm.pbf"
+  },
   "arizona": {
     "extract_timestamp": "2026-12-13T21:20:59Z",
     "features": 84,
@@ -6,6 +24,42 @@
     "pbf_bytes": 307596975,
     "retrieved_at": "2026-12-15T00:38:21+00:00",
     "url": "https://download.geofabrik.de/north-america/us/arizona-latest.osm.pbf"
+  },
+  "arkansas": {
+    "checked_at": "2026-12-18T17:03:51+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 2,
+    "last_modified": "Fri, 18 Dec 2026 00:39:36 GMT",
+    "pbf_bytes": 101393687,
+    "retrieved_at": "2026-12-18T17:03:51+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/arkansas-latest.osm.pbf"
+  },
+  "california": {
+    "checked_at": "2026-12-18T17:04:52+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 118,
+    "last_modified": "Fri, 18 Dec 2026 00:41:11 GMT",
+    "pbf_bytes": 1341187133,
+    "retrieved_at": "2026-12-18T17:04:52+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/california-latest.osm.pbf"
+  },
+  "colorado": {
+    "checked_at": "2026-12-18T16:48:30+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 27,
+    "last_modified": "Fri, 18 Dec 2026 00:38:28 GMT",
+    "pbf_bytes": 391037879,
+    "retrieved_at": "2026-12-18T16:48:30+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/colorado-latest.osm.pbf"
+  },
+  "connecticut": {
+    "checked_at": "2026-12-18T17:18:27+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 5,
+    "last_modified": "Fri, 18 Dec 2026 00:36:49 GMT",
+    "pbf_bytes": 218011936,
+    "retrieved_at": "2026-12-18T17:18:27+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/connecticut-latest.osm.pbf"
   },
   "delaware": {
     "extract_timestamp": "2026-12-13T21:20:59Z",
@@ -64,6 +118,15 @@
     "pbf_bytes": 148070105,
     "retrieved_at": "2026-12-15T18:55:55+00:00",
     "url": "https://download.geofabrik.de/north-america/us/louisiana-latest.osm.pbf"
+  },
+  "maryland": {
+    "checked_at": "2026-12-18T16:53:22+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 14,
+    "last_modified": "Fri, 18 Dec 2026 00:43:09 GMT",
+    "pbf_bytes": 218186045,
+    "retrieved_at": "2026-12-18T16:53:22+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/maryland-latest.osm.pbf"
   },
   "michigan": {
     "checked_at": "2026-12-15T19:18:09+00:00",
@@ -212,6 +275,15 @@
     "pbf_bytes": 430622138,
     "retrieved_at": "2026-12-14T23:51:30+00:00",
     "url": "https://download.geofabrik.de/north-america/us/virginia-latest.osm.pbf"
+  },
+  "washington": {
+    "checked_at": "2026-12-18T16:56:06+00:00",
+    "extract_timestamp": "2026-12-17T21:20:51Z",
+    "features": 91,
+    "last_modified": "Fri, 18 Dec 2026 00:38:59 GMT",
+    "pbf_bytes": 367407383,
+    "retrieved_at": "2026-12-18T16:56:06+00:00",
+    "url": "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf"
   },
   "wisconsin": {
     "checked_at": "2026-12-15T19:10:52+00:00",

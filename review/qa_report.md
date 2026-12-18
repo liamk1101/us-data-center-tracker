@@ -1,26 +1,26 @@
 # Data QA report
 
-Generated 2026-12-17 17:53 UTC. 1292 records, 313 cited sources.
+Generated 2026-12-18 17:36 UTC. 1304 records, 320 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **13**
-- Fields where sources differ: **67**
+- Fields where sources differ: **68**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **3**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **191** (27 on tracked projects, 55 from outlets not yet reviewed and kept off the site)
+- Open signals: **264** (40 on tracked projects, 89 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1058 |
-| planned | 133 |
+| operating | 1063 |
+| planned | 134 |
 | stopped | 7 |
-| under_construction | 94 |
+| under_construction | 100 |
 
 ## Records by origin
 
@@ -30,24 +30,24 @@ Generated 2026-12-17 17:53 UTC. 1292 records, 313 cited sources.
 | epoch + osm + pnnl | 16 |
 | epoch + pnnl | 1 |
 | new | 143 |
-| osm | 48 |
-| osm + pnnl | 767 |
-| pnnl | 268 |
+| osm | 60 |
+| osm + pnnl | 933 |
+| pnnl | 102 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
 | county | 56 |
-| exact | 988 |
+| exact | 999 |
 | municipality | 86 |
-| street | 162 |
+| street | 163 |
 
 Approximate locations (hollow dots): 144
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 227
+- Pipeline records (planned + under construction): 234
 - With a disclosed cost: 57
 - With a third-party cost estimate: 0
 - With MW: 15
@@ -66,11 +66,14 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | AZ | 13 | 8 (62%) | 1 (8%) | 2 (15%) | 5 (38%) | 1 (8%) | 0 |
 | IL | 4 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | WI | 4 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| AL | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | SC | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| WA | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
 | IN | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | LA | 2 | 1 (50%) | 1 (50%) | 1 (50%) | 1 (50%) | 0 (0%) | 0 |
 | WY | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
+| CA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | KS | 1 | 1 (100%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | MI | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 |
 | NE | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
@@ -87,23 +90,23 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1292 | 100% |
-| lon | 1292 | 100% |
-| state | 1292 | 100% |
-| status | 1292 | 100% |
-| county | 1252 | 97% |
-| county_fips | 1247 | 97% |
-| status_as_of | 1149 | 89% |
-| name | 1082 | 84% |
-| buildings | 915 | 71% |
-| operator | 675 | 52% |
-| address | 615 | 48% |
-| municipality | 600 | 46% |
-| status_detail | 402 | 31% |
-| aliases | 238 | 18% |
-| owner | 129 | 10% |
+| lat | 1304 | 100% |
+| lon | 1304 | 100% |
+| state | 1304 | 100% |
+| status | 1304 | 100% |
+| county | 1264 | 97% |
+| county_fips | 1259 | 97% |
+| status_as_of | 1161 | 89% |
+| name | 1092 | 84% |
+| buildings | 923 | 71% |
+| address | 742 | 57% |
+| municipality | 716 | 55% |
+| operator | 680 | 52% |
+| aliases | 241 | 18% |
+| status_detail | 236 | 18% |
+| owner | 132 | 10% |
 | stage | 91 | 7% |
-| developer | 84 | 7% |
+| developer | 84 | 6% |
 | construction_start_date | 77 | 6% |
 | mw_facility | 69 | 5% |
 | mw_basis | 68 | 5% |
@@ -140,15 +143,15 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 |---|---|
 | TX | 220 |
 | VA | 200 |
-| CA | 83 |
+| CA | 84 |
 | GA | 72 |
 | AZ | 62 |
 | OH | 58 |
 | NJ | 49 |
 | OR | 49 |
 | IL | 48 |
+| WA | 38 |
 | PA | 31 |
-| WA | 31 |
 | NY | 28 |
 | CO | 25 |
 | MO | 21 |
@@ -162,12 +165,12 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | MN | 16 |
 | NE | 16 |
 | UT | 16 |
+| MD | 14 |
 | NM | 14 |
-| MD | 13 |
+| AL | 13 |
 | MI | 13 |
 | WY | 12 |
 | SC | 11 |
-| AL | 10 |
 | OK | 10 |
 | KS | 8 |
 | KY | 6 |
@@ -190,10 +193,23 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-18 | policy | Union City considers data center ban via moratorium | whio.com | Project Flyer | 0.7 | sig-fcc3282865bb |
+| 2026-12-18 | approval | Goochland Planning Commission advances data center restrictions, keeps by-right development in some areas | 12onyourside.com | Tuckahoe Technology Park | 0.6 | sig-af0843a86b84 |
+| 2026-12-18 | approval | Marana OKs data center as Pima County tightens rules | tucson.com | Luckett Road North and South Data Centers | 0.7 | sig-8b1d6703dcc9 |
+| 2026-12-18 | policy | Project Flyer halted by 180-day moratorium vote. | whio.com | Project Flyer | 0.95 | sig-7ee26eea88fc |
+| 2026-12-18 | policy | Higher power bills hit Lancaster County electricity customers as data centers drive up grid costs | lancasteronline.com | CoreWeave Lancaster Greenfield site | 0.6 | sig-62822f49df90 |
+| 2026-12-18 | approval | Louisiana clears Entergy's plans for Meta data center | arkansasonline.com | Meta Richland Parish Data Center | 0.5 | sig-4fb4a17f3ac8 |
+| 2026-12-18 | other | Botetourt County, Virginia: Special Meeting of the Botetourt County Board of Supervisors | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.85 | sig-34c0a33a42bb |
+| 2026-12-18 | approval | FERC approves pipeline for Project Jupiter data center | abqjournal.com | Project Jupiter | 0.95 | sig-2768913bca67 |
+| 2026-12-18 | policy | Botetourt County, Virginia: Economic Development Authority Special Meeting Agenda-December 29, 2026 | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.6 | sig-032191c6a241 |
 | 2026-12-17 | other | Harlingen residents weigh in on proposed data center rules | krgv.com | Project HRL 101 | 0.7 | sig-e3579a375795 |
+| 2026-12-17 | policy | Louisiana regulators greenlight 7 new Entergy gas plants for Meta | utilitydive.com | Meta Richland Parish Data Center | 0.5 | sig-d6b4451e0745 |
+| 2026-12-17 | approval | Federal energy commission approves pipeline to power Project Jupiter data center | kvia.com | Project Jupiter | 0.95 | sig-d2796c55c37e |
 | 2026-12-17 | other | Mason County data center project faces landslide red flags | herald-dispatch.com | Monarch Cloud Campus | 0.6 | sig-c73de3faf6df |
 | 2026-12-17 | other | Meta Data Center in Richland Parish causing sales tax boom in NELA: Data shows | knoe.com | Meta Richland Parish Data Center | 0.85 | sig-b769394b8c15 |
+| 2026-12-17 | other | Richland Parish teachers receiving massive bonuses due to sales tax revenue generated from Meta data center co | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.85 | sig-8f48536f4ea8 |
 | 2026-12-17 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-7beb0cec3147 |
+| 2026-12-17 | other | Company behind Eagle Mountain data center purchases nearly 300 acres of surrounding land | ksl.com | QTS Eagle Mountain | 0.7 | sig-6e3b96dff413 |
 | 2026-12-17 | approval | LPSC approves Entergy project to supply power to Meta data center in Richland Parish | louisianaradionetwork.com | Meta Richland Parish Data Center | 0.85 | sig-39d12466a309 |
 | 2026-12-17 | other | Google to build Columbia County data center with Georgia-grown timber | wrdw.com | Columbia County data center | 0.85 | sig-1a5dfcaa9bb2 |
 | 2026-12-17 | approval | Louisiana PSC votes 4-1 to approve Entergy plan for gas plants to power Richland Parish data center | ksla.com | Meta Richland Parish Data Center | 0.6 | sig-16477d304534 |
@@ -312,6 +328,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-uu254755yj | Prime Data Centers | status |
 | dc-uwqhjm2rj6 | Stack Infrastructure | status |
 | dc-v6sotky2mx | Project Galaxy | developer |
+| dc-vlc2o77wbb | Microsoft EAT02 | status |
 | dc-wy5i6rfqcf | CyrusOne Data Centre Campus | address |
 | dc-wzzmrupjag | Compass PHX II | status |
 | dc-xc57c66dvs | None | status |
