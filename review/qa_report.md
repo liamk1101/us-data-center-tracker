@@ -1,17 +1,17 @@
 # Data QA report
 
-Generated 2026-12-18 20:42 UTC. 1304 records, 330 cited sources.
+Generated 2026-12-19 16:08 UTC. 1305 records, 337 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **13**
-- Fields where sources differ: **69**
+- Fields where sources differ: **71**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **263** (42 on tracked projects, 89 from outlets not yet reviewed and kept off the site)
+- Open signals: **296** (42 on tracked projects, 107 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -20,7 +20,7 @@ Generated 2026-12-18 20:42 UTC. 1304 records, 330 cited sources.
 | operating | 1063 |
 | planned | 134 |
 | stopped | 7 |
-| under_construction | 100 |
+| under_construction | 101 |
 
 ## Records by origin
 
@@ -30,16 +30,16 @@ Generated 2026-12-18 20:42 UTC. 1304 records, 330 cited sources.
 | epoch + osm + pnnl | 16 |
 | epoch + pnnl | 1 |
 | new | 143 |
-| osm | 60 |
-| osm + pnnl | 933 |
-| pnnl | 102 |
+| osm | 61 |
+| osm + pnnl | 969 |
+| pnnl | 66 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
 | county | 56 |
-| exact | 999 |
+| exact | 1000 |
 | municipality | 86 |
 | street | 163 |
 
@@ -47,7 +47,7 @@ Approximate locations (hollow dots): 144
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 234
+- Pipeline records (planned + under construction): 235
 - With a disclosed cost: 58
 - With a third-party cost estimate: 0
 - With MW: 15
@@ -76,6 +76,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | CA | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | KS | 1 | 1 (100%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | MI | 1 | 1 (100%) | 1 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 1 |
+| MS | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NE | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NM | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NV | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
@@ -90,20 +91,20 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1304 | 100% |
-| lon | 1304 | 100% |
-| state | 1304 | 100% |
-| status | 1304 | 100% |
-| county | 1264 | 97% |
-| county_fips | 1259 | 97% |
-| status_as_of | 1161 | 89% |
+| lat | 1305 | 100% |
+| lon | 1305 | 100% |
+| state | 1305 | 100% |
+| status | 1305 | 100% |
+| county | 1265 | 97% |
+| county_fips | 1260 | 97% |
+| status_as_of | 1162 | 89% |
 | name | 1092 | 84% |
-| buildings | 923 | 71% |
-| address | 742 | 57% |
-| municipality | 717 | 55% |
+| buildings | 924 | 71% |
+| address | 767 | 59% |
+| municipality | 739 | 57% |
 | operator | 680 | 52% |
-| aliases | 241 | 18% |
-| status_detail | 236 | 18% |
+| aliases | 244 | 19% |
+| status_detail | 200 | 15% |
 | owner | 132 | 10% |
 | stage | 91 | 7% |
 | developer | 85 | 7% |
@@ -177,9 +178,9 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | KY | 6 |
 | CT | 5 |
 | LA | 5 |
+| MA | 5 |
 | ND | 5 |
 | ID | 4 |
-| MA | 4 |
 | MS | 4 |
 | ME | 3 |
 | MT | 3 |
@@ -283,6 +284,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-5jpfrdnga4 | PowerHouse CTP-02 | status |
 | dc-62pjdrpub6 | None | developer |
 | dc-6kkshgjlvg | Microsoft Fairwater AI Phase 2 | status |
+| dc-745zsmwdfx | Gun Range | status |
 | dc-77f2ywfrsu | CloudHQ LC11 | status |
 | dc-7trnik5y4f | AWS Berwick | acres |
 | dc-7trnik5y4f | AWS Berwick | mw_basis |
@@ -324,6 +326,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-r6qh4p6y5i | Meta Beaver Dam Data Center | status |
 | dc-rhjg6snp6p | Google Lincoln Data Center | status |
 | dc-rno2minuo7 | PowerHouse Pacific Building 2 | status |
+| dc-rtohd4t5e4 | AWS Canton Data Center | status |
 | dc-rv7ghhrj6d | LCO 1 | status |
 | dc-rwgk3tffoi | Microsoft Goodyear Airpark Campus | status |
 | dc-s56anoxwdm | AWS | status |
