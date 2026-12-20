@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-19 16:08 UTC. 1305 records, 337 cited sources.
+Generated 2026-12-20 16:19 UTC. 1305 records, 337 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-19 16:08 UTC. 1305 records, 337 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **296** (42 on tracked projects, 107 from outlets not yet reviewed and kept off the site)
+- Open signals: **306** (44 on tracked projects, 112 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -195,6 +195,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | policy | Louisiana Illuminator: Regulators advance Entergy's expanded power plans for Meta data center | magnoliareporter.com | Meta Richland Parish Data Center | 0.5 | sig-cc3c05c2ce31 |
+| 2026-12-19 | policy | Judge orders pause to construction of Cumberland County data center | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.6 | sig-b47915d3002a |
 | 2026-12-18 | policy | Union City considers data center ban via moratorium | whio.com | Project Flyer | 0.7 | sig-fcc3282865bb |
 | 2026-12-18 | approval | Goochland Planning Commission advances data center restrictions, keeps by-right development in some areas | 12onyourside.com | Tuckahoe Technology Park | 0.6 | sig-af0843a86b84 |
 | 2026-12-18 | approval | Marana OKs data center as Pima County tightens rules | tucson.com | Luckett Road North and South Data Centers | 0.7 | sig-8b1d6703dcc9 |
