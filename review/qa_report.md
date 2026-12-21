@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-20 16:19 UTC. 1305 records, 337 cited sources.
+Generated 2026-12-21 20:30 UTC. 1305 records, 337 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-20 16:19 UTC. 1305 records, 337 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **306** (44 on tracked projects, 112 from outlets not yet reviewed and kept off the site)
+- Open signals: **324** (46 on tracked projects, 125 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -195,6 +195,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | other | Nscale West Virginia Data Centre Collapse: Nscale Data Centre for Anthropic Suffers Partial Collapse Amid Fina | telecom.economictimes.indiatimes.com | Monarch Cloud Campus | 0.5 | sig-f03038f7b4d1 |
+| 2026-12-21 | other | SB Energy offers Ohio neighbors payments for silence on giant data center | asia.nikkei.com | PORTS Technology Campus | 0.5 | sig-3c4bb0fec009 |
 | 2026-12-19 | policy | Louisiana Illuminator: Regulators advance Entergy's expanded power plans for Meta data center | magnoliareporter.com | Meta Richland Parish Data Center | 0.5 | sig-cc3c05c2ce31 |
 | 2026-12-19 | policy | Judge orders pause to construction of Cumberland County data center | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.6 | sig-b47915d3002a |
 | 2026-12-18 | policy | Union City considers data center ban via moratorium | whio.com | Project Flyer | 0.7 | sig-fcc3282865bb |
