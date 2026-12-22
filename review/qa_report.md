@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-21 20:30 UTC. 1305 records, 337 cited sources.
+Generated 2026-12-22 18:12 UTC. 1305 records, 343 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-21 20:30 UTC. 1305 records, 337 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **324** (46 on tracked projects, 125 from outlets not yet reviewed and kept off the site)
+- Open signals: **374** (56 on tracked projects, 148 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -31,8 +31,8 @@ Generated 2026-12-21 20:30 UTC. 1305 records, 337 cited sources.
 | epoch + pnnl | 1 |
 | new | 143 |
 | osm | 61 |
-| osm + pnnl | 969 |
-| pnnl | 66 |
+| osm + pnnl | 984 |
+| pnnl | 51 |
 
 ## Location precision
 
@@ -100,11 +100,11 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | status_as_of | 1162 | 89% |
 | name | 1092 | 84% |
 | buildings | 924 | 71% |
-| address | 767 | 59% |
-| municipality | 739 | 57% |
+| address | 773 | 59% |
+| municipality | 744 | 57% |
 | operator | 680 | 52% |
 | aliases | 244 | 19% |
-| status_detail | 200 | 15% |
+| status_detail | 185 | 14% |
 | owner | 132 | 10% |
 | stage | 91 | 7% |
 | developer | 85 | 7% |
@@ -195,8 +195,18 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | stop | Cumberland County judge pauses PAX-1 data center construction | wgal.com | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-9f0c3b5a0182 |
+| 2026-12-22 | other | SpaceX data center plan sparks fears for Arizona cranes | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-901a69455831 |
+| 2026-12-22 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-8029993585af |
+| 2026-12-22 | other | Palo council votes 5-0 to annex Linn County land tied to proposed Google data center | cbs2iowa.com | Google Cedar Rapids | 0.85 | sig-485dab5248a6 |
+| 2026-12-22 | policy | PAX-1 Data Center construction on pause | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-019afabc5808 |
 | 2026-12-21 | other | Nscale West Virginia Data Centre Collapse: Nscale Data Centre for Anthropic Suffers Partial Collapse Amid Fina | telecom.economictimes.indiatimes.com | Monarch Cloud Campus | 0.5 | sig-f03038f7b4d1 |
+| 2026-12-21 | stop | Judge pauses construction of controversial PAX-1 data center in Cumberland County | wpsu.org | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-db509cf08b0b |
+| 2026-12-21 | policy | Houston considers new regulations for data centers, including noise and water protections | khou.com | Serverfarm CTX2 | 0.7 | sig-d66642a536a3 |
+| 2026-12-21 | policy | Part Of Structure Collapsed At Mason County Data Center Before Work Pause-West Virginia Public Broadcasting | wvpublic.org | Monarch Cloud Campus | 0.6 | sig-8a12d6047e2e |
+| 2026-12-21 | stop | Judge halts work on first PAX-1 data center campus | cumberlink.com | Pennsylvania Digital 1 (PAX-1) | 0.85 | sig-5751825ec002 |
 | 2026-12-21 | other | SB Energy offers Ohio neighbors payments for silence on giant data center | asia.nikkei.com | PORTS Technology Campus | 0.5 | sig-3c4bb0fec009 |
+| 2026-12-21 | approval | Temple City Council approves deal for second Meta data center, gives details on next steps | kcentv.com | Temple Data Center | 0.7 | sig-28b53e6d7f3e |
 | 2026-12-19 | policy | Louisiana Illuminator: Regulators advance Entergy's expanded power plans for Meta data center | magnoliareporter.com | Meta Richland Parish Data Center | 0.5 | sig-cc3c05c2ce31 |
 | 2026-12-19 | policy | Judge orders pause to construction of Cumberland County data center | witf.org | Pennsylvania Digital 1 (PAX-1) | 0.6 | sig-b47915d3002a |
 | 2026-12-18 | policy | Union City considers data center ban via moratorium | whio.com | Project Flyer | 0.7 | sig-fcc3282865bb |

@@ -228,7 +228,12 @@
     "url": "https://download.geofabrik.de/north-america/us/missouri-latest.osm.pbf"
   },
   "montana": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T17:59:35+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 3,
+    "last_modified": "Mon, 21 Dec 2026 23:59:33 GMT",
+    "pbf_bytes": 102134887,
+    "retrieved_at": "2026-12-22T17:59:35+00:00",
     "url": "https://download.geofabrik.de/north-america/us/montana-latest.osm.pbf"
   },
   "nebraska": {
@@ -250,11 +255,16 @@
     "url": "https://download.geofabrik.de/north-america/us/nevada-latest.osm.pbf"
   },
   "new-hampshire": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T17:59:58+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 3,
+    "last_modified": "Mon, 21 Dec 2026 23:53:05 GMT",
+    "pbf_bytes": 73409933,
+    "retrieved_at": "2026-12-22T17:59:58+00:00",
     "url": "https://download.geofabrik.de/north-america/us/new-hampshire-latest.osm.pbf"
   },
   "new-jersey": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "error": "ConnectError('[Errno 104] Connection reset by peer')",
     "url": "https://download.geofabrik.de/north-america/us/new-jersey-latest.osm.pbf"
   },
   "new-mexico": {
@@ -284,7 +294,12 @@
     "url": "https://download.geofabrik.de/north-america/us/north-carolina-latest.osm.pbf"
   },
   "north-dakota": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T18:00:23+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 14,
+    "last_modified": "Mon, 21 Dec 2026 23:51:08 GMT",
+    "pbf_bytes": 128681365,
+    "retrieved_at": "2026-12-22T18:00:23+00:00",
     "url": "https://download.geofabrik.de/north-america/us/north-dakota-latest.osm.pbf"
   },
   "ohio": {
@@ -322,7 +337,12 @@
     "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf"
   },
   "rhode-island": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T18:01:01+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 0,
+    "last_modified": "Mon, 21 Dec 2026 23:50:51 GMT",
+    "pbf_bytes": 52649039,
+    "retrieved_at": "2026-12-22T18:01:01+00:00",
     "url": "https://download.geofabrik.de/north-america/us/rhode-island-latest.osm.pbf"
   },
   "south-carolina": {
@@ -335,7 +355,12 @@
     "url": "https://download.geofabrik.de/north-america/us/south-carolina-latest.osm.pbf"
   },
   "south-dakota": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T18:01:15+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 2,
+    "last_modified": "Mon, 21 Dec 2026 23:50:44 GMT",
+    "pbf_bytes": 51374544,
+    "retrieved_at": "2026-12-22T18:01:15+00:00",
     "url": "https://download.geofabrik.de/north-america/us/south-dakota-latest.osm.pbf"
   },
   "tennessee": {
@@ -365,7 +390,12 @@
     "url": "https://download.geofabrik.de/north-america/us/utah-latest.osm.pbf"
   },
   "vermont": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T18:01:27+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 1,
+    "last_modified": "Mon, 21 Dec 2026 23:55:47 GMT",
+    "pbf_bytes": 46485402,
+    "retrieved_at": "2026-12-22T18:01:27+00:00",
     "url": "https://download.geofabrik.de/north-america/us/vermont-latest.osm.pbf"
   },
   "virginia": {
@@ -386,7 +416,12 @@
     "url": "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf"
   },
   "west-virginia": {
-    "error": "ConnectError('[Errno 101] Network is unreachable')",
+    "checked_at": "2026-12-22T18:01:38+00:00",
+    "extract_timestamp": "2026-12-21T21:22:51Z",
+    "features": 2,
+    "last_modified": "Mon, 21 Dec 2026 23:54:12 GMT",
+    "pbf_bytes": 100094937,
+    "retrieved_at": "2026-12-22T18:01:38+00:00",
     "url": "https://download.geofabrik.de/north-america/us/west-virginia-latest.osm.pbf"
   },
   "wisconsin": {

@@ -1,0 +1,3 @@
+{"area_m2": null, "lat": 45.7430786, "lon": -108.6030144, "matched": ["telecom=data_center"], "osm_id": 13603878193, "osm_type": "node", "state_slug": "montana", "tags": {"name": "Parsec Data Management", "telecom": "data_center"}}
+{"area_m2": 140.3, "lat": 46.3321316, "lon": -113.2926719, "matched": ["telecom=data_center"], "osm_id": 758426349, "osm_type": "way", "state_slug": "montana", "tags": {"building": "yes", "telecom": "data_center"}}
+{"area_m2": 789.0, "lat": 46.4068975, "lon": -105.8206447, "matched": ["telecom=data_center"], "osm_id": 1417637306, "osm_type": "way", "state_slug": "montana", "tags": {"building": "yes", "name": "State of Montana Data Center", "operator": "State of Montana", "telecom": "data_center"}}
