@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-22 18:12 UTC. 1305 records, 343 cited sources.
+Generated 2026-12-23 18:25 UTC. 1307 records, 349 cited sources.
 
 ## Provenance
 
@@ -11,13 +11,13 @@ Generated 2026-12-22 18:12 UTC. 1305 records, 343 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **374** (56 on tracked projects, 148 from outlets not yet reviewed and kept off the site)
+- Open signals: **409** (58 on tracked projects, 163 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1063 |
+| operating | 1065 |
 | planned | 134 |
 | stopped | 7 |
 | under_construction | 101 |
@@ -27,19 +27,18 @@ Generated 2026-12-22 18:12 UTC. 1305 records, 343 cited sources.
 | Datasets | Records |
 |---|---|
 | epoch | 49 |
-| epoch + osm + pnnl | 16 |
-| epoch + pnnl | 1 |
+| epoch + osm + pnnl | 17 |
 | new | 143 |
-| osm | 61 |
-| osm + pnnl | 984 |
-| pnnl | 51 |
+| osm | 63 |
+| osm + pnnl | 1032 |
+| pnnl | 3 |
 
 ## Location precision
 
 | Precision | Records |
 |---|---|
 | county | 56 |
-| exact | 1000 |
+| exact | 1002 |
 | municipality | 86 |
 | street | 163 |
 
@@ -91,20 +90,20 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1305 | 100% |
-| lon | 1305 | 100% |
-| state | 1305 | 100% |
-| status | 1305 | 100% |
-| county | 1265 | 97% |
-| county_fips | 1260 | 97% |
-| status_as_of | 1162 | 89% |
-| name | 1092 | 84% |
-| buildings | 924 | 71% |
-| address | 773 | 59% |
-| municipality | 744 | 57% |
-| operator | 680 | 52% |
-| aliases | 244 | 19% |
-| status_detail | 185 | 14% |
+| lat | 1307 | 100% |
+| lon | 1307 | 100% |
+| state | 1307 | 100% |
+| status | 1307 | 100% |
+| county | 1267 | 97% |
+| county_fips | 1262 | 97% |
+| status_as_of | 1164 | 89% |
+| name | 1094 | 84% |
+| buildings | 926 | 71% |
+| address | 795 | 61% |
+| municipality | 766 | 59% |
+| operator | 681 | 52% |
+| aliases | 250 | 19% |
+| status_detail | 137 | 10% |
 | owner | 132 | 10% |
 | stage | 91 | 7% |
 | developer | 85 | 7% |
@@ -143,8 +142,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | State | Records |
 |---|---|
-| TX | 220 |
-| VA | 200 |
+| TX | 221 |
+| VA | 201 |
 | CA | 84 |
 | GA | 72 |
 | AZ | 62 |
@@ -195,6 +194,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | other | The Richland Parish Data Center, the Legislature and a possible run for governor; Lt. Gov. Nungesser speaks wi | knoe.com | Meta Richland Parish Data Center | 0.6 | sig-dd4a99083ea6 |
+| 2026-12-22 | approval | By-right data centers along Henrico border earn recommendation of approval from Goochland Planning Commission | henricocitizen.com | Tuckahoe Technology Park | 0.6 | sig-e2e11e9fdd47 |
 | 2026-12-22 | stop | Cumberland County judge pauses PAX-1 data center construction | wgal.com | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-9f0c3b5a0182 |
 | 2026-12-22 | other | SpaceX data center plan sparks fears for Arizona cranes | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-901a69455831 |
 | 2026-12-22 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-8029993585af |

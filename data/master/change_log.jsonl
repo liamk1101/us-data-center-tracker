@@ -326,3 +326,7 @@
 {"applied_by": "research_run", "date": "2026-12-18T20:41:34Z", "field": "(record)", "new": "created", "old": null, "project_id": "local:MD:calvert-county-moratorium", "source_id": "src-calvertcountymd-gov-2026-08-18-aa070795"}
 {"applied_by": "research_run", "date": "2026-12-18T20:41:34Z", "field": "(record)", "new": "created", "old": null, "project_id": "local:NC:beaufort-county-moratorium", "source_id": "src-beaufortcountync-gov-2026-12-07-f15352ee"}
 {"applied_by": "research_run", "date": "2026-12-18T20:41:34Z", "field": "(record)", "new": "created", "old": null, "project_id": "local:WA:snohomish-county-moratorium", "source_id": "src-snohomishcountywa-gov-2026-12-18-88299b51"}
+{"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-curc5dnz77", "source_id": "src-osm-texas-2026-12-22"}
+{"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "address", "new": "19265 Compass Creek Parkway SE", "old": "19275 Compass Creek Parkway SE", "project_id": "dc-gbn2fjxbcc", "source_id": "src-osm-virginia-2026-12-22"}
+{"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "aliases", "new": ["STACK NVA06A", "STACK NVA06B"], "old": [], "project_id": "dc-gbn2fjxbcc", "source_id": "src-osm-virginia-2026-12-22"}
+{"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-qnsizkc4vf", "source_id": "src-osm-virginia-2026-12-22"}
