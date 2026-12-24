@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-23 18:25 UTC. 1307 records, 349 cited sources.
+Generated 2026-12-24 18:01 UTC. 1307 records, 355 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-23 18:25 UTC. 1307 records, 349 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **409** (58 on tracked projects, 163 from outlets not yet reviewed and kept off the site)
+- Open signals: **428** (59 on tracked projects, 172 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -195,6 +195,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
 | 2026-12-23 | other | The Richland Parish Data Center, the Legislature and a possible run for governor; Lt. Gov. Nungesser speaks wi | knoe.com | Meta Richland Parish Data Center | 0.6 | sig-dd4a99083ea6 |
+| 2026-12-23 | other | Public Hearing Scheduled For Mason County Data Center Water Permit-West Virginia Public Broadcasting | wvpublic.org | Monarch Cloud Campus | 0.6 | sig-6d52ecb9e6ad |
 | 2026-12-22 | approval | By-right data centers along Henrico border earn recommendation of approval from Goochland Planning Commission | henricocitizen.com | Tuckahoe Technology Park | 0.6 | sig-e2e11e9fdd47 |
 | 2026-12-22 | stop | Cumberland County judge pauses PAX-1 data center construction | wgal.com | Pennsylvania Digital 1 (PAX-1) | 0.95 | sig-9f0c3b5a0182 |
 | 2026-12-22 | other | SpaceX data center plan sparks fears for Arizona cranes | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-901a69455831 |
