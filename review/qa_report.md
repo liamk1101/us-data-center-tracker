@@ -1,23 +1,23 @@
 # Data QA report
 
-Generated 2026-12-24 18:01 UTC. 1307 records, 355 cited sources.
+Generated 2026-12-25 18:01 UTC. 1310 records, 356 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **13**
-- Fields where sources differ: **71**
+- Fields where sources differ: **72**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **428** (59 on tracked projects, 172 from outlets not yet reviewed and kept off the site)
+- Open signals: **449** (61 on tracked projects, 186 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1065 |
+| operating | 1068 |
 | planned | 134 |
 | stopped | 7 |
 | under_construction | 101 |
@@ -26,10 +26,11 @@ Generated 2026-12-24 18:01 UTC. 1307 records, 355 cited sources.
 
 | Datasets | Records |
 |---|---|
-| epoch | 49 |
+| epoch | 48 |
+| epoch + osm | 1 |
 | epoch + osm + pnnl | 17 |
 | new | 143 |
-| osm | 63 |
+| osm | 66 |
 | osm + pnnl | 1032 |
 | pnnl | 3 |
 
@@ -38,9 +39,9 @@ Generated 2026-12-24 18:01 UTC. 1307 records, 355 cited sources.
 | Precision | Records |
 |---|---|
 | county | 56 |
-| exact | 1002 |
+| exact | 1006 |
 | municipality | 86 |
-| street | 163 |
+| street | 162 |
 
 Approximate locations (hollow dots): 144
 
@@ -90,23 +91,23 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1307 | 100% |
-| lon | 1307 | 100% |
-| state | 1307 | 100% |
-| status | 1307 | 100% |
-| county | 1267 | 97% |
-| county_fips | 1262 | 97% |
-| status_as_of | 1164 | 89% |
-| name | 1094 | 84% |
-| buildings | 926 | 71% |
-| address | 795 | 61% |
-| municipality | 766 | 59% |
-| operator | 681 | 52% |
-| aliases | 250 | 19% |
+| lat | 1310 | 100% |
+| lon | 1310 | 100% |
+| state | 1310 | 100% |
+| status | 1310 | 100% |
+| county | 1270 | 97% |
+| county_fips | 1265 | 97% |
+| status_as_of | 1167 | 89% |
+| name | 1097 | 84% |
+| buildings | 930 | 71% |
+| address | 796 | 61% |
+| municipality | 767 | 59% |
+| operator | 686 | 52% |
+| aliases | 254 | 19% |
 | status_detail | 137 | 10% |
-| owner | 132 | 10% |
+| owner | 133 | 10% |
 | stage | 91 | 7% |
-| developer | 85 | 7% |
+| developer | 85 | 6% |
 | construction_start_date | 77 | 6% |
 | mw_facility | 69 | 5% |
 | mw_basis | 68 | 5% |
@@ -153,11 +154,11 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | IL | 48 |
 | WA | 38 |
 | PA | 31 |
-| NY | 28 |
+| NY | 29 |
 | CO | 25 |
+| IA | 21 |
 | MO | 21 |
 | TN | 20 |
-| IA | 19 |
 | NC | 19 |
 | WI | 18 |
 | NV | 17 |
@@ -194,6 +195,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | approval | Approval of $50B Arizona SpaceX data center challenged | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-dcc975ec2e35 |
+| 2026-12-24 | policy | Judge lifts construction pause on PAX-1 data center pending January hearing | wgal.com | Pennsylvania Digital 1 (PAX-1) | 0.85 | sig-3507f1f39b0f |
 | 2026-12-23 | other | The Richland Parish Data Center, the Legislature and a possible run for governor; Lt. Gov. Nungesser speaks wi | knoe.com | Meta Richland Parish Data Center | 0.6 | sig-dd4a99083ea6 |
 | 2026-12-23 | other | Public Hearing Scheduled For Mason County Data Center Water Permit-West Virginia Public Broadcasting | wvpublic.org | Monarch Cloud Campus | 0.6 | sig-6d52ecb9e6ad |
 | 2026-12-22 | approval | By-right data centers along Henrico border earn recommendation of approval from Goochland Planning Commission | henricocitizen.com | Tuckahoe Technology Park | 0.6 | sig-e2e11e9fdd47 |
@@ -330,6 +333,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-netlgopjld | None | status |
 | dc-o5z6qe6gck | None | developer |
 | dc-ob2iuiowsk | QTS NAL 2 DC1 | status |
+| dc-ocodxg4kdp | Google Cedar Rapids | status |
 | dc-ox5rupgttu | Google | status |
 | dc-pbtaf3tcki | DC4 | status |
 | dc-q2uj4co6vl | Meta Richland Parish Data Center | status |

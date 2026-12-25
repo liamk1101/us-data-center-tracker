@@ -330,3 +330,12 @@
 {"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "address", "new": "19265 Compass Creek Parkway SE", "old": "19275 Compass Creek Parkway SE", "project_id": "dc-gbn2fjxbcc", "source_id": "src-osm-virginia-2026-12-22"}
 {"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "aliases", "new": ["STACK NVA06A", "STACK NVA06B"], "old": [], "project_id": "dc-gbn2fjxbcc", "source_id": "src-osm-virginia-2026-12-22"}
 {"applied_by": "pipeline", "date": "2026-12-23T18:25:42Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-qnsizkc4vf", "source_id": "src-osm-virginia-2026-12-22"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-mvsok2azbf", "source_id": "src-osm-iowa-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "aliases", "new": ["Google CDR1 DC1", "Google CDR1 DC2", "Google CDR1 DC3"], "old": [], "project_id": "dc-ocodxg4kdp", "source_id": "src-osm-iowa-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "buildings", "new": 3, "old": null, "project_id": "dc-ocodxg4kdp", "source_id": "src-osm-iowa-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "operator", "new": "Google", "old": null, "project_id": "dc-ocodxg4kdp", "source_id": "src-osm-iowa-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-p2qv3msrrg", "source_id": "src-osm-new-york-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "aliases", "new": ["Frontier Science & Technology Research Foundation"], "old": [], "project_id": "dc-tftxj2ijaw", "source_id": "src-osm-new-york-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "buildings", "new": 1, "old": null, "project_id": "dc-tftxj2ijaw", "source_id": "src-osm-new-york-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "operator", "new": "Frontier Science & Technology Research Foundation", "old": null, "project_id": "dc-tftxj2ijaw", "source_id": "src-osm-new-york-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-yxnwxafsil", "source_id": "src-osm-iowa-2026-12-24"}
