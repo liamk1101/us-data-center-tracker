@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-25 18:01 UTC. 1310 records, 356 cited sources.
+Generated 2026-12-26 17:04 UTC. 1310 records, 356 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-25 18:01 UTC. 1310 records, 356 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **449** (61 on tracked projects, 186 from outlets not yet reviewed and kept off the site)
+- Open signals: **458** (63 on tracked projects, 192 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -195,6 +195,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-25 | other | Crashes on a Louisiana road have grown by 3,000% since Meta data center construction | ksmu.org | Meta Richland Parish Data Center | 0.5 | sig-6e0083c93def |
+| 2026-12-25 | other | Louisiana Landowners Contest Power Line Linked to Meta Data Center | econotimes.com | Meta Richland Parish Data Center | 0.5 | sig-16c6ff6a2912 |
 | 2026-12-24 | approval | Approval of $50B Arizona SpaceX data center challenged | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-dcc975ec2e35 |
 | 2026-12-24 | policy | Judge lifts construction pause on PAX-1 data center pending January hearing | wgal.com | Pennsylvania Digital 1 (PAX-1) | 0.85 | sig-3507f1f39b0f |
 | 2026-12-23 | other | The Richland Parish Data Center, the Legislature and a possible run for governor; Lt. Gov. Nungesser speaks wi | knoe.com | Meta Richland Parish Data Center | 0.6 | sig-dd4a99083ea6 |
