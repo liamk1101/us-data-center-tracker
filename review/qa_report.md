@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-27 17:38 UTC. 1310 records, 356 cited sources.
+Generated 2026-12-28 21:41 UTC. 1310 records, 356 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-27 17:38 UTC. 1310 records, 356 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **465** (64 on tracked projects, 195 from outlets not yet reviewed and kept off the site)
+- Open signals: **480** (66 on tracked projects, 202 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -195,6 +195,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | policy | Jefferson County drafting data center ordinance | wdtimes.com | Proposed Data Center in Johnson Creek | 0.6 | sig-f147215f29c1 |
+| 2026-12-28 | policy | Houston City Council Jumps On Data Center Regulation Bandwagon As Elections Approach | ktrh.iheart.com | Serverfarm CTX2 | 0.7 | sig-47ab5895cde9 |
 | 2026-12-26 | stop | SpaceX rejects pause for cranes at Arizona data center | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-e62bfdf7b1ff |
 | 2026-12-25 | other | Crashes on a Louisiana road have grown by 3,000% since Meta data center construction | ksmu.org | Meta Richland Parish Data Center | 0.5 | sig-6e0083c93def |
 | 2026-12-25 | other | Louisiana Landowners Contest Power Line Linked to Meta Data Center | econotimes.com | Meta Richland Parish Data Center | 0.5 | sig-16c6ff6a2912 |
