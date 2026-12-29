@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-28 21:41 UTC. 1310 records, 356 cited sources.
+Generated 2026-12-29 19:09 UTC. 1310 records, 356 cited sources.
 
 ## Provenance
 
@@ -11,7 +11,7 @@ Generated 2026-12-28 21:41 UTC. 1310 records, 356 cited sources.
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **18**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **480** (66 on tracked projects, 202 from outlets not yet reviewed and kept off the site)
+- Open signals: **509** (74 on tracked projects, 215 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
@@ -195,10 +195,18 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | other | Botetourt County, Virginia: Agenda Center (Board of Supervisors, Planning Commission) | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.85 | sig-eef8637fbee8 |
+| 2026-12-29 | other | Christmas Eve filings reveal plans for sprawling data center development in Hockley | click2houston.com | Serverfarm HTX2 | 0.7 | sig-d0e09835bc46 |
+| 2026-12-29 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-af8988a02c86 |
+| 2026-12-29 | other | SB Energy IPO delay could affect $500B Ohio AI data center | newswatchman.com | PORTS Technology Campus | 0.5 | sig-a699355ad387 |
+| 2026-12-29 | approval | Botetourt supervisors approve revised Google data center agreement after contentious hearing | wsls.com | Google Data Center Campus in Botetourt County | 0.85 | sig-87c957e388bc |
+| 2026-12-29 | approval | Botetourt supervisors approve revised Google data center agreement despite public pushback | wset.com | Google Data Center Campus in Botetourt County | 0.85 | sig-1a27c9b72689 |
+| 2026-12-29 | other | Cochise County will hear four appeals of land use approval for Space X Colossus 3 data center | kjzz.org | SpaceX Cochise Supercompute Campus | 0.6 | sig-19aa0e6cd821 |
 | 2026-12-28 | policy | Jefferson County drafting data center ordinance | wdtimes.com | Proposed Data Center in Johnson Creek | 0.6 | sig-f147215f29c1 |
 | 2026-12-28 | policy | Houston City Council Jumps On Data Center Regulation Bandwagon As Elections Approach | ktrh.iheart.com | Serverfarm CTX2 | 0.7 | sig-47ab5895cde9 |
 | 2026-12-26 | stop | SpaceX rejects pause for cranes at Arizona data center | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-e62bfdf7b1ff |
 | 2026-12-25 | other | Crashes on a Louisiana road have grown by 3,000% since Meta data center construction | ksmu.org | Meta Richland Parish Data Center | 0.5 | sig-6e0083c93def |
+| 2026-12-25 | policy | Marana council postpones its data center regulation waiver | insidetucsonbusiness.com | Luckett Road North and South Data Centers | 0.7 | sig-3f61efd949f2 |
 | 2026-12-25 | other | Louisiana Landowners Contest Power Line Linked to Meta Data Center | econotimes.com | Meta Richland Parish Data Center | 0.5 | sig-16c6ff6a2912 |
 | 2026-12-24 | approval | Approval of $50B Arizona SpaceX data center challenged | tucson.com | SpaceX Cochise Supercompute Campus | 0.5 | sig-dcc975ec2e35 |
 | 2026-12-24 | policy | Judge lifts construction pause on PAX-1 data center pending January hearing | wgal.com | Pennsylvania Digital 1 (PAX-1) | 0.85 | sig-3507f1f39b0f |
