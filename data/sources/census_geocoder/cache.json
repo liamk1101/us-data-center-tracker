@@ -853,6 +853,7 @@
   "source_id": "src-census-geocoder",
   "state": "NJ"
  },
+ "addr:40193 TX 4, Starbase, TX 78521": null,
  "addr:411 Pegasus Parkway, LaGrange, GA 30240, LaGrange, GA": {
   "approximate": true,
   "county": "Troup County",

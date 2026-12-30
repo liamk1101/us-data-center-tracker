@@ -339,3 +339,22 @@
 {"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "buildings", "new": 1, "old": null, "project_id": "dc-tftxj2ijaw", "source_id": "src-osm-new-york-2026-12-24"}
 {"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "operator", "new": "Frontier Science & Technology Research Foundation", "old": null, "project_id": "dc-tftxj2ijaw", "source_id": "src-osm-new-york-2026-12-24"}
 {"applied_by": "pipeline", "date": "2026-12-25T18:01:40Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-yxnwxafsil", "source_id": "src-osm-iowa-2026-12-24"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-4dr3x4t4e3", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "aliases", "new": ["Compass Datacenters Red Oak Campus - East"], "old": [], "project_id": "dc-77dqu3fhau", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-77dqu3fhau", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "end_user", "new": "SpaceXSI", "old": "SpaceXAI", "project_id": "dc-btat23q2uv", "source_id": "src-epoch-ai-data-centers-2026-12-30"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "owner", "new": "SpaceXSI", "old": "SpaceXAI", "project_id": "dc-btat23q2uv", "source_id": "src-epoch-ai-data-centers-2026-12-30"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "aliases", "new": ["Compass Data Centers Red Oak Campus - West"], "old": [], "project_id": "dc-euzlkpc4mb", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-euzlkpc4mb", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-gibtufo3qc", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-imkj52udwd", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-m2bqrgjpdf", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "status", "new": "under_construction", "old": "operating", "project_id": "dc-m2bqrgjpdf", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "owner", "new": "SpaceXSI", "old": "SpaceXAI", "project_id": "dc-o5p63ufwpm", "source_id": "src-epoch-ai-data-centers-2026-12-30"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-odg6mr3gp5", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "end_user", "new": "Anthropic, Cursor, SpaceXSI, Reflection", "old": "Anthropic, Cursor, SpaceXAI, Reflection", "project_id": "dc-oy3p2eeyz3", "source_id": "src-epoch-ai-data-centers-2026-12-30"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "owner", "new": "SpaceXSI", "old": "SpaceXAI", "project_id": "dc-oy3p2eeyz3", "source_id": "src-epoch-ai-data-centers-2026-12-30"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-rfzhsmjvyb", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "status", "new": "under_construction", "old": "operating", "project_id": "dc-rfzhsmjvyb", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-sxfopizgmh", "source_id": "src-osm-texas-2026-12-29"}
+{"applied_by": "pipeline", "date": "2026-12-30T23:49:20Z", "field": "operator", "new": "Compass Datacenters", "old": null, "project_id": "dc-u4jupuzpsc", "source_id": "src-osm-texas-2026-12-29"}

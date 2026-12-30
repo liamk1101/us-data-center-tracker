@@ -52,6 +52,10 @@
   "reason": "no address in Epoch data; location not stated"
  },
  {
+  "key": "epoch:Starbase",
+  "reason": "address could not be geocoded: 40193 TX 4, Starbase, TX 78521"
+ },
+ {
   "key": "new:rock-forge-ga",
   "reason": "incomplete research record: missing ['status']"
  },

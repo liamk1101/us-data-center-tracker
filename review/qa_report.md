@@ -1,26 +1,26 @@
 # Data QA report
 
-Generated 2026-12-29 19:09 UTC. 1310 records, 356 cited sources.
+Generated 2026-12-30 23:49 UTC. 1310 records, 358 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
-- Records flagged for human review (possible duplicates): **13**
-- Fields where sources differ: **72**
+- Records flagged for human review (possible duplicates): **24**
+- Fields where sources differ: **75**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
-- Records held back (no usable location or incomplete): **18**
+- Records held back (no usable location or incomplete): **19**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **509** (74 on tracked projects, 215 from outlets not yet reviewed and kept off the site)
+- Open signals: **542** (78 on tracked projects, 230 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1068 |
+| operating | 1066 |
 | planned | 134 |
 | stopped | 7 |
-| under_construction | 101 |
+| under_construction | 103 |
 
 ## Records by origin
 
@@ -47,7 +47,7 @@ Approximate locations (hollow dots): 144
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 235
+- Pipeline records (planned + under construction): 237
 - With a disclosed cost: 58
 - With a third-party cost estimate: 0
 - With MW: 15
@@ -59,7 +59,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | State | Pipeline | Researched | With cost | With MW | Any date | Completion | Stopped |
 |---|---|---|---|---|---|---|---|
 | VA | 66 | 36 (55%) | 2 (3%) | 0 (0%) | 17 (26%) | 0 (0%) | 3 |
-| TX | 54 | 44 (81%) | 41 (76%) | 1 (2%) | 41 (76%) | 31 (57%) | 1 |
+| TX | 56 | 44 (79%) | 41 (73%) | 1 (2%) | 41 (73%) | 31 (55%) | 1 |
 | GA | 34 | 26 (76%) | 3 (9%) | 2 (6%) | 4 (12%) | 2 (6%) | 0 |
 | OH | 16 | 10 (62%) | 5 (31%) | 2 (12%) | 5 (31%) | 0 (0%) | 0 |
 | PA | 16 | 16 (100%) | 4 (25%) | 6 (38%) | 6 (38%) | 1 (6%) | 0 |
@@ -102,8 +102,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | buildings | 930 | 71% |
 | address | 796 | 61% |
 | municipality | 767 | 59% |
-| operator | 686 | 52% |
-| aliases | 254 | 19% |
+| operator | 696 | 53% |
+| aliases | 256 | 20% |
 | status_detail | 137 | 10% |
 | owner | 133 | 10% |
 | stage | 91 | 7% |
@@ -195,6 +195,10 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2026-12-30 | policy | Botetourt County, Virginia: Notice of January 11th Planning Commission Work Session at 5pm | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.6 | sig-f46e67519e27 |
+| 2026-12-30 | policy | Judge temporarily freezes tax break for $43B Oracle, OpenAI data center near Saline | mlive.com | The Barn Data Center | 0.85 | sig-b44e0fe5c2ac |
+| 2026-12-30 | policy | Why a woman fighting a tax break for Oracle, OpenAI data center sued Saline Township | mlive.com | The Barn Data Center | 0.85 | sig-a2baf63dc3b5 |
+| 2026-12-30 | policy | City of Sidney, Ohio: Proposed data center FAQ (page changed) | sidneyoh.com | Project Galaxy | 0.6 | sig-85bb4c3b76c1 |
 | 2026-12-29 | other | Botetourt County, Virginia: Agenda Center (Board of Supervisors, Planning Commission) | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.85 | sig-eef8637fbee8 |
 | 2026-12-29 | other | Christmas Eve filings reveal plans for sprawling data center development in Hockley | click2houston.com | Serverfarm HTX2 | 0.7 | sig-d0e09835bc46 |
 | 2026-12-29 | policy | Adams County, Ohio: Amazon data center page (page changed) | amazon.adamscountyoh.gov | Adams County data center campus | 0.85 | sig-af8988a02c86 |
@@ -317,6 +321,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-62pjdrpub6 | None | developer |
 | dc-6kkshgjlvg | Microsoft Fairwater AI Phase 2 | status |
 | dc-745zsmwdfx | Gun Range | status |
+| dc-77dqu3fhau | Compass Data Center | status |
 | dc-77f2ywfrsu | CloudHQ LC11 | status |
 | dc-7trnik5y4f | AWS Berwick | acres |
 | dc-7trnik5y4f | AWS Berwick | mw_basis |
@@ -341,6 +346,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-lot4aonhev | CoreWeave Lancaster Greenfield site | status_detail |
 | dc-lv5mdbbkqr | Pennsylvania Digital 1 (PAX-1) | status |
 | dc-lvrgabkgtl | PowerHouse Pacific Building 3 | status |
+| dc-m2bqrgjpdf | Compass Data Center | status |
 | dc-mecarf3f4l | Stack Infrastructure PHX02 Campus | status |
 | dc-nb5p5ekltl | Atlanta III | status |
 | dc-netlgopjld | None | status |
@@ -357,6 +363,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-r3ods6qazu | None | status |
 | dc-r45fquqmwe | Fermi Matador | status |
 | dc-r6qh4p6y5i | Meta Beaver Dam Data Center | status |
+| dc-rfzhsmjvyb | Compass Data Center | status |
 | dc-rhjg6snp6p | Google Lincoln Data Center | status |
 | dc-rno2minuo7 | PowerHouse Pacific Building 2 | status |
 | dc-rtohd4t5e4 | AWS Canton Data Center | status |
@@ -383,17 +390,28 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 
 | Id | Name | Flags |
 |---|---|---|
+| dc-3if7oedzpx | Compass Data Center | possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
+| dc-4dr3x4t4e3 | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-4jibaakaip | Anthropic-Amazon New Carlisle | possible_duplicate:dc-e44ffno6ul; possible_duplicate:dc-rhauukol6n |
 | dc-525aj2ah7y | Amazon Web Services | possible_duplicate:dc-awkcn6bdh2 |
+| dc-77dqu3fhau | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-awkcn6bdh2 | None | possible_duplicate:dc-525aj2ah7y |
 | dc-e44ffno6ul | Project Ranier AWS Data Center | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-rhauukol6n |
+| dc-euzlkpc4mb | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-f6suiv4ckd | Stream Chicago I | possible_duplicate:dc-rw6hk6g4hv |
+| dc-gibtufo3qc | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-gsmzyozjte | AWS IAD-500 and IAD-501 | possible_duplicate:dc-yf3efocfug |
+| dc-imkj52udwd | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-jcbtgje6ri | Atlanta West | possible_duplicate:dc-r3ods6qazu |
+| dc-m2bqrgjpdf | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
+| dc-odg6mr3gp5 | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-r3ods6qazu | None | possible_duplicate:dc-jcbtgje6ri |
 | dc-r45fquqmwe | Fermi Matador | possible_duplicate:dc-ukgmgyscik |
+| dc-rfzhsmjvyb | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-sxfopizgmh; possible_duplicate:dc-u4jupuzpsc |
 | dc-rhauukol6n | None | possible_duplicate:dc-4jibaakaip; possible_duplicate:dc-e44ffno6ul |
 | dc-rw6hk6g4hv | Stream Data Center | possible_duplicate:dc-f6suiv4ckd |
+| dc-sxfopizgmh | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-u4jupuzpsc |
+| dc-u4jupuzpsc | Compass Data Center | possible_duplicate:dc-3if7oedzpx; possible_duplicate:dc-4dr3x4t4e3; possible_duplicate:dc-77dqu3fhau; possible_duplicate:dc-euzlkpc4mb; possible_duplicate:dc-gibtufo3qc; possible_duplicate:dc-imkj52udwd; possible_duplicate:dc-m2bqrgjpdf; possible_duplicate:dc-odg6mr3gp5; possible_duplicate:dc-rfzhsmjvyb; possible_duplicate:dc-sxfopizgmh |
 | dc-ukgmgyscik | Fermi Matador | possible_duplicate:dc-r45fquqmwe |
 | dc-yf3efocfug | None | possible_duplicate:dc-gsmzyozjte |
 
@@ -414,6 +432,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | epoch:OpenAI Stargate Milam |  | no address in Epoch data; location not stated |
 | epoch:OpenAI Stargate New Mexico |  | no address in Epoch data; location not stated |
 | epoch:OpenAI Stargate Wisconsin |  | no address in Epoch data; location not stated |
+| epoch:Starbase |  | address could not be geocoded: 40193 TX 4, Starbase, TX 78521 |
 | new:rock-forge-ga |  | incomplete research record: missing ['status'] |
 | new:trident-aurora-co |  | incomplete research record: missing ['status', 'state'] |
 | new:wildcat-ridge-pa |  | incomplete research record: missing ['status'] |
