@@ -35,6 +35,13 @@ DayOne Nusajaya,583836.7862556847,473,17.918186,,,"- [News of Phase 2 operation]
 - [Archived DayOne website - 390 MW ""in service"" in Johor](https://web.archive.org/web/20260314134756/https://dayonedc.com/market/johor)
 - [Financial Times report that Alibaba and ByteDance are training AI models in southeast Asia](https://www.ft.com/content/96fe9898-a3a4-4a33-be1d-da06bdb6cb2b)
 ",https://docs.google.com/spreadsheets/d/1Xu6B3gVZhKvkQ1U5gmXgOgoflyzpgOydm60SYn_lAWE/edit?usp=sharing,,"H100,B300","H100,B300",,,,Malaysia,
+QTS Cedar Rapids,510478.8246513189,448,16.971136,Meta #speculative,Meta #speculative,"- [MISO new load announcements, including 616 MW in Cedar Rapids for a ""Shell Corp"" called SNA LLC.](https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf)
+- [Article by The Gazette featuring a rendering of Building 2 and 3](https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/)
+- [Article by Corridor Business Journal featuring a rendering of Buildings 1-3](https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/)
+- [Post by GLD Commercial featuring a map with land assigned to QTS in Big Cedar Industrial Center](https://www.gldcommercial.com/google-and-qts-data/)
+- [Post by SemiAnalysis claiming Meta is the tenant for QTS Cedar Rapids](https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be)
+- [Meta job posting for Leased Facility Engineer in Cedar Rapids, evidence that Meta is the tenant (archived)](https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf)
+",https://docs.google.com/spreadsheets/d/1zXqoogyqGbmgvdu4vSTepZG3Cy8kMoJjp0n3KaZPkd4/edit?usp=sharing,,B300,"B300,Rubin",,,Alliant Energy,United States,"6200 76th Ave SW, Fairfax, IA 52228"
 DayOne Kempas,480638.7064173825,421.691664,15.974523615648,,,"- [News of Phase 2 operation](https://www.moomoo.com/news/post/41886329/support-ai-computing-deployment-gds-holdings-nusajaya-technology-park-datacenter?level=1&data_ticket=1778269491837872)
 - [Archived DayOne website - ""120 MW in operation"" in Johor](https://web.archive.org/web/20241231165420/https://dayonedc.com/)
 - [Archived DayOne website - 390 MW ""in service"" in Johor](https://web.archive.org/web/20260314134756/https://dayonedc.com/market/johor)
@@ -58,6 +65,13 @@ Google New Albany,323900.9600808489,333,12.614706,Google #confident,Google DeepM
 - Google’s [2025 Environmental Report](https://sustainability.google/reports/google-2025-environmental-report/)
 
 ",https://docs.google.com/spreadsheets/d/1b9T05Ze9Kv3Um4C6wv2uVYB0q7KgZ4AQaDPnaoh-ro0/edit?usp=sharing,,"TPU v5e,TPU v5p,TPU v6e","TPU v5e,TPU v5p,TPU v6e",,,,United States,"1101 Beech Rd SW, New Albany, OH 43054"
+Google Cedar Rapids,323001.5159171299,145,5.492889999999999,Google #confident,Google DeepMind #speculative,"- [MISO new load announcements](https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf), featuring 600 MW for Google in Cedar Rapids
+- [Permit application](https://www.govonlinesaas.com/LCPH/EasyAir/Public/EnSuite/Shared/Pages/util/StreamDoc.ashx?id=260&type=attachment) detailing the number of buildings, cooling towers, and backup generators.
+",https://docs.google.com/spreadsheets/d/1NZ4bfNiu7tRV_SoIW1LrlmduBpa7n8l8Swe-na5w1CY/edit?usp=sharing,,,,,,,United States,"5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404"
+CoreWeave Ellendale ND,300151.59171298635,88,3.3336159999999997,CoreWeave #confident,OpenAI #speculative,"- [Applied Digital Announces 250MW AI Data Center Lease With CoreWeave](https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with)
+- [SEC 8k Filing with Applied Digital](https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm)
+- [Applied Digital Delivers Second Building at Polaris Forge 1](https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1)
+",https://docs.google.com/spreadsheets/d/1a572c9bP48XuHQ3R_GFdrYa17MmkoK8IT7-FOrxRgDw/edit?usp=sharing,,B200,B200,,,,United States,"9685 87th Ave SE, Ellendale, ND 58436"
 Anthropic Lake Mariner,292829.71197574533,210,7.955219999999999,AI XPV Platform #confident,Anthropic #likely,"- [Terawulf press release with details and timeline for Buildings 1-5](https://investors.terawulf.com/news-events/press-releases/detail/132/terawulf-reports-fourth-quarter-and-full-year-2025-results)
 - [DCD article suggesting that Fluidstack will deploy Google TPUs at Lake Mariner](https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/)
 - [Announcement of Anthropic-Fluidstack partnership, including data center(s) in New York](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure)
@@ -75,6 +89,10 @@ Colossus 1,275795.85649317835,340,12.87988,SpaceXSI #confident,Anthropic #confid
 - [Disclosure on X (formerly Twitter) by Elon Musk of the breakdown of GPUs](https://archive.is/oHQSA)
 - [Anthropic announcement](https://www.anthropic.com/news/higher-limits-spacex)
 ",https://docs.google.com/spreadsheets/d/1aXs4vx7AMrzUIR3YeBvJRAD_rmDiioY9zR95DZdDa_s/edit?usp=sharing,,"H100,H200,B200","H100,H200,B200",,,MLGW,United States,"3231 Riverport Rd, Memphis, TN 38109"
+Microsoft Narvik Norway,265285.4977261243,92,3.485144,Nscale #likely,Microsoft #likely,"- [Nscale announcing more than 30.000 Rubin GPUs](https://www.nscale.com/press-releases/nscale-microsoft-norway)
+- [NScale announcing 230 initial MW and possibly an additional 290MW, mentioning 100.000 Nvidia GPUs](https://www.nscale.com/blog/stargate-norway-laying-the-foundation-for-the-future-of-ai)
+- [Local hydropower facilities will fulfill new demand at 4 to 5 cents per unit for electricity](https://time.com/article/2026/06/03/ai-norway-nscale-data-center/)
+",https://docs.google.com/spreadsheets/d/1S6JIRsMg8BQ6dfX1PUZM4U4zv0CWWyH0nmZ9E_BulbU/edit?usp=sharing,,Rubin,Rubin,Aker ASA,,,Norway,
 Google Council Bluffs (East),255684.68923698837,237,8.978034,Google #confident,Google DeepMind #speculative,"- [Construction permit application form with site address](https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_A_GEN&SUBMISSION_RID=67330&SUB_FORM_RID=148293)
 - [Construction permit application form with backup generator data](https://programs.iowadnr.gov/easyair/Public/EnSuite/Shared/Pages/Util/ServerRptViewer.aspx?sr=/IDNR/Reports/EASY/RPT_Construction_Application_E_EU&SUBMISSION_RID=67330&SUB_FORM_RID=148297) (believed to be for Building 3)
 ",https://docs.google.com/spreadsheets/d/1wIuGUtPoKnZZcFKFmNXy5vQCiBT8RK3S31bIOYlxFmI/edit?usp=sharing,,"TPU v5e,TPU v6e,TPU v5p,TPU v7","TPU v5e,TPU v6e,TPU v5p,TPU v7",,,,United States,"10410 Bunge Ave, Council Bluffs, IA 51503"
@@ -90,6 +108,13 @@ OpenAI Stargate UAE,252652.85497726125,200,7.5764,G42 #likely,OpenAI #confident,
 QTS Richmond 1,242546.7407781708,238,9.015915999999999,,,"- [Richmond 1 factsheet](https://qtsdatacenters.com/data-centers/richmond-1/)
 - [Environmental permit detailing power generation](https://www.deq.virginia.gov/home/showpublisheddocument/25650/638627871515730000)
 ",https://docs.google.com/spreadsheets/d/1tCoNEu-EK4B261RUWGlDO_341hPs9hnwBtkGO2dDOcA/edit?usp=sharing,,,,,,Dominion Energy,United States,"6000 Technology Blvd, Sandston, VA 23150"
+Anthropic Abernathy,234461.84941889843,168,6.3641760000000005,AI XPV Platform #confident,Anthropic #likely,"- [TeraWulf 8-K with lease details](https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm)
+- [TeraWulf joint venture announcement](https://investors.terawulf.com/news-events/press-releases/detail/121/terawulf-expands-strategic-partnership-with-fluidstack-through-new-168-mw-ai-compute-joint-venture)
+- [TeraWulf 10-K with building details](https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm)
+- [TeraWulf Q4 2025 earnings call](https://www.fool.com/earnings/call-transcripts/2026/02/26/terawulf-wulf-q4-2025-earnings-call-transcript/)
+- [SemiAnalysis on Anthropic’s TPUv7 deal](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the)
+- [Anthropic-Fluidstack partnership announcement](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure)
+",https://docs.google.com/spreadsheets/d/11NQxm8IJ3QRS-i504LiKkyeAVLtIfeGKViIriGaF7nw/edit?usp=sharing,,TPU v7,TPU v7,"Google,Blackstone",,,United States,"1414 Farm to Market Rd 54, Abernathy, TX 79311"
 Anthropic Barber Lake,234461.84941889843,168,6.3641760000000005,Cipher Mining #confident,Anthropic #confident,"- [Cipher signs 168 MW AI hosting deal with Fluidstack, Google backs it (Sep 2025)](https://www.globenewswire.com/news-release/2025/09/25/3156107/0/en/Cipher-Mining-Signs-168-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html)
 - [Cipher adds 56 MW gross to reach 300 MW at Barber Lake (Nov 2025)](https://www.globenewswire.com/news-release/2025/11/20/3191801/0/en/Cipher-Mining-Signs-Additional-56-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html)
 - [Cipher 8-K exhibit: 207 MW total critical IT load (SEC, Nov 2025)](https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm)
@@ -98,6 +123,9 @@ Anthropic Barber Lake,234461.84941889843,168,6.3641760000000005,Cipher Mining #c
 - [DCD: Cipher secures Fluidstack as customer, Google as investor](https://www.datacenterdynamics.com/en/news/cipher-mining-secures-fluidstack-as-a-customer-and-google-as-an-investor/)
 - [Air quality permit listing 60 x 3 MW plus 60 x 3.1MW backup generators](https://drive.google.com/file/d/1hzNlH8549ppuCwvKfMo--3PsD-hYBJDa/view?usp=sharing)
 ",https://docs.google.com/spreadsheets/d/1sGialfBa0kKKX7Vm8qL_R6Ce3PSzt7NawpAnWolnTVc/edit,,TPU v7,TPU v7,,,,United States,
+QTS Eagle Mountain,231311.26831733197,203,7.690046000000001,Meta #speculative,Meta #speculative,"- [QTS Eagle Mountain website](https://q.com/data-centers/eagle-mountain/)
+- [DEQ Approval listing emergency generators](https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application/pdf)
+",https://docs.google.com/spreadsheets/d/1pWiTKivojS1IY4tiv0aHM06FugKbLA2qjLJ-5DFoRF4/edit?usp=sharing,,B300,B300,,,,United States,"652 E Hyperscale Way, Eagle Mountain, UT 84013"
 Bridge Data Centres MY06,221051.54118241536,243,9.205326,ByteDance #likely,ByteDance #likely,"- [Bridge Data Centers 2025 article about MY06](https://www.bridgedatacentres.com/bridge-data-centres-and-bca-international-to-partner-to-promote-green-data-centers-globally/)
 - [Drone footage from 2024](https://www.youtube.com/watch?v=n2b0ljMXyEg)
 - [Development authority linking Bytedance](https://www.mida.gov.my/media-release/bridge-data-centres-and-bytedance-celebrate-grand-opening-of-the-first-phase-hyperscale-data-centre-my06-in-johor-malaysia/)
@@ -221,6 +249,8 @@ Google Waltham Cross,123799.89893885801,88,3.3336159999999997,Google #confident,
 - [Planning application description (CPRE Hertfordshire)](https://www.cpreherts.org.uk/resources/land-at-maxwells-farm-west-great-cambridge-road-cheshunt-hertfordshire/)
 
 ",https://docs.google.com/spreadsheets/d/1vXTZsF2JXQCSUH20Gx6_kumpzQLuoVebrndE2lHmGTM/edit?usp=sharing,,TPU v6e,TPU v6e,,,"Shell Energy Europe,Engie",United Kingdom,"Land at Maxwell's Farm West, Great Cambridge Road, Cheshunt, EN8 8XH"
+Huawei Wuhu,119460.83880747852,360,13.637519999999999,Huawei #confident,,"_Sources have been withheld to protect their availability. Those sources are available to researchers on request at info@epoch.ai._
+",https://docs.google.com/spreadsheets/d/1GohrrKILkJUa7hxI_Fm6BtGDbe0Xm-7SXF8iepLth6I/edit?usp=sharing,,"Ascend 910C,H20,Ascend 910B,Ascend 950PR","Ascend 910C,H20,Ascend 910B,Ascend 950PR,Ascend 950DT",,,,China,"Wuhu, China"
 Google Arcola,108135.42193026781,77,2.9169140000000002,Google #confident,,"- [Google Investing $1B To Improve Northern Virginia Data Centers (via Aterio)](https://www.bisnow.com/national/news/data-center/google-investing-1b-to-improve-northern-virginia-data-centers-124025)
 ",https://docs.google.com/spreadsheets/d/1XNyE95_WdfMangRolxlJQugH_aFGxDyZFHzqAOelLD4/edit?usp=sharing,,"TPU v6e,TPU v7","TPU v6e,TPU v7",,,,United States,"42575 Arcola Blvd, Sterling, VA 20166"
 VNET Bayin Ulanqab,107630.11622031328,221,8.371922,ByteDance #speculative,ByteDance #speculative,"_Sources have been withheld to protect their availability. Those sources are available to researchers on request at info@epoch.ai._
@@ -235,14 +265,16 @@ Google Papillion,100555.83628094998,237,8.978034,Google #confident,Google DeepMi
 Meta Gallatin,99545.22486104093,87,3.2957339999999995,Meta #confident,Meta #confident,"- [Meta fact sheet](https://datacenters.atmeta.com/wp-content/uploads/2025/02/Meta_s-Gallatin-Data-Center.pdf)
 - [Campus extension announcement](https://www.gallatingetsit.com/newsroom/meta-approved-for-another-data-center-on-gallatin-campus)
 ",https://docs.google.com/spreadsheets/d/11d5_1ctrhEaeCqinR2l_YwvltGLDpMRm4_lcfS5bfV0/edit?usp=drive_link,,B300,B300,,,,United States,"1 Meta Lp, Gallatin, TN 37066"
-CoreWeave Ellendale ND,93481.55634158666,68,2.5759760000000003,CoreWeave #confident,OpenAI #speculative,"- [Applied Digital Announces 250MW AI Data Center Lease With CoreWeave](https://ir.applieddigital.com/news-events/press-releases/detail/123/applied-digital-announces-250mw-ai-data-center-lease-with)
-- [SEC 8k Filing with Applied Digital](https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001641172-25-013199/form8-k.htm)
-- [Applied Digital Delivers Second Building at Polaris Forge 1](https://ir.applieddigital.com/news-events/press-releases/detail/157/applied-digital-delivers-second-building-at-polaris-forge-1)
-",https://docs.google.com/spreadsheets/d/1a572c9bP48XuHQ3R_GFdrYa17MmkoK8IT7-FOrxRgDw/edit?usp=sharing,,B200,B200,,,,United States,"9685 87th Ave SE, Ellendale, ND 58436"
 Meta Sarpy,91965.63921172309,80,3.03056,Meta #confident,Meta #confident,"- [Meta Sarpy info sheet (PDF)](https://datacenters.atmeta.com/asset/sarpy-data-center-info-sheet/)
 
 
 ",https://docs.google.com/spreadsheets/d/1iFwArbo-x0WDxO3mfvZBopGZsd4EvA9HDfjxXKyfy5g/edit?gid=2010365208#gid=2010365208,,B300,B300,,,,United States,"14436-14998 Fairview Rd, Springfield, NE 68059, USA"
+China Unicom Hohhot,91411.19403739262,147,5.5686539999999995,China Unicom #confident,,"_Sources have been withheld to protect their availability. Those sources are available to researchers on request at info@epoch.ai._
+",https://docs.google.com/spreadsheets/d/1DHo15Ip1MOjhg-wtJqmFCKhtCg4hClWRDZyp0jV_49A/edit?usp=sharing,,"Ascend 910B,Ascend 910C","Ascend 910B,Ascend 910C,Ascend 950DT",,,,China,
+CoreWeave Muskogee OK,90955.02779181405,70,2.65174,CoreWeave #confident,OpenAI #speculative,"- [Core Scientific ground breaking announcement](https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center)
+- [Port Muskogee ground breaking announcement](https://www.portmuskogee.com/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center/)
+- [Air quality permit application](https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf)
+",https://docs.google.com/spreadsheets/d/14s8DmbRuWQQsfaZ7E7pj4XoOq-3RrXiDNn6p0dbZ8nc/edit?usp=sharing,,B300,B300,,,,United States,"1525 W 43rd St S, Muskogee, OK 74401, USA"
 CoreWeave Chester VA,88428.49924204143,82,3.106324,CoreWeave #confident,OpenAI #speculative,"- [Chirisa secures $200 million loan to fit out VA Data center for CoreWeave](https://www.datacenterdynamics.com/en/news/chirisa-secures-200-million-loan-to-fit-out-virginia-data-center-for-coreweave/)
 - [Blue Owl-led JV secures $750m to build out data centers for CoreWeave](https://www.datacenterdynamics.com/en/news/blue-owl-led-jv-secures-750m-to-build-out-data-centers-for-coreweave/)
 - [Chirisa offers former Capital One data center in Virginia to hyperscalers](https://www.datacenterdynamics.com/en/news/chirisa-offers-former-capital-one-data-center-in-virginia-to-hyperscalers/)
@@ -268,8 +300,6 @@ Core42 Lake Mariner,71753.4108135422,58,2.197156,Core42 #confident,G42 #likely,"
 - [DCD article suggesting that Fluidstack will deploy Google TPUs at Lake Mariner](https://www.datacenterdynamics.com/en/news/google-offers-its-tpus-to-ai-cloud-providers-report/)
 - [Announcement of Anthropic-Fluidstack partnership, including data center(s) in New York](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure)
 ",https://docs.google.com/spreadsheets/d/11RE1IAiuyFAcPcYMPMG4-ev3C13N84c5fq4TY8JK6wY/edit?usp=sharing,,B200,B200,Google,,,United States,"7725 Lake Rd, Barker, NY 14012"
-China Unicom Hohhot,70976.84133400707,105,3.9776099999999994,China Unicom #confident,,"_Sources have been withheld to protect their availability. Those sources are available to researchers on request at info@epoch.ai._
-",https://docs.google.com/spreadsheets/d/1DHo15Ip1MOjhg-wtJqmFCKhtCg4hClWRDZyp0jV_49A/edit?usp=sharing,,"Ascend 910B,Ascend 910C","Ascend 910B,Ascend 910C,Ascend 950DT",,,,China,
 Microsoft SAT40,64679.13087417888,75,2.84115,Microsoft #confident,,"- [TDLR for SAT40 (Building 2)](https://www.tdlr.texas.gov/TABS/Search/Project/TABS2023013247)
 - [TDLR for a set of three long buildings, which includes the first building we believe is for AI (Building 1)](https://www.tdlr.texas.gov/TABS/Search/Project/EABPRJB8824650)
 ",https://docs.google.com/spreadsheets/d/1wtryXxH9tEtc3gatXW1GmwtJzZB3uKkSD0Pw-RJBZnY/edit?usp=sharing,,"H100,B300","H100,B300",,,,United States,"15000 Lambda Drive, San Antonio, TX 78245"
@@ -285,8 +315,6 @@ Microsoft-Nebius New Jersey,56846.89236988378,50,1.8941,Nebius #confident,Micros
 - [Large data center nears completion in Vineland (Cape May County Herald)](https://capemaycountyherald.com/article/large-data-center-nears-completion-in-vineland/)
 - [SemiAnalysis: Stop Saying Half of 2026 US Datacenter Capacity Is Canceled](https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter)
 ",https://docs.google.com/spreadsheets/d/1-x8TTkzOemQ4hI61I5tuHgatFUSI0e5F3RAw8uufooI/edit,,B300,B300,,,,United States,"3963 S Lincoln Ave, Vineland, New Jersey"
-Huawei Wuhu,52830.72258716523,197,7.462754,Huawei #confident,,"_Sources have been withheld to protect their availability. Those sources are available to researchers on request at info@epoch.ai._
-",https://docs.google.com/spreadsheets/d/1GohrrKILkJUa7hxI_Fm6BtGDbe0Xm-7SXF8iepLth6I/edit?usp=sharing,,"Ascend 910C,H20,Ascend 910B,Ascend 950PR","Ascend 910C,H20,Ascend 910B,Ascend 950PR,Ascend 950DT",,,,China,"Wuhu, China"
 CoreWeave Norway,50773.11773623042,42,1.5910440000000001,CoreWeave #confident,OpenAI #speculative,"- [CoreWeave/Bulk N01 partnership announcement](https://bulkinfrastructure.com/newsroom/coreweave-partners-with-bulk-infrastructure)
 - [Bulk N01 expansion announcement](https://bulkinfrastructure.com/newsroom/bulk-data-centers-unveils-plan-for-data-center-expansion-following-unprecedented-demand)
 - [Bulk N01 campus brochure with 5-data-center plan](https://bulkinfrastructure.com/uploads/N01-Campus_Brochure_May24.pdf)
@@ -335,22 +363,15 @@ Start Campus Sines Data Campus,31834.259727134915,33,1.2501060000000002,Nscale #
 - [Factsheet for the full site](https://23712035.hs-sites.com/hubfs/SINES%20DC_1.2%20GW%20DC%20Campus_V2.pdf?hsCtaAttrib=194868835084)
 - [Article detailing Microsoft collaboration and GPU amounts](https://lp.startcampus.pt/start-campus-hosts-eus-first-nvidia-gb300-chips-with-nscale-for-microsoft)
 ",https://docs.google.com/spreadsheets/d/1MiA7Ol7YZ7hnnn2rZM9JZqWMVJcHWvxZTX3oUby581U/edit?usp=sharing,,B300,B300,,,,Portugal,"Start Campus - Sustainable Data Center Services, Sines, Portugal"
-xAI QTS Atlanta,11470.43961596766,17.32971,0.6564840742199999,SpaceXSI #confident,SpaceXSI #confident,"- [Develop Fulton bond fact sheet: X Corp Generative AI Equipment Project (Jan 23, 2024)](https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf)
-- [Business Insider: Elon Musk's new Atlanta data center for xAI has $700 million in AI equipment](https://www.businessinsider.com/xai-elon-musk-x-new-atlanta-data-center-2025-2)
-- [Fortune: Elon Musk's xAI is sharing X's equipment at its Atlanta data center (Jan 24, 2025)](https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents/)
-",https://docs.google.com/spreadsheets/d/1i9MM0gKZOoc4UXpuMBHhy2qu_y64TlXeD8JUpgiLaWE/edit,,"H100,A100","H100,A100",,,,United States,"1025 Jefferson Street NW, Atlanta, GA 30318"
-Nscale Keflavik,5821.121778676099,5.11,0.19357702,Nscale #confident,,"- [Nscale / Verne 15 MW deployment announcement](https://www.nscale.com/press-releases/nscale-and-verne)
+Nscale Keflavik,11642.243557352198,10.21,0.38677522,Nscale #confident,,"- [Nscale / Verne 15 MW deployment announcement](https://www.nscale.com/press-releases/nscale-and-verne)
 - [Nscale GB300 NVL72 production cluster confirmation](https://www.nscale.com/blog/nscale-achieves-nvidia-exemplar-cloud-status-on-nvidia-gb300-nvl72)
 - [Verne Keflavík campus specifications](https://www.verne.co/iceland)
 - [Lenovo Nscale Iceland AI infrastructure case study](https://www.lenovo.com/content/dam/lenovo/iso/customer-references-coe/global/en/case-studies/nscale-nvidia/lenovo_nscale_casestudy.pdf)
 ",https://docs.google.com/spreadsheets/d/1rNRBrYaKirxSa_mO-Q5PdcGy5ilOnRkDFOwRSHPF9So/edit?usp=sharing,,B300,B300,,,,Iceland,"Valhallarbraut 868, 262 Reykjanesbær, Iceland"
-Anthropic Abernathy,0,0,0,AI XPV Platform #confident,Anthropic #likely,"- [TeraWulf 8-K with lease details](https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm)
-- [TeraWulf joint venture announcement](https://investors.terawulf.com/news-events/press-releases/detail/121/terawulf-expands-strategic-partnership-with-fluidstack-through-new-168-mw-ai-compute-joint-venture)
-- [TeraWulf 10-K with building details](https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm)
-- [TeraWulf Q4 2025 earnings call](https://www.fool.com/earnings/call-transcripts/2026/02/26/terawulf-wulf-q4-2025-earnings-call-transcript/)
-- [SemiAnalysis on Anthropic’s TPUv7 deal](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the)
-- [Anthropic-Fluidstack partnership announcement](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure)
-",https://docs.google.com/spreadsheets/d/11NQxm8IJ3QRS-i504LiKkyeAVLtIfeGKViIriGaF7nw/edit?usp=sharing,,,TPU v7,"Google,Blackstone",,,United States,"1414 Farm to Market Rd 54, Abernathy, TX 79311"
+xAI QTS Atlanta,11470.43961596766,17.32971,0.6564840742199999,SpaceXSI #confident,SpaceXSI #confident,"- [Develop Fulton bond fact sheet: X Corp Generative AI Equipment Project (Jan 23, 2024)](https://www.developfultoncounty.com/meetings-and-minutes_239_547601452.pdf)
+- [Business Insider: Elon Musk's new Atlanta data center for xAI has $700 million in AI equipment](https://www.businessinsider.com/xai-elon-musk-x-new-atlanta-data-center-2025-2)
+- [Fortune: Elon Musk's xAI is sharing X's equipment at its Atlanta data center (Jan 24, 2025)](https://fortune.com/2025/01/24/elon-musk-xai-sharing-x-equipment-gpus-datacenter-georgia-tax-breaks-documents/)
+",https://docs.google.com/spreadsheets/d/1i9MM0gKZOoc4UXpuMBHhy2qu_y64TlXeD8JUpgiLaWE/edit,,"H100,A100","H100,A100",,,,United States,"1025 Jefferson Street NW, Atlanta, GA 30318"
 Anthropic River Bend,0,0,0,AI XPV Platform #confident,Anthropic #confident,"- [Hut 8 announces the 245 MW lease with Fluidstack](https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html)
 - [Hut 8 announces its partnership with Anthropic and Fluidstack](https://canada.hut8.com/resources/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack)
 - [Hut 8 bond filing with power and project details](https://www.sec.gov/Archives/edgar/data/0001964789/000110465926053247/tm2613163d1_8k.htm)
@@ -362,10 +383,6 @@ CoreWeave Lancaster Greenfield site,0,0,0,CoreWeave #confident,OpenAI #speculati
 - [Machine Investment Group purchases two former printing press sites in Lancaster, Pennsylvania](https://www.datacenterdynamics.com/en/news/machine-investment-acquires-two-printing-press-sites-in-pennsylvania-plans-data-center-redevelopment/?utm_source=datacentermap.com)
 ",https://docs.google.com/spreadsheets/d/1eg37hTqVXt4hHVHSgpc1Z95W8uDgpGW9j9IbrmNbJsM/edit?usp=sharing,,,Rubin,Blue Owl Capital,,,United States,"216 Greenfield Rd, Lancaster, PA 
 "
-CoreWeave Muskogee OK,0,0,0,CoreWeave #confident,OpenAI #speculative,"- [Core Scientific ground breaking announcement](https://investors.corescientific.com/news-events/press-releases/detail/99/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center)
-- [Port Muskogee ground breaking announcement](https://www.portmuskogee.com/core-scientific-and-port-muskogee-break-ground-on-100-mw-hpc-data-center/)
-- [Air quality permit application](https://applications.deq.ok.gov/permitspublic/storedpermits/9138.pdf)
-",https://docs.google.com/spreadsheets/d/14s8DmbRuWQQsfaZ7E7pj4XoOq-3RrXiDNn6p0dbZ8nc/edit?usp=sharing,,,B300,,,,United States,"1525 W 43rd St S, Muskogee, OK 74401, USA"
 Crusoe Abilene Expansion,0,0,0,Microsoft #confident,Microsoft #likely,"- [Bloomberg reporting that Oracle and OpenAI pulled out of expanding to these buildings, NVIDIA and Meta might replace them](https://www.bloomberg.com/news/articles/2026-03-06/oracle-and-openai-end-plans-to-expand-flagship-data-center)
 - [Air Permit Application for the buildings, featuring blueprints on p.391](https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/400428-ac.pdf) (via [Aterio](https://www.aterio.io/blog/stargate-files-for-phase-3-expansion-in-abilene))
 - [Partnership Announcement with Microsoft](https://x.com/mustafasuleyman/status/2037547756320141587)
@@ -382,9 +399,6 @@ Goodnight,0,0,0,Google #speculative,Google DeepMind #speculative,"- [Amended tax
 - [Press release reports Google investing in a new data center in Armstrong County](https://www.reuters.com/business/google-invest-40-billion-new-data-centers-texas-bloomberg-news-reports-2025-11-14/)
 - [Clean Air Act Initial Prevention of Significant Deterioration permit application.](https://drive.google.com/file/d/1sI8t1MzjDTAEnn-yY4zv3SiiTCpruzSQ/view?usp=drive_link)
 ",https://docs.google.com/spreadsheets/d/1NE3R883YwdkSNVCbVJfy5nMCDy99eNA1wRdwikcJYWk/edit?usp=sharing,,,"B300,Rubin",,"Crusoe,Hoffman",Serena,United States,"10001 Lima Rd, Claude, TX 79019"
-Google Cedar Rapids,0,0,0,Google #confident,Google DeepMind #speculative,"- [MISO new load announcements](https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf), featuring 600 MW for Google in Cedar Rapids
-- [Permit application](https://www.govonlinesaas.com/LCPH/EasyAir/Public/EnSuite/Shared/Pages/util/StreamDoc.ashx?id=260&type=attachment) detailing the number of buildings, cooling towers, and backup generators.
-",https://docs.google.com/spreadsheets/d/1NZ4bfNiu7tRV_SoIW1LrlmduBpa7n8l8Swe-na5w1CY/edit?usp=sharing,,,,,,,United States,"5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404"
 Meta Bowling Green,0,0,0,Meta #confident,Meta #confident,"- [Meta letter to Middleton Township](https://drive.google.com/drive/folders/12Cz7AlZt4fJfWevNAWTfq8IyLfNHpajz)
 - [Construction notice for new transmission lines to data center substation](https://drive.google.com/file/d/1YBuaFsslxCAZxlJtSI0rXfNsFqddwaHN/view?usp=sharing)
 - [Ohio Power Siting Board announcement](https://archive.ph/lqgZw)
@@ -395,10 +409,6 @@ Meta Hyperion,0,0,0,Meta #confident,Meta #confident,"- [Data center profile by M
 - [MISO update with 1.8 GW substation plan](https://drive.google.com/file/d/1D4eUHwEuirNi0g3IU_xGOti3PcC8fcXi/view?usp=sharing)
 - [S&P Global ratings research with 2.064 GW campus details](https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101653176)
 ",https://docs.google.com/spreadsheets/d/1gd_FIawlBoKuPhkPnNGh56yeuWUSa5wQnn2US9FO_Bw/edit?usp=sharing,Hyperion #confident,,Rubin,,Mortenson,Entergy,United States,"Holly Ridge, LA 71269"
-Microsoft Narvik Norway,0,0,0,Nscale #likely,Microsoft #likely,"- [Nscale announcing more than 30.000 Rubin GPUs](https://www.nscale.com/press-releases/nscale-microsoft-norway)
-- [NScale announcing 230 initial MW and possibly an additional 290MW, mentioning 100.000 Nvidia GPUs](https://www.nscale.com/blog/stargate-norway-laying-the-foundation-for-the-future-of-ai)
-- [Local hydropower facilities will fulfill new demand at 4 to 5 cents per unit for electricity](https://time.com/article/2026/06/03/ai-norway-nscale-data-center/)
-",https://docs.google.com/spreadsheets/d/1S6JIRsMg8BQ6dfX1PUZM4U4zv0CWWyH0nmZ9E_BulbU/edit?usp=sharing,,,Rubin,Aker ASA,,,Norway,
 OpenAI Stargate Lordstown,0,0,0,Softbank #confident,OpenAI #confident,"- [Announcement of 5 new Stargate sites mentioning Lordstown](https://www.datacenterdynamics.com/en/news/openai-announces-five-more-us-stargate-data-centers-with-oracle-and-softbank/)
 - [Water Quality Permitting stating that “manufacturing and assembly” is the main purpose of the construction](https://drive.google.com/file/d/1VfWvb9unUXZs3u4zwBjZjQwtsu91y8i9/view?usp=drivesdk)
 - [Stormwater Permitting](https://drive.google.com/file/d/1xl4Ql2jdmKhcYFhn43ymM2TJ56Z8cInL/view?usp=drivesdk)
@@ -425,16 +435,6 @@ OpenAI Stargate Shackelford,0,0,0,Oracle #confident,OpenAI #confident,"- [Vantag
 OpenAI Stargate Wisconsin,0,0,0,Oracle #confident,OpenAI #confident,"- [Data center page on Vantage website](https://vantage-dc.com/data-center-locations/north-america/port-washington-wisconsin)
 - [Environmental Analysis Summary](https://drive.google.com/file/d/1ft2ZzqAYZtsTqMwyML4eo_EFYuclVxE6/view?usp=sharing)
 ",https://docs.google.com/spreadsheets/d/1fjTxXhhaiFa7x1YBAAa7d2CcUrnSLGNJYOTd6o3xd04/edit?usp=sharing,Stargate #confident,,,,,,United States,
-QTS Cedar Rapids,0,0,0,Meta #speculative,Meta #speculative,"- [MISO new load announcements, including 616 MW in Cedar Rapids for a ""Shell Corp"" called SNA LLC.](https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf)
-- [Article by The Gazette featuring a rendering of Building 2 and 3](https://www.thegazette.com/business/fast-start-to-cedar-rapids-data-center-projects/)
-- [Article by Corridor Business Journal featuring a rendering of Buildings 1-3](https://corridorbusiness.com/scope-of-qts-data-project-in-cedar-rapids-continuing-to-grow/)
-- [Post by GLD Commercial featuring a map with land assigned to QTS in Big Cedar Industrial Center](https://www.gldcommercial.com/google-and-qts-data/)
-- [Post by SemiAnalysis claiming Meta is the tenant for QTS Cedar Rapids](https://newsletter.semianalysis.com/p/meta-compute-everyone-wants-to-be)
-- [Meta job posting for Leased Facility Engineer in Cedar Rapids, evidence that Meta is the tenant (archived)](https://cdn.misoenergy.org/NEW%20LOAD%20ANNOUNCEMENTS%20IN%20MISO%20REGIONS%2012062024684954.pdf)
-",https://docs.google.com/spreadsheets/d/1zXqoogyqGbmgvdu4vSTepZG3Cy8kMoJjp0n3KaZPkd4/edit?usp=sharing,,,"B300,Rubin",,,Alliant Energy,United States,"6200 76th Ave SW, Fairfax, IA 52228"
-QTS Eagle Mountain,0,0,0,Meta #speculative,Meta #speculative,"- [QTS Eagle Mountain website](https://q.com/data-centers/eagle-mountain/)
-- [DEQ Approval listing emergency generators](https://daqpermitting.utah.gov/DocViewer?IntDocID=155764&contentType=application/pdf)
-",https://docs.google.com/spreadsheets/d/1pWiTKivojS1IY4tiv0aHM06FugKbLA2qjLJ-5DFoRF4/edit?usp=sharing,,,B300,,,,United States,"652 E Hyperscale Way, Eagle Mountain, UT 84013"
 Starbase,0,0,0,SpaceXSI #confident,SpaceXSI #likely,"- [SpaceX announcement with a site rendering](https://www.spacex.com/updates#building-the-future)
 - [City of Starbase notice of a tax-abatement hearing for SpaceX’s $24 billion gas plant and “super-compute facility”](https://cdn.prod.website-files.com/67fcab04e05680343de9ea4e/6aee00848f7bbe0cdee604da_6aee005cf2854ef8fc7713ed_Public_Hearing_Notice_Tax_Abatement_Dec9_2026.pdf)
 - [SemiAnalysis report with an October 2026 satellite image of the two buildings](https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will)

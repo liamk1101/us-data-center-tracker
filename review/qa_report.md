@@ -1,26 +1,26 @@
 # Data QA report
 
-Generated 2026-12-30 23:49 UTC. 1310 records, 358 cited sources.
+Generated 2026-12-31 19:03 UTC. 1310 records, 359 cited sources.
 
 ## Provenance
 
 - Fields without a source: **0**
 - Records flagged for human review (possible duplicates): **24**
-- Fields where sources differ: **75**
+- Fields where sources differ: **74**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
 - Records held back (no usable location or incomplete): **19**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **542** (78 on tracked projects, 230 from outlets not yet reviewed and kept off the site)
+- Open signals: **557** (79 on tracked projects, 238 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1066 |
+| operating | 1071 |
 | planned | 134 |
 | stopped | 7 |
-| under_construction | 103 |
+| under_construction | 98 |
 
 ## Records by origin
 
@@ -47,7 +47,7 @@ Approximate locations (hollow dots): 144
 
 ## Pipeline coverage
 
-- Pipeline records (planned + under construction): 237
+- Pipeline records (planned + under construction): 232
 - With a disclosed cost: 58
 - With a third-party cost estimate: 0
 - With MW: 15
@@ -59,7 +59,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | State | Pipeline | Researched | With cost | With MW | Any date | Completion | Stopped |
 |---|---|---|---|---|---|---|---|
 | VA | 66 | 36 (55%) | 2 (3%) | 0 (0%) | 17 (26%) | 0 (0%) | 3 |
-| TX | 56 | 44 (79%) | 41 (73%) | 1 (2%) | 41 (73%) | 31 (55%) | 1 |
+| TX | 55 | 43 (78%) | 41 (75%) | 1 (2%) | 40 (73%) | 31 (56%) | 1 |
 | GA | 34 | 26 (76%) | 3 (9%) | 2 (6%) | 4 (12%) | 2 (6%) | 0 |
 | OH | 16 | 10 (62%) | 5 (31%) | 2 (12%) | 5 (31%) | 0 (0%) | 0 |
 | PA | 16 | 16 (100%) | 4 (25%) | 6 (38%) | 6 (38%) | 1 (6%) | 0 |
@@ -69,7 +69,6 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | AL | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | SC | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | WA | 3 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| IA | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 2 (100%) | 0 (0%) | 0 |
 | IN | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | LA | 2 | 1 (50%) | 1 (50%) | 1 (50%) | 1 (50%) | 0 (0%) | 0 |
 | WY | 2 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
@@ -80,9 +79,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | NE | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NM | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
 | NV | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| OK | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | OR | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) | 0 |
-| UT | 1 | 0 (0%) | 0 (0%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 |
 | WV | 1 | 1 (100%) | 0 (0%) | 1 (100%) | 0 (0%) | 0 (0%) | 0 |
 | CO | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | MA | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -99,23 +96,23 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | county_fips | 1265 | 97% |
 | status_as_of | 1167 | 89% |
 | name | 1097 | 84% |
-| buildings | 930 | 71% |
-| address | 796 | 61% |
-| municipality | 767 | 59% |
-| operator | 696 | 53% |
-| aliases | 256 | 20% |
+| buildings | 931 | 71% |
+| address | 797 | 61% |
+| municipality | 768 | 59% |
+| operator | 697 | 53% |
+| aliases | 257 | 20% |
 | status_detail | 137 | 10% |
 | owner | 133 | 10% |
-| stage | 91 | 7% |
+| stage | 86 | 7% |
 | developer | 85 | 6% |
 | construction_start_date | 77 | 6% |
-| mw_facility | 69 | 5% |
-| mw_basis | 68 | 5% |
+| mw_facility | 74 | 6% |
+| mw_basis | 73 | 6% |
 | cost_disclosed_usd | 62 | 5% |
 | cost_basis | 62 | 5% |
 | acres | 61 | 5% |
-| cost_estimate_usd | 54 | 4% |
-| cost_estimate_by | 54 | 4% |
+| cost_estimate_usd | 59 | 5% |
+| cost_estimate_by | 59 | 5% |
 | sq_ft | 49 | 4% |
 | zoning_path | 40 | 3% |
 | permits | 37 | 3% |
@@ -196,6 +193,7 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
 | 2026-12-30 | policy | Botetourt County, Virginia: Notice of January 11th Planning Commission Work Session at 5pm | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.6 | sig-f46e67519e27 |
+| 2026-12-30 | policy | Judge puts Saline Township data center tax break on hold | wemu.org | The Barn Data Center | 0.7 | sig-dcd89dc6602f |
 | 2026-12-30 | policy | Judge temporarily freezes tax break for $43B Oracle, OpenAI data center near Saline | mlive.com | The Barn Data Center | 0.85 | sig-b44e0fe5c2ac |
 | 2026-12-30 | policy | Why a woman fighting a tax break for Oracle, OpenAI data center sued Saline Township | mlive.com | The Barn Data Center | 0.85 | sig-a2baf63dc3b5 |
 | 2026-12-30 | policy | City of Sidney, Ohio: Proposed data center FAQ (page changed) | sidneyoh.com | Project Galaxy | 0.6 | sig-85bb4c3b76c1 |
@@ -352,7 +350,6 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | dc-netlgopjld | None | status |
 | dc-o5z6qe6gck | None | developer |
 | dc-ob2iuiowsk | QTS NAL 2 DC1 | status |
-| dc-ocodxg4kdp | Google Cedar Rapids | status |
 | dc-ox5rupgttu | Google | status |
 | dc-pbtaf3tcki | DC4 | status |
 | dc-q2uj4co6vl | Meta Richland Parish Data Center | status |

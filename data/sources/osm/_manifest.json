@@ -18,12 +18,12 @@
     "url": "https://download.geofabrik.de/north-america/us/alaska-latest.osm.pbf"
   },
   "arizona": {
-    "checked_at": "2026-12-23T18:10:15+00:00",
-    "extract_timestamp": "2026-12-22T21:21:12Z",
-    "features": 84,
-    "last_modified": "Wed, 23 Dec 2026 00:04:26 GMT",
-    "pbf_bytes": 308368510,
-    "retrieved_at": "2026-12-23T18:10:15+00:00",
+    "checked_at": "2026-12-31T18:51:00+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
+    "features": 86,
+    "last_modified": "Thu, 31 Dec 2026 00:15:29 GMT",
+    "pbf_bytes": 308858052,
+    "retrieved_at": "2026-12-31T18:51:00+00:00",
     "url": "https://download.geofabrik.de/north-america/us/arizona-latest.osm.pbf"
   },
   "arkansas": {
@@ -117,21 +117,21 @@
     "url": "https://download.geofabrik.de/north-america/us/idaho-latest.osm.pbf"
   },
   "illinois": {
-    "checked_at": "2026-12-24T17:47:09+00:00",
-    "extract_timestamp": "2026-12-23T21:21:27Z",
+    "checked_at": "2026-12-31T18:52:04+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 70,
-    "last_modified": "Thu, 24 Dec 2026 00:43:35 GMT",
-    "pbf_bytes": 367914676,
-    "retrieved_at": "2026-12-24T17:47:09+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:11:35 GMT",
+    "pbf_bytes": 368336123,
+    "retrieved_at": "2026-12-31T18:52:04+00:00",
     "url": "https://download.geofabrik.de/north-america/us/illinois-latest.osm.pbf"
   },
   "indiana": {
-    "checked_at": "2026-12-24T17:48:29+00:00",
-    "extract_timestamp": "2026-12-23T21:21:27Z",
+    "checked_at": "2026-12-31T18:52:43+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 21,
-    "last_modified": "Thu, 24 Dec 2026 00:44:17 GMT",
-    "pbf_bytes": 205102659,
-    "retrieved_at": "2026-12-24T17:48:29+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:12:21 GMT",
+    "pbf_bytes": 205437615,
+    "retrieved_at": "2026-12-31T18:52:43+00:00",
     "url": "https://download.geofabrik.de/north-america/us/indiana-latest.osm.pbf"
   },
   "iowa": {
@@ -162,12 +162,12 @@
     "url": "https://download.geofabrik.de/north-america/us/kentucky-latest.osm.pbf"
   },
   "louisiana": {
-    "checked_at": "2026-12-24T17:50:12+00:00",
-    "extract_timestamp": "2026-12-23T21:21:27Z",
+    "checked_at": "2026-12-31T18:53:57+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 5,
-    "last_modified": "Thu, 24 Dec 2026 00:47:38 GMT",
-    "pbf_bytes": 148226943,
-    "retrieved_at": "2026-12-24T17:50:12+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:15:54 GMT",
+    "pbf_bytes": 148329373,
+    "retrieved_at": "2026-12-31T18:53:57+00:00",
     "url": "https://download.geofabrik.de/north-america/us/louisiana-latest.osm.pbf"
   },
   "maine": {
@@ -297,12 +297,12 @@
     "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf"
   },
   "north-carolina": {
-    "checked_at": "2026-12-24T17:49:09+00:00",
-    "extract_timestamp": "2026-12-23T21:21:27Z",
+    "checked_at": "2026-12-31T18:53:04+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 30,
-    "last_modified": "Thu, 24 Dec 2026 00:45:36 GMT",
-    "pbf_bytes": 432702095,
-    "retrieved_at": "2026-12-24T17:49:09+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:13:48 GMT",
+    "pbf_bytes": 433109509,
+    "retrieved_at": "2026-12-31T18:53:04+00:00",
     "url": "https://download.geofabrik.de/north-america/us/north-carolina-latest.osm.pbf"
   },
   "north-dakota": {
@@ -315,12 +315,12 @@
     "url": "https://download.geofabrik.de/north-america/us/north-dakota-latest.osm.pbf"
   },
   "ohio": {
-    "checked_at": "2026-12-23T18:08:19+00:00",
-    "extract_timestamp": "2026-12-22T21:21:12Z",
+    "checked_at": "2026-12-31T18:49:59+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 110,
-    "last_modified": "Wed, 23 Dec 2026 00:02:45 GMT",
-    "pbf_bytes": 332041168,
-    "retrieved_at": "2026-12-23T18:08:19+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:08:26 GMT",
+    "pbf_bytes": 334250331,
+    "retrieved_at": "2026-12-31T18:49:59+00:00",
     "url": "https://download.geofabrik.de/north-america/us/ohio-latest.osm.pbf"
   },
   "oklahoma": {
@@ -342,12 +342,12 @@
     "url": "https://download.geofabrik.de/north-america/us/oregon-latest.osm.pbf"
   },
   "pennsylvania": {
-    "checked_at": "2026-12-23T18:12:11+00:00",
-    "extract_timestamp": "2026-12-22T21:21:12Z",
+    "checked_at": "2026-12-31T18:51:29+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 48,
-    "last_modified": "Wed, 23 Dec 2026 00:03:19 GMT",
-    "pbf_bytes": 352488648,
-    "retrieved_at": "2026-12-23T18:12:11+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:14:15 GMT",
+    "pbf_bytes": 352912604,
+    "retrieved_at": "2026-12-31T18:51:29+00:00",
     "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf"
   },
   "rhode-island": {
@@ -360,12 +360,12 @@
     "url": "https://download.geofabrik.de/north-america/us/rhode-island-latest.osm.pbf"
   },
   "south-carolina": {
-    "checked_at": "2026-12-24T17:49:51+00:00",
-    "extract_timestamp": "2026-12-23T21:21:27Z",
+    "checked_at": "2026-12-31T18:53:41+00:00",
+    "extract_timestamp": "2026-12-30T21:21:26Z",
     "features": 20,
-    "last_modified": "Thu, 24 Dec 2026 00:50:12 GMT",
-    "pbf_bytes": 167965890,
-    "retrieved_at": "2026-12-24T17:49:51+00:00",
+    "last_modified": "Thu, 31 Dec 2026 00:18:50 GMT",
+    "pbf_bytes": 168244178,
+    "retrieved_at": "2026-12-31T18:53:41+00:00",
     "url": "https://download.geofabrik.de/north-america/us/south-carolina-latest.osm.pbf"
   },
   "south-dakota": {
