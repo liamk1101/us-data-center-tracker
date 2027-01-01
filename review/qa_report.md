@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-12-31 19:03 UTC. 1310 records, 359 cited sources.
+Generated 2027-01-01 19:24 UTC. 1311 records, 363 cited sources.
 
 ## Provenance
 
@@ -9,15 +9,15 @@ Generated 2026-12-31 19:03 UTC. 1310 records, 359 cited sources.
 - Fields where sources differ: **74**
 - Facts waiting for human confirmation (`python -m tracker review`): **21**
 - Proposed changes rejected by the gate (`review/rejected.json`): **6**
-- Records held back (no usable location or incomplete): **19**
+- Records held back (no usable location or incomplete): **20**
 - Records showing "Possible stop: unverified": **0**
-- Open signals: **557** (79 on tracked projects, 238 from outlets not yet reviewed and kept off the site)
+- Open signals: **579** (81 on tracked projects, 248 from outlets not yet reviewed and kept off the site)
 
 ## Records by status
 
 | Status | Records |
 |---|---|
-| operating | 1071 |
+| operating | 1072 |
 | planned | 134 |
 | stopped | 7 |
 | under_construction | 98 |
@@ -30,7 +30,7 @@ Generated 2026-12-31 19:03 UTC. 1310 records, 359 cited sources.
 | epoch + osm | 1 |
 | epoch + osm + pnnl | 17 |
 | new | 143 |
-| osm | 66 |
+| osm | 67 |
 | osm + pnnl | 1032 |
 | pnnl | 3 |
 
@@ -39,7 +39,7 @@ Generated 2026-12-31 19:03 UTC. 1310 records, 359 cited sources.
 | Precision | Records |
 |---|---|
 | county | 56 |
-| exact | 1006 |
+| exact | 1007 |
 | municipality | 86 |
 | street | 162 |
 
@@ -88,15 +88,15 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Field | Records | Share |
 |---|---|---|
-| lat | 1310 | 100% |
-| lon | 1310 | 100% |
-| state | 1310 | 100% |
-| status | 1310 | 100% |
-| county | 1270 | 97% |
-| county_fips | 1265 | 97% |
-| status_as_of | 1167 | 89% |
+| lat | 1311 | 100% |
+| lon | 1311 | 100% |
+| state | 1311 | 100% |
+| status | 1311 | 100% |
+| county | 1271 | 97% |
+| county_fips | 1266 | 97% |
+| status_as_of | 1168 | 89% |
 | name | 1097 | 84% |
-| buildings | 931 | 71% |
+| buildings | 932 | 71% |
 | address | 797 | 61% |
 | municipality | 768 | 59% |
 | operator | 697 | 53% |
@@ -157,8 +157,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 | MO | 21 |
 | TN | 20 |
 | NC | 19 |
+| NV | 18 |
 | WI | 18 |
-| NV | 17 |
 | FL | 16 |
 | IN | 16 |
 | MN | 16 |
@@ -192,6 +192,8 @@ Pipeline = planned + under construction. *Researched* = has at least one fact fr
 
 | Date | Class | Headline | Outlet | Project | Match | Signal |
 |---|---|---|---|---|---|---|
+| 2027-01-01 | other | Cochise County to hear SpaceX data center appeals Jan. 15 | eacourier.com | SpaceX Cochise Supercompute Campus | 0.85 | sig-f15e7cca4de3 |
+| 2027-01-01 | other | Google's Botetourt County data center: A 2026 recap of the project and debate | wsls.com | Google Data Center Campus in Botetourt County | 0.6 | sig-185e56600fea |
 | 2026-12-30 | policy | Botetourt County, Virginia: Notice of January 11th Planning Commission Work Session at 5pm | botetourtva.gov | Google Data Center Campus in Botetourt County | 0.6 | sig-f46e67519e27 |
 | 2026-12-30 | policy | Judge puts Saline Township data center tax break on hold | wemu.org | The Barn Data Center | 0.7 | sig-dcd89dc6602f |
 | 2026-12-30 | policy | Judge temporarily freezes tax break for $43B Oracle, OpenAI data center near Saline | mlive.com | The Barn Data Center | 0.85 | sig-b44e0fe5c2ac |
@@ -429,6 +431,7 @@ Merging is done by a person only (`python -m tracker review`); these are not cha
 | epoch:OpenAI Stargate Milam |  | no address in Epoch data; location not stated |
 | epoch:OpenAI Stargate New Mexico |  | no address in Epoch data; location not stated |
 | epoch:OpenAI Stargate Wisconsin |  | no address in Epoch data; location not stated |
+| epoch:PORTS-Pike Technology Campus |  | no address in Epoch data; location not stated |
 | epoch:Starbase |  | address could not be geocoded: 40193 TX 4, Starbase, TX 78521 |
 | new:rock-forge-ga |  | incomplete research record: missing ['status'] |
 | new:trident-aurora-co |  | incomplete research record: missing ['status', 'state'] |

@@ -1,8 +1,8 @@
 {
- "retrieved_at": "2026-12-31T18:49:53+00:00",
+ "retrieved_at": "2027-01-01T18:53:33+00:00",
  "sha256": {
-  "data_center_timelines.csv": "8f8dddd1419b106700094dc5a1e6d0701a9d65097113bcd9143185caba755a76",
-  "data_centers.csv": "77fe55d3dd3450984a6ee1e5b460113c29568a28d3a53a48290bad4678dcfa80"
+  "data_center_timelines.csv": "34f70205e9e5d01fbbef713e19fdbd71687150efbd8fad5550b7ac9ad80189bb",
+  "data_centers.csv": "75cd5519c0adc168d10b5d80d66d1e32e461665b57dbd92562bd0dbf83fc1440"
  },
- "snapshot_date": "2026-12-31"
+ "snapshot_date": "2027-01-01"
 }

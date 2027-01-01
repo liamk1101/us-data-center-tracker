@@ -396,3 +396,5 @@
 {"applied_by": "pipeline", "date": "2026-12-31T19:02:57Z", "field": "mw_facility", "new": 70.0, "old": null, "project_id": "dc-xvqb2d6a4n", "source_id": "src-epoch-ai-data-centers-2026-12-31"}
 {"applied_by": "pipeline", "date": "2026-12-31T19:02:57Z", "field": "status", "new": "operating", "old": "under_construction", "project_id": "dc-xvqb2d6a4n", "source_id": "src-epoch-ai-timelines-2026-12-31"}
 {"applied_by": "pipeline", "date": "2026-12-31T19:02:57Z", "field": "status_detail", "new": "1 building operational per Epoch AI timeline; further buildings expected", "old": "site work or construction recorded in Epoch AI timeline", "project_id": "dc-xvqb2d6a4n", "source_id": "src-epoch-ai-timelines-2026-12-31"}
+{"applied_by": "pipeline", "date": "2027-01-01T19:23:49Z", "field": "(record)", "new": "created", "old": null, "project_id": "dc-l2hwj5fpz4", "source_id": "src-osm-nevada-2026-12-31"}
+{"applied_by": "research_run", "date": "2027-01-01T19:23:49Z", "field": "active", "new": false, "old": true, "project_id": "local:OH:lordstown-moratorium", "source_id": "src-courtnewsohio-gov-2026-10-20-76251762"}

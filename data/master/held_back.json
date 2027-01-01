@@ -52,6 +52,10 @@
   "reason": "no address in Epoch data; location not stated"
  },
  {
+  "key": "epoch:PORTS-Pike Technology Campus",
+  "reason": "no address in Epoch data; location not stated"
+ },
+ {
   "key": "epoch:Starbase",
   "reason": "address could not be geocoded: 40193 TX 4, Starbase, TX 78521"
  },
